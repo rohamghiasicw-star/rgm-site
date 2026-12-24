@@ -10,19 +10,19 @@
 <!-- noindex on purpose, same as /uk. Paid-traffic page for one campaign, not
      a page that should compete with the site in search. -->
 <meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://rgresults.ca/top3/">
+<link rel="canonical" href="https://rgresults.ca/top3">
 
 <meta property="og:title" content="Top 3 on Google in 90 days">
 <meta property="og:description" content="If I don't, I work for free until you're there.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://rgresults.ca/top3/">
+<meta property="og:url" content="https://rgresults.ca/top3">
 <meta property="og:image" content="https://rgresults.ca/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Source+Serif+4:ital,wght@1,500&amp;display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-23">
+<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
 <style>
 /* =====================================================================
    /top3, the paid campaign landing page.
@@ -277,25 +277,6 @@ body{background:var(--ground)}
 .one figure{margin:0;background:var(--card);border-radius:16px;padding:9px;
   box-shadow:0 24px 48px -32px rgba(0,0,0,.44), 0 0 0 1px var(--ink-04)}
 .one img{display:block;width:100%;height:auto;border-radius:10px}
-/* the three winning maps are different exports (644x1006, 1000x1189,
-   1280x1750). BRIEF 0.3 check 4: images in one section render at the same
-   width. Above the phone break every map card is capped at 644 px of image
-   (the smallest natural width, so nothing upscales) plus the 9 px padding,
-   and the height follows each file's own ratio. */
-@media (min-width:701px){
-  .one figure{width:min(100%,662px);margin-inline:auto}
-  .one img{width:100%;max-width:100%;height:auto}
-}
-/* On a phone the site.css ls- rule squeezes each map to the card (~310 px),
-   which puts LeadSnap's Avg Ranking line near 5 px tall. These three pan
-   instead, so the stats header reads: Local Movers at its natural 644 px,
-   Toronto Restoration at 720, Everfinish at 840 (BRIEF 0.3 check 3). */
-@media (max-width:700px){
-  .one .panx:is(.pan-nat,.pan-720,.pan-840){overflow-x:scroll;padding-bottom:10px}
-  .one .panx.pan-nat img[src*="/ls-"]:not([hidden]){width:auto;max-width:none;height:auto}
-  .one .panx.pan-720 img[src*="/ls-"]:not([hidden]){width:720px;max-width:none;height:auto}
-  .one .panx.pan-840 img[src*="/ls-"]:not([hidden]){width:840px;max-width:none;height:auto}
-}
 .ba figure{margin:0;background:var(--card);border-radius:16px;padding:9px;
   box-shadow:0 24px 48px -32px rgba(0,0,0,.44), 0 0 0 1px var(--ink-04)}
 .ba img{display:block;width:100%;height:auto;border-radius:10px}
@@ -396,7 +377,7 @@ body{background:var(--ground)}
 .read span{flex:none;font-size:20px;color:var(--hot)}
 
 /* ---- closing --------------------------------------------------------- */
-.close{padding-block:66px 64px;text-align:center}
+.close{padding-block:66px 0;text-align:center}
 /* No margin-top:0 here. This section opened with the guarantee line once, so
    that line was zeroed; a heading went in above it later and the zero stayed,
    leaving the two touching. Spacing belongs to the gap, not the element. */
@@ -418,7 +399,7 @@ body{background:var(--ground)}
   .fnav{flex-direction:column-reverse;align-items:stretch}
   .btn-ghost{width:100%}
   .proof,.how,.guar,.fit,.faq{padding-block:46px 0}
-  .close{padding-block:50px 56px}
+  .close{padding-block:50px 0}
 }
 </style>
 </head><body>
@@ -526,10 +507,16 @@ body{background:var(--ground)}
   <section class="lp-wide proof" id="proof">
     <p class="proof-lead">The top 3 on Google Maps get most of the calls. Everyone else splits what's left.</p>
 
-    <figure class="shot panx pan-720" tabindex="0" role="region" aria-label="Local Movers Surrey Ltd profile interactions chart, scroll sideways on a phone">
-      <img src="../assets/gbp/local-movers-interactions-2026-jul-nov.jpg" width="1235" height="636"
+    <figure class="shot">
+      <img src="../assets/serp/local-movers-movers-surrey-rank2.jpg" width="1200" height="1147"
            loading="lazy" decoding="async"
-           alt="Google Business Profile Performance for Local Movers Surrey Ltd, 1,008 interactions July to November 2026, up 8,300.0% on the same months of 2025, November highlighted at 267">
+           alt="Google search results for movers surrey, showing Local Movers Ltd in second place in the local businesses pack with a 5.0 star rating from 370 reviews.">
+    </figure>
+
+    <figure class="shot">
+      <img src="../assets/gbp/local-movers-interactions-2026-10.jpg" width="1200" height="654"
+           loading="lazy" decoding="async"
+           alt="Google Business Profile Performance for Local Movers Surrey Ltd, 952 interactions May to October 2026, October 198">
     </figure>
     <div class="ledger">
       <p class="ledger-lead">Local Movers Surrey Ltd, leads in the door</p>
@@ -541,6 +528,12 @@ body{background:var(--ground)}
       <p class="ledger-note">Website quote requests, ads included.</p>
     </div>
 
+    <figure class="shot">
+      <img src="../assets/serp/mamba-drainage-vancouver-rank1.jpg" width="1200" height="1192"
+           loading="lazy" decoding="async"
+           alt="Google search results for drainage vancouver on 17 September 2026, showing Mamba Drainage Services in first place in the local businesses pack above Impero Drainage and Leak Busters.">
+    </figure>
+
 
     <p class="proof-lead" style="margin-top:56px">This is what moving up looks like.</p>
 
@@ -549,10 +542,10 @@ body{background:var(--ground)}
         <p class="pair-who">Local Movers Surrey Ltd</p>
       </div>
       <div class="one">
-        <figure class="panx pan-nat" tabindex="0" role="region" aria-label="Local Movers Surrey Ltd map, scroll sideways on a phone">
-          <img src="../assets/proof/2026-12/local-movers/ls-lm-2026-12-14-localpack-movers-surrey-1st-2.08.jpg"
-               width="644" height="1006" loading="lazy" decoding="async"
-               alt="LeadSnap Local Pack heatmap for Local Movers Surrey Ltd, keyword movers surrey, 14 December 2026, 13 by 13 grid of 169 points over 465.68 km&sup2;. Average rank 2.08 placing 1st, top 3 coverage 84.02%, market share 100%.">
+        <figure class="panx" tabindex="0">
+          <img src="../assets/leadsnap/ls-local-movers-AFTER-2026-11-03.jpg"
+               width="1221" height="1635" loading="lazy" decoding="async"
+               alt="LeadSnap Local Pack heatmap for Local Movers Surrey Ltd, keyword movers surrey, 3 November 2026, on the same 169 points. Average rank 1.17 placing 1st, market share 100%, top 3 coverage 97.04%.">
         </figure>
       </div>
     </div>
@@ -561,7 +554,7 @@ body{background:var(--ground)}
         <p class="pair-who">Toronto Restoration Services</p>
       </div>
       <div class="one">
-        <figure class="panx pan-720" tabindex="0" role="region" aria-label="Toronto Restoration Services map, scroll sideways on a phone">
+        <figure class="panx" tabindex="0">
           <img src="../assets/leadsnap/ls-trs-AFTER-2026-11-03.jpg"
                width="1000" height="1189" loading="lazy" decoding="async"
                alt="LeadSnap Local Pack heatmap for Toronto Restoration Services, keyword hardwood floor refinishing toronto, 3 November 2026, on a 13 by 13 grid of 169 points. Average rank 2.42 placing 2nd, market share 100%, top 3 coverage 88.76%.">
@@ -573,7 +566,7 @@ body{background:var(--ground)}
         <p class="pair-who">Everfinish Kitchen Cabinet Refinishing</p>
       </div>
       <div class="one">
-        <figure class="panx pan-840" tabindex="0" role="region" aria-label="Everfinish map, scroll sideways on a phone">
+        <figure class="panx" tabindex="0">
           <img src="../assets/leadsnap/ls-everfinish-2026-10-28.jpg"
                width="1280" height="1750" loading="lazy" decoding="async"
                alt="LeadSnap Google Maps heatmap for Everfinish Kitchen Cabinet Refinishing, keyword kitchen cabinet refinishing vaughan, 28 October 2026. Average rank 1.24 placing 1st, market share 100%, top 3 coverage 98.22%.">
@@ -660,15 +653,15 @@ body{background:var(--ground)}
   <section class="lp reads">
     <h2 class="h-sect">Worth ten minutes.</h2>
     <div style="margin-top:28px">
-      <a class="read" href="/post/why-these-3-letters-will-beat-your-local-competition-every-single-time">
+      <a class="read" href="../post/why-these-3-letters-will-beat-your-local-competition-every-single-time/index.html">
         <h3>Why these 3 letters will beat your local competition every single time</h3>
         <span aria-hidden="true">&rarr;</span>
       </a>
-      <a class="read" href="/post/why-you-re-losing-business-every-morning">
+      <a class="read" href="../post/why-you-re-losing-business-every-morning/index.html">
         <h3>Why you're losing business every morning</h3>
         <span aria-hidden="true">&rarr;</span>
       </a>
-      <a class="read" href="/post/why-following-up-turns-leads-into-clients">
+      <a class="read" href="../post/why-following-up-turns-leads-into-clients/index.html">
         <h3>Why following up turns leads into clients</h3>
         <span aria-hidden="true">&rarr;</span>
       </a>
@@ -688,86 +681,8 @@ body{background:var(--ground)}
 
 </main>
 
-<footer>
-  <div class="rail">
-
-    <div class="foot">
-
-      <div class="foot-brand">
-        <a class="mark" href="/" aria-label="RG Marketing home">
-          <img src="../assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
-          <span>Marketing</span>
-        </a>
-        <h2 class="t26 foot-tag">Dominate Your Local <em>Market</em>.</h2>
-        <p class="small muted">Built for local businesses in Canada.</p>
-      </div>
-
-      <div class="foot-col">
-        <h3>Navigate</h3>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/case-studies">Case studies</a></li>
-          <li><a href="/blog">Blog</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h3>Services</h3>
-        <ul>
-          <li><a href="/seo-for-movers">SEO for movers</a></li>
-          <li><a href="/google-business-profile-optimization">Google Business Profile optimization</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h3>Case studies</h3>
-        <ul>
-          <li><a href="/case-studies/local-movers">Local Movers Surrey Ltd</a></li>
-          <li><a href="/case-studies/sharon-babaeva">Sharon Babaeva</a></li>
-          <li><a href="/case-studies/toronto-restoration">Toronto Restoration Services</a></li>
-          <li><a href="/case-studies/mamba-drainage">Mamba Drainage Services</a></li>
-          <li><a href="/case-studies/always-best-moving">Always Best Moving</a></li>
-          <li><a href="/case-studies/ld-movers">LD Movers</a></li>
-          <li><a href="/case-studies/picasshome">Picasshome Painting</a></li>
-          <li><a href="/case-studies/serve-ninja">Serve Ninja Legal Support</a></li>
-          <li><a href="/case-studies/co-painting">Co Painting</a></li>
-          <li><a href="/case-studies/everfinish">Everfinish</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h3>Get started</h3>
-        <ul>
-          <li><a href="/free-analysis">Free analysis</a></li>
-          <li><a href="/book-a-call">Book a call</a></li>
-          <li><a href="/terms">Terms and privacy</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h3>Contact</h3>
-        <a class="btn btn-wa btn-wa-sm" href="https://wa.me/19022790345" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
-          <span>WhatsApp us</span>
-        </a>
-        <p class="foot-num">902 279 0345</p>
-        <ul>
-          <li><a href="mailto:roham@rghiasi.com">roham@rghiasi.com</a></li>
-          <li><a href="https://rgresults.ca">rgresults.ca</a></li>
-          <li>Canada</li>
-        </ul>
-      </div>
-
-    </div>
-
-
-    <div class="foot-btm">
-      <p class="tiny">&copy; <span id="yr">2026</span> RG Marketing. All rights reserved.</p>
-      <p class="tiny">Canada</p>
-    </div>
-
-  </div>
+<footer class="lp-foot">
+  <p>RG Marketing &middot; Canada &middot; <a href="../index.html">rgresults.ca</a></p>
 </footer>
 <script src="../assets/track.js?v=2026-09-17b"></script>
 <script>
@@ -840,7 +755,6 @@ body{background:var(--ground)}
       fullname: val("fullname"),
       email:    val("bemail"),
       company:  val("biz"),
-      page:     location.origin + location.pathname,
       _subject: "TOP3 audit request - " + (val("biz") || val("fullname"))
     };
 

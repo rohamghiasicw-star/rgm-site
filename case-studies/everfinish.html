@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-23">
+<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
 
 <style>
 /* ---- page-specific only. everything else comes from site.css ---- */
@@ -92,13 +92,6 @@
    receipt, not the only copy. It now scales to whatever the column gives it
    and is whole at every width. */
 
-/* 2026-12-24 render check: on desktop the 1000px ls-* map crops were drawn at
-   the 1048px column width, 5% past their own pixels. Natural size, centred,
-   never upscaled. Phones keep site.css's fit-the-card ls- rule. */
-@media (min-width:701px){
-  .shot-box.panx img.shot[src*="/ls-"]{width:auto;max-width:100%;margin-inline:auto}
-}
-
 .band-in img{height:30px;width:auto}
 
 @media (max-width:880px){
@@ -119,11 +112,11 @@
 
 <header class="nav">
   <div class="nav-in">
-    <a class="mark" href="/">
+    <a class="mark" href="../index.html">
       <img src="../assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
       <span>Marketing</span>
     </a>
-    <a class="btn btn-sm" href="/free-analysis">Get my free analysis</a>
+    <a class="btn btn-sm" href="../free-analysis.html">Get my free analysis</a>
   </div>
 </header>
 
@@ -131,8 +124,8 @@
 
   <!-- 1. back link + pager -->
   <div class="rail csbar">
-    <a href="/case-studies">&#8592; All case studies</a>
-    <a href="/book-a-call">Book a call &#8594;</a>
+    <a href="../case-studies.html">&#8592; All case studies</a>
+    <a href="../book-a-call.html">Book a call &#8594;</a>
   </div>
 
   <!-- 2. centred CMS detail hero -->
@@ -274,7 +267,7 @@
         <h3 class="t26"><em>202</em> interactions, 9 in July to 64 in September</h3>
       </div>
 
-      <div class="shot-box panx pan-720" tabindex="0">
+      <div class="shot-box">
         <img class="shot" src="../assets/cs/everfinish/gbp-interactions-2026-jul-nov.jpg"
              alt="Google Business Profile Performance panel for Everfinish Kitchen Cabinet Refinishing, July 2026 to November 2026. 202 Business Profile interactions, rising from 9 in July to 64 in September and 53 in November."
              width="1235" height="636" decoding="async" loading="lazy">
@@ -336,7 +329,7 @@
         <p class="muted">A phrase we picked, searched logged out on 17 November.</p>
       </div>
 
-      <div class="shot-box panx pan-720" tabindex="0">
+      <div class="shot-box panx" tabindex="0">
         <img class="shot" src="../assets/cs/everfinish/bluelink-serp-2026-11-17.jpg"
              alt="Google search results for most carefully prepped kitchen cabinets in vaughan, 17 November 2026. The AI Overview opens with Everfinish Kitchen Cabinet Refinishing by name, and everfinish.ca is the first result below it."
              width="1200" height="744" decoding="async" loading="lazy">
@@ -371,7 +364,7 @@
          its own section and the section's own --sect still pays half of the
          112 into the CTA band. -->
     <div class="rail csbar">
-      <a href="/case-studies">&#8592; Back to all case studies</a>
+      <a href="../case-studies.html">&#8592; Back to all case studies</a>
     </div>
   </section>
 
@@ -386,7 +379,7 @@
           <p class="muted">Send us your business. You get back a free three minute video: where you
             sit on the local map, and what is holding the position down.</p>
           <div class="band-btns">
-            <a class="btn" href="/free-analysis">Get my free analysis</a>
+            <a class="btn" href="../free-analysis.html">Get my free analysis</a>
             <a class="btn btn-wa" href="https://wa.me/19022790345" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
@@ -407,7 +400,7 @@
     <div class="foot">
 
       <div class="foot-brand">
-        <a class="mark" href="/" aria-label="RG Marketing home">
+        <a class="mark" href="../index.html" aria-label="RG Marketing home">
           <img src="../assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
           <span>Marketing</span>
         </a>
@@ -418,43 +411,34 @@
       <div class="foot-col">
         <h3>Navigate</h3>
         <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/case-studies">Case studies</a></li>
-          <li><a href="/blog">Blog</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h3>Services</h3>
-        <ul>
-          <li><a href="/seo-for-movers">SEO for movers</a></li>
-          <li><a href="/google-business-profile-optimization">Google Business Profile optimization</a></li>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../blog.html">Blog</a></li>
         </ul>
       </div>
 
       <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
-          <li><a href="/case-studies/local-movers">Local Movers Surrey Ltd</a></li>
-          <li><a href="/case-studies/sharon-babaeva">Sharon Babaeva</a></li>
-          <li><a href="/case-studies/toronto-restoration">Toronto Restoration Services</a></li>
-          <li><a href="/case-studies/mamba-drainage">Mamba Drainage Services</a></li>
-          <li><a href="/case-studies/always-best-moving">Always Best Moving</a></li>
-          <li><a href="/case-studies/ld-movers">LD Movers</a></li>
-          <li><a href="/case-studies/picasshome">Picasshome Painting</a></li>
-          <li><a href="/case-studies/serve-ninja">Serve Ninja Legal Support</a></li>
-          <li><a href="/case-studies/co-painting">Co Painting</a></li>
-          <li><a href="/case-studies/everfinish">Everfinish</a></li>
+          <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
+          <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
+          <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
+          <li><a href="../case-studies/everfinish.html">Everfinish</a></li>
+          <li><a href="../case-studies/mamba-drainage.html">Mamba Drainage</a></li>
+          <li><a href="../case-studies/always-best-moving.html">Always Best Moving</a></li>
+          <li><a href="../case-studies/picasshome.html">Picasshome Painting</a></li>
+          <li><a href="../case-studies/serve-ninja.html">Serve Ninja Legal Support</a></li>
         </ul>
       </div>
 
       <div class="foot-col">
         <h3>Get started</h3>
         <ul>
-          <li><a href="/free-analysis">Free analysis</a></li>
-          <li><a href="/book-a-call">Book a call</a></li>
-          <li><a href="/terms">Terms and privacy</a></li>
+          <li><a href="../free-analysis.html">Free analysis</a></li>
+          <li><a href="../book-a-call.html">Book a call</a></li>
+          <li><a href="../terms.html">Terms and privacy</a></li>
         </ul>
       </div>
 
@@ -508,7 +492,7 @@
       "headline": "Everfinish Kitchen Cabinet Refinishing, 4th to 1st in the Vaughan local pack",
       "description": "Everfinish Kitchen Cabinet Refinishing went from 4th to 1st in the local pack for kitchen cabinet refinishing vaughan, 20.00% to 79.27% market share, 15 October to 3 November 2026.",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-03",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/everfinish",
       "author": {
         "@type": "Organization",

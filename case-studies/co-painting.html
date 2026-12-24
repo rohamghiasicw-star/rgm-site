@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-23">
+<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
 
 <style>
 /* ---- page-specific only. everything else comes from site.css ---- */
@@ -72,23 +72,6 @@
 .shot-box+.shot-box{margin-top:12px}
 .shot-box+.details{margin-top:12px}
 
-/* ---- 2026-12-23 rendering (BRIEF.md 0.3). Before / after pair side by side
-   above 760px, same grid and figure card as mamba-drainage and the homepage
-   .rmap-ba; alignment, tag order and .ba-box come from site.css. The crops are
-   1000x963 and 648x669, so each sits in a box at the taller ratio, contained,
-   nothing cropped or stretched. Under 760px the pair stacks to one column. ---- */
-.rmap-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
-  margin-top:var(--stack)}
-.rmap-ba figure{margin:0;background:var(--card);border-radius:14px;padding:9px}
-.rmap-ba img{display:block;width:100%;height:auto;border-radius:9px}
-.rmap-ba figcaption{display:grid;gap:8px;text-align:left}
-.rmap-ba figcaption .pill{justify-self:start}
-@media (max-width:760px){ .rmap-ba{grid-template-columns:minmax(0,1fr)} }
-/* the 11 June Loom frame is 1000px and soft: held to the width one pair
-   column renders at, so it is never blown up past its own pixels */
-.shot-box.solo-map{max-width:533px;margin-inline:auto}
-.rmap-ba+.stats-row{margin-top:12px}
-
 .band-in img{height:30px;width:auto}
 
 @media (max-width:880px){
@@ -109,11 +92,11 @@
 
 <header class="nav">
   <div class="nav-in">
-    <a class="mark" href="/" aria-label="RG Marketing home">
+    <a class="mark" href="../index.html" aria-label="RG Marketing home">
       <img src="../assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
       <span>Marketing</span>
     </a>
-    <a class="btn btn-sm" href="/free-analysis">Get my free analysis</a>
+    <a class="btn btn-sm" href="../free-analysis.html">Get my free analysis</a>
   </div>
 </header>
 
@@ -121,8 +104,8 @@
 
   <!-- 1. back link to the listing -->
   <div class="rail csbar">
-    <a href="/case-studies">&#8592; All case studies</a>
-    <a href="/book-a-call">Book a call &#8594;</a>
+    <a href="../case-studies.html">&#8592; All case studies</a>
+    <a href="../book-a-call.html">Book a call &#8594;</a>
   </div>
 
   <!-- 2. hero: exact GBP name, keyword, place, from X to Y -->
@@ -159,7 +142,7 @@
         </div>
       </div>
 
-      <div class="shot-box panx solo-map" tabindex="0">
+      <div class="shot-box panx" tabindex="0">
         <img class="shot" src="../assets/leadsnap/ls-co-painting-BEFORE-2026-06-11.jpg"
              alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters toronto, 11 June 2026. Average rank 16.80 placing 15th, top 3 coverage 4.73%, market share 11.10%, on a 13 by 13 grid of 169 points covering 253.81 square kilometres. Most of the grid reads 20, with a small green pocket in the south east."
              width="1000" height="1055" loading="lazy" decoding="async">
@@ -182,29 +165,26 @@
         <p class="muted">Google Maps, 19 June and 3 November 2026, 169 points both times. The grids cover different ground, 80.82 km&sup2; in June against 132.53.</p>
       </div>
 
-      <div class="rmap-ba" style="--ba-ratio:648/669">
-        <figure>
-          <figcaption>
-            <span class="pill lbl">Before</span>
-            <h3 class="t26">Placed <em>14th</em>, average rank 15.68</h3>
-          </figcaption>
-          <div class="ba-box">
-            <img class="shot" src="../assets/leadsnap/ls-co-painting-BEFORE-2026-06-19.jpg"
-                 alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters north york, 19 June 2026, from the onboarding Loom. Average rank 15.68 placing 14th, market share 2.39%, top 3 coverage 1.78%, on a 13 by 13 grid of 169 points covering 80.82 square kilometres. Most of the grid reads 20, off the map."
-                 width="1000" height="963" decoding="async">
-          </div>
-        </figure>
-        <figure>
-          <figcaption>
-            <span class="pill lbl">After</span>
-            <h3 class="t26">Placed <em>1st</em>, average rank 2.14</h3>
-          </figcaption>
-          <div class="ba-box">
-            <img class="shot" src="../assets/leadsnap/ls-co-painting-AFTER-2026-11-03.jpg"
-                 alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters north york, 3 November 2026, on a 13 by 13 grid of 169 points covering 132.53 square kilometres, a wider area than the June grid. Average rank 2.14 placing 1st, market share 100%, top 3 coverage 84.02%."
-                 width="648" height="669" decoding="async">
-          </div>
-        </figure>
+      <div class="block">
+        <p class="pill lbl">Before</p>
+        <h3 class="t26">Placed <em>14th</em>, average rank 15.68</h3>
+      </div>
+
+      <div class="shot-box panx" tabindex="0">
+        <img class="shot" src="../assets/leadsnap/ls-co-painting-BEFORE-2026-06-19.jpg"
+             alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters north york, 19 June 2026, from the onboarding Loom. Average rank 15.68 placing 14th, market share 2.39%, top 3 coverage 1.78%, on a 13 by 13 grid of 169 points covering 80.82 square kilometres. Most of the grid reads 20, off the map."
+             width="1000" height="963" decoding="async">
+      </div>
+
+      <div class="block" style="margin-top:var(--boundary)">
+        <p class="pill lbl">After</p>
+        <h3 class="t26">Placed <em>1st</em>, average rank 2.14</h3>
+      </div>
+
+      <div class="shot-box panx" tabindex="0">
+        <img class="shot" src="../assets/leadsnap/ls-co-painting-AFTER-2026-11-03.jpg"
+             alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters north york, 3 November 2026, on a 13 by 13 grid of 169 points covering 132.53 square kilometres, a wider area than the June grid. Average rank 2.14 placing 1st, market share 100%, top 3 coverage 84.02%."
+             width="648" height="669" decoding="async">
       </div>
 
       <div class="stats-row">
@@ -252,7 +232,7 @@
         </div>
       </div>
 
-      <div class="shot-box panx pan-720" tabindex="0">
+      <div class="shot-box panx" tabindex="0">
         <img class="shot" src="../assets/cs/co-painting/co-painting-gbp-interactions-2026-jul-nov.jpg"
              alt="Google Business Profile Performance panel for Co Painting, July to November 2026. 388 Business Profile interactions, up 113.2 percent on July to November 2025, with August 2026 the best month at 92."
              width="1235" height="636" loading="lazy" decoding="async">
@@ -265,7 +245,7 @@
         </div>
       </div>
 
-      <div class="shot-box panx pan-720" tabindex="0">
+      <div class="shot-box panx" tabindex="0">
         <img class="shot" src="../assets/cs/co-painting/co-painting-gbp-website-clicks-2026-jul-nov.jpg"
              alt="Google Business Profile Performance panel for Co Painting, July to November 2026. 122 website clicks made from the Business Profile, up 144.0 percent on July to November 2025, climbing from July to a high of 31 in October 2026."
              width="1235" height="636" loading="lazy" decoding="async">
@@ -291,7 +271,7 @@
 
     </div>
     <div class="rail csbar">
-      <a href="/case-studies">&#8592; Back to all case studies</a>
+      <a href="../case-studies.html">&#8592; Back to all case studies</a>
     </div>
   </section>
 
@@ -306,7 +286,7 @@
           <p class="muted">Send us your business. You get back a free three minute video: where you
             sit on the local map, and what is holding the position down.</p>
           <div class="band-btns">
-            <a class="btn" href="/free-analysis">Get my free analysis</a>
+            <a class="btn" href="../free-analysis.html">Get my free analysis</a>
             <a class="btn btn-wa" href="https://wa.me/19022790345" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
@@ -328,7 +308,7 @@
     <div class="foot">
 
       <div class="foot-brand">
-        <a class="mark" href="/" aria-label="RG Marketing home">
+        <a class="mark" href="../index.html" aria-label="RG Marketing home">
           <img src="../assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
           <span>Marketing</span>
         </a>
@@ -339,43 +319,34 @@
       <div class="foot-col">
         <h3>Navigate</h3>
         <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/case-studies">Case studies</a></li>
-          <li><a href="/blog">Blog</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h3>Services</h3>
-        <ul>
-          <li><a href="/seo-for-movers">SEO for movers</a></li>
-          <li><a href="/google-business-profile-optimization">Google Business Profile optimization</a></li>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../blog.html">Blog</a></li>
         </ul>
       </div>
 
       <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
-          <li><a href="/case-studies/local-movers">Local Movers Surrey Ltd</a></li>
-          <li><a href="/case-studies/sharon-babaeva">Sharon Babaeva</a></li>
-          <li><a href="/case-studies/toronto-restoration">Toronto Restoration Services</a></li>
-          <li><a href="/case-studies/mamba-drainage">Mamba Drainage Services</a></li>
-          <li><a href="/case-studies/always-best-moving">Always Best Moving</a></li>
-          <li><a href="/case-studies/ld-movers">LD Movers</a></li>
-          <li><a href="/case-studies/picasshome">Picasshome Painting</a></li>
-          <li><a href="/case-studies/serve-ninja">Serve Ninja Legal Support</a></li>
-          <li><a href="/case-studies/co-painting">Co Painting</a></li>
-          <li><a href="/case-studies/everfinish">Everfinish</a></li>
+          <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
+          <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
+          <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
+          <li><a href="../case-studies/everfinish.html">Everfinish</a></li>
+          <li><a href="../case-studies/mamba-drainage.html">Mamba Drainage</a></li>
+          <li><a href="../case-studies/always-best-moving.html">Always Best Moving</a></li>
+          <li><a href="../case-studies/picasshome.html">Picasshome Painting</a></li>
+          <li><a href="../case-studies/serve-ninja.html">Serve Ninja Legal Support</a></li>
         </ul>
       </div>
 
       <div class="foot-col">
         <h3>Get started</h3>
         <ul>
-          <li><a href="/free-analysis">Free analysis</a></li>
-          <li><a href="/book-a-call">Book a call</a></li>
-          <li><a href="/terms">Terms and privacy</a></li>
+          <li><a href="../free-analysis.html">Free analysis</a></li>
+          <li><a href="../book-a-call.html">Book a call</a></li>
+          <li><a href="../terms.html">Terms and privacy</a></li>
         </ul>
       </div>
 
@@ -429,7 +400,7 @@
       "headline": "Co Painting: 14th to 1st on painters north york",
       "description": "Co Painting went from 14th to 1st on painters north york on Google Maps, 19 June to 3 November 2026. Business Profile interactions up 113.2% and website clicks up 144.0%, July to November 2026 against the same months of 2025.",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-03",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/co-painting",
       "author": {
         "@type": "Organization",
