@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../assets/logos/marquee/rg-favicon.png" sizes="any">
 <title>Mamba Drainage case study | RG Marketing</title>
-<meta name="description" content="Mamba Drainage Services went from 10th to 1st for drainage vancouver, 22 January to 4 April 2026, and placed 1st for drainage services vancouver on 3 December 2026. Real LeadSnap scans plus Google Ads results.">
+<meta name="description" content="Mamba Drainage Services went from 10th to 1st on the Vancouver map for drainage vancouver between 22 January and 4 April 2026, and placed 1st for drainage services vancouver on every scan in December 2026. Real LeadSnap scans and Search Console clicks.">
 <link rel="canonical" href="https://rgresults.ca/case-studies/mamba-drainage">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RG Marketing">
 <meta property="og:title" content="Mamba Drainage case study">
-<meta property="og:description" content="10th to 1st on drainage vancouver, average rank 15.83 to 3.46, 22 January against 4 April 2026. 1st on drainage services vancouver, 3 December 2026.">
+<meta property="og:description" content="10th to 1st on drainage vancouver, average rank 15.83 to 3.46, 22 January to 4 April 2026. 1st on drainage services vancouver, average rank 1.94, 18 December 2026.">
 <meta property="og:url" content="https://rgresults.ca/case-studies/mamba-drainage">
 <meta property="og:image" content="https://rgresults.ca/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-23">
 
 <style>
 /* ---- page-local only. Everything else comes from ../assets/site.css ---- */
@@ -53,39 +53,22 @@
 .biz-n{font-size:16px;font-weight:500;line-height:1.25}
 .scan-src{margin-top:14px;font-size:14px;line-height:1.45;color:var(--ink-48)}
 
-/* ---- the scan window inside the comparison card.
-   The two screenshots are NOT the same shape: the March scan is 1400x939
-   and the July one is 1400x869. A single fixed ratio would crop one of them,
-   and cropping a scan is the one thing this page cannot do. So the box locks
-   to the TALLER of the two and the shorter scan centres inside it. Nothing is
-   ever clipped, at any width, and the card does not jump height when the
-   toggle flips. ---- */
-/* ---- ROOT CAUSE. A 1400px LeadSnap export cannot live in .cmp's middle
-   column. At 1440 that column is 544px, so the export rendered 500px wide -
-   a 35.7% linear scale - and the figures this page publishes came out 3.6 to
-   5.0px tall in the source's own pixels. Illegible at 1x is the same thing as
-   unsourced, and the rule on this site is that every published figure is
-   legible in the screenshot beside it.
+/* ---- before / after pair, side by side above 760px (same grid and figure
+   card as the homepage .rmap-ba; the alignment, tag order and .ba-box rules
+   come from site.css). The two LeadSnap crops differ in ratio by more than
+   8% (1000x1143 against 1000x1051), so each sits in a box set to the taller
+   ratio, contained, nothing cropped or stretched. Under 760px the pair stacks
+   and the ls- phone rule fits each crop to the card. ---- */
+.rmap-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+  margin-top:var(--stack)}
+.rmap-ba figure{margin:0;background:var(--card);border-radius:14px;padding:9px}
+.rmap-ba img{display:block;width:100%;height:auto;border-radius:9px}
+.rmap-ba figcaption{display:grid;gap:8px;text-align:left}
+.rmap-ba figcaption .pill{justify-self:start}
+@media (max-width:760px){ .rmap-ba{grid-template-columns:minmax(0,1fr)} }
 
-   The card is .cmp-wide now (site.css): the panel stacks above at its own
-   width and the export takes the whole rail, 1024px, a 73.1% linear scale -
-   the same read co-painting, everfinish, local-movers and picasshome already
-   get. .shot-box is the shared white plate and .panx hands the export its own
-   horizontal scroll under 700px, so the phone reads it at 100% instead of
-   312px (22.3%).
-
-   The frame carries NO aspect-ratio. It used to be pinned to the taller of
-   the two exports with object-fit:contain, which letterboxed the shorter one
-   - the 1400x869 July export sat in a taller box, off its own ratio. Only one export is in flow at a time (the other
-   carries [hidden]), so the frame simply takes the height of the export on
-   screen. Nothing is cropped, nothing is letterboxed, nothing is scaled to a
-   ratio that is not its own. ---- */
-/* padding comes from .shot-box, the shared plate, so the export sits on the
-   same 12px margin it does on every other case study */
-.scan{min-width:0}
-.scan-box{width:100%}
-.scan-box img{display:block;width:100%;height:auto;border-radius:6px}
-
+/* ---- small tiles (class C) sit on a card that wraps them, centred ---- */
+.shot-box.tile{width:fit-content;max-width:100%;margin-inline:auto}
 
 /* ---- 3-up stats row, value + label + caption (COMPONENTS 8) ---- */
 .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);
@@ -105,16 +88,17 @@
   .details,.stats-row{grid-template-columns:minmax(0,1fr)}
   .details>div+div{border-left:0;border-top:1px solid var(--ink-10)}
   .stats-row{margin-top:var(--head-end)}
-  /* stacked, the map gets the full rail, so it no longer needs to reserve
-     the taller scan's height */
-  .scan{padding:16px}
-  .scan-box{aspect-ratio:auto}
 }
 @media (max-width:460px){
   .csbar{gap:12px}
   .logotile{padding:14px 18px}
   .logotile img{max-height:52px}
 }
+/* Dec 18 LeadSnap capture split into table + map: side by side above the
+   phone break (each under its natural width, so nothing upscales), stacked on
+   a phone with the table panning at its natural 700 px and the ls- map fitting the card. */
+.ls-split{display:grid;grid-template-columns:700fr 679fr;gap:12px;align-items:start}
+@media (max-width:700px){.ls-split{grid-template-columns:1fr}}
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
 </head>
@@ -125,11 +109,11 @@
 <!-- ============ NAV (shared) ============ -->
 <header class="nav">
   <div class="nav-in">
-    <a class="mark" href="../index.html">
+    <a class="mark" href="/">
       <img src="../assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
       <span>Marketing</span>
     </a>
-    <a class="btn btn-sm" href="../free-analysis.html">Get my free analysis</a>
+    <a class="btn btn-sm" href="/free-analysis">Get my free analysis</a>
   </div>
 </header>
 
@@ -137,8 +121,8 @@
 
   <!-- ============ 1. BACK LINK ============ -->
   <div class="rail csbar">
-    <a href="../case-studies.html">&#8592; All case studies</a>
-    <a href="../book-a-call.html">Book a call &#8594;</a>
+    <a href="/case-studies">&#8592; All case studies</a>
+    <a href="/book-a-call">Book a call &#8594;</a>
   </div>
 
   <!-- ============ 2. HERO ============ -->
@@ -152,7 +136,7 @@
       <div class="metaline">
         <span class="pill">Drainage</span>
         <span class="pill">Vancouver, British Columbia</span>
-        <span class="pill">SEO and Google Ads</span>
+        <span class="pill">Local SEO</span>
       </div>
       <p class="lede">From 10th to 1st on the Vancouver map for drainage vancouver, January to
         April 2026.</p>
@@ -160,16 +144,16 @@
   </section>
 
   <!-- ============ 3. THE RESULT: the real before / after pair ============
-       Refreshed 2026-12-03 (proof: seo-board/proof-refresh-2026-12-03/mamba.md).
-       START: Oct 28 2025 benchmark Loom (loom.com/share/2f46319590c2469bb089f6ba3c18fbda),
-       Google local list for drainage vancouver, Mamba 10th among the unpaid results
-       (counted down the frames in the sweep), 75 reviews. Two real crops of one frame
-       (search box + Mamba listing), face cam and every phone number cut out.
+       Refreshed 2026-12-23 (proof: seo-board/site-rebuild-2026-12-23/clients/mamba.md,
+       earlier sweep seo-board/proof-refresh-2026-12-03/mamba.md).
+       START: Oct 28 2025 benchmark Loom, Google local list for drainage vancouver,
+       Mamba 10th among the unpaid results, 75 reviews. Crop of one frame, face cam and
+       every phone number cut out.
        PAIR: Jan 22 2026 (15.83, 10th, 121.28 km2, layer not printed) against
        Apr 4 2026 (Local pack, 3.46, 1st, 105.76 km2), 169 points both. Jan 22 is NOT the
        first scan: the first LeadSnap scan is Jan 2 2026 (11.21, 2nd, 241.36 km2, wider grid),
-       left off as a weak before. drainage vancouver reads 3rd on Dec 3 2026 (Local Pack,
-       south grid), so this page never says it is 1st today. -->
+       left off as a weak before. drainage vancouver reads 3rd on the Local Pack (4.31) and
+       14th on Maps (16.21) on Dec 21 2026, so this page never says it is 1st today. -->
   <section>
     <div class="rail">
       <div class="block">
@@ -184,8 +168,8 @@
           <p>One search on 28 October 2025, from our benchmark video. Mamba had 75 reviews.</p>
         </div>
       </div>
-      <div class="shot-box">
-        <img class="shot" style="max-width:640px;margin:0 auto" src="../assets/cs/mamba/mamba-google-list-drainage-vancouver-2025-10-28.jpg"
+      <div class="shot-box tile">
+        <img class="shot shot-sm" src="../assets/cs/mamba/mamba-google-list-drainage-vancouver-2025-10-28.jpg"
              width="470" height="182" loading="lazy" decoding="async"
              alt="Google search for drainage vancouver on 28 October 2025 showing the Mamba Drainage Services listing, 4.9 stars from 75 reviews, category drainage service">
       </div>
@@ -197,24 +181,29 @@
         </div>
       </div>
 
-      <div class="block" style="margin-top:var(--stack)">
-        <p class="pill lbl">Before, 22 January 2026</p>
-        <h3 class="t26">Placed <em>10th</em>, average rank 15.83</h3>
-      </div>
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-mamba-BEFORE-2026-01-22.jpg"
-             width="1000" height="1143" decoding="async"
-             alt="LeadSnap heatmap for Mamba Drainage Services, keyword drainage vancouver, 22 January 2026. Average rank 15.83 placing 10th, market share 18.05%, top 3 coverage 7.69%, on a 13 by 13 grid of 169 points covering 121.28 square kilometres.">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">After, 4 April 2026</p>
-        <h3 class="t26">Placed <em>1st</em>, average rank 3.46</h3>
-      </div>
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-mamba-AFTER-2026-04-04.jpg"
-             width="1000" height="1051" decoding="async"
-             alt="LeadSnap Local Pack heatmap for Mamba Drainage Services, keyword drainage vancouver, 4 April 2026, on a 13 by 13 grid of 169 points covering 105.76 square kilometres. Average rank 3.46 placing 1st, market share 100%, top 3 coverage 57.4%.">
+      <div class="rmap-ba" style="--ba-ratio:1000/1143">
+        <figure>
+          <figcaption>
+            <span class="pill lbl">Before, 22 January 2026</span>
+            <h3 class="t26">Placed <em>10th</em>, average rank 15.83</h3>
+          </figcaption>
+          <div class="ba-box">
+            <img class="shot" src="../assets/leadsnap/ls-mamba-BEFORE-2026-01-22.jpg"
+                 width="1000" height="1143" decoding="async"
+                 alt="LeadSnap heatmap for Mamba Drainage Services, keyword drainage vancouver, 22 January 2026. Average rank 15.83 placing 10th, market share 18.05%, top 3 coverage 7.69%, on a 13 by 13 grid of 169 points covering 121.28 square kilometres.">
+          </div>
+        </figure>
+        <figure>
+          <figcaption>
+            <span class="pill lbl">After, 4 April 2026</span>
+            <h3 class="t26">Placed <em>1st</em>, average rank 3.46</h3>
+          </figcaption>
+          <div class="ba-box">
+            <img class="shot" src="../assets/leadsnap/ls-mamba-AFTER-2026-04-04.jpg"
+                 width="1000" height="1051" decoding="async"
+                 alt="LeadSnap Local Pack heatmap for Mamba Drainage Services, keyword drainage vancouver, 4 April 2026, on a 13 by 13 grid of 169 points covering 105.76 square kilometres. Average rank 3.46 placing 1st, market share 100%, top 3 coverage 57.4%.">
+          </div>
+        </figure>
       </div>
 
       <!-- Order is position, share, top 3. Average rank never leads. -->
@@ -239,44 +228,61 @@
   </section>
 
   <!-- ============ 4. NOW: drainage services vancouver ============
-       LeadSnap #1631057, Local Pack (search_type local_pack in run.py / summary.json),
-       3 Dec 2026 19:23 UTC, 169 points, 1000 m, 186.25 km2: 1.75 1st, top 3 93.49%
-       (158 of 169), share 100%. Same scan setup on Nov 27 2026: 3.01, 2nd.
-       Card cropped from the LeadSnap UI capture (phone row cut), resized only.
-       The printed time (02:23 pm) is the capturing browser's clock, not Pacific. -->
+       LeadSnap scan 1674254, Local Pack, Fri 18 Dec 2026, 169 points over Vancouver,
+       186.25 km2: 1.94, 1st, top 3 90.53%, share 100%. Modern Drainage 2nd at 2.23.
+       Held 1st on every December scan: Dec 3 1.75 (93.49%), Dec 9 2.22, Dec 18 1.94.
+       No clean before on this layer and grid, so it is shown as a hold, not red to green.
+       drainage services near me, Local Pack, 128-point grid, Dec 18 (1674244/1674246):
+       1st, 2.30, top 3 on 108 of 128. Real LeadSnap capture, split in two crops:
+       the table (top 7 rows, x 0-700 y 0-440) and the map with its date and keyword
+       header (x 722-1401). Rows from 8th down are cut. -->
   <section>
     <div class="rail">
       <div class="block">
-        <p class="pill lbl">Now, 3 December 2026</p>
-        <h3 class="t26">Placed <em>1st</em>, average rank 1.75</h3>
+        <p class="pill lbl">Now, 18 December 2026</p>
+        <h3 class="t26">Placed <em>1st</em>, average rank 1.94</h3>
         <div class="prose">
-          <p>drainage services vancouver, Local Pack. 158 of 169 points in the top 3. It read 2nd on 27 November.</p>
+          <p>This is drainage services vancouver on the Local Pack, 169 points across the city.
+            Mamba shows in the top 3 on 90.53% of the grid, and it placed 1st on all 3 scans we
+            ran in December (1.75 on the 3rd, 2.22 on the 9th, 1.94 on the 18th).</p>
+          <p>Same day, drainage services near me placed 1st too, average rank 2.30, top 3 on
+            108 of 128 points on a different grid.</p>
         </div>
       </div>
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-mamba-dsv-AFTER-2026-12-03.jpg"
-             width="1000" height="1027" loading="lazy" decoding="async"
-             alt="LeadSnap heatmap for Mamba Drainage Services, keyword drainage services vancouver, 3 December 2026, on a 13 by 13 grid of 169 points covering 186.25 square kilometres. Average rank 1.75 placing 1st, top 3 coverage 93.49%, market share 100%.">
+      <div class="shot-box ls-split">
+        <div class="panx" tabindex="0">
+          <img class="shot" src="../assets/proof/2026-12/mamba/mamba-leadsnap-2026-12-18-localpack-drainage-services-vancouver-table-1st-1.94.jpg"
+               width="700" height="440" loading="lazy" decoding="async"
+               alt="LeadSnap Local Pack ranking table for drainage services vancouver, 18 December 2026: Mamba Drainage Services placed 1st with average rank 1.94 and top 3 on 90.53% of the grid, ahead of Modern Drainage Ltd at 2.23.">
+        </div>
+        <div class="panx">
+          <img class="shot" src="../assets/proof/2026-12/mamba/ls-mamba-2026-12-18-localpack-drainage-services-vancouver-map.jpg"
+               width="679" height="707" loading="lazy" decoding="async"
+               alt="LeadSnap Local Pack map for Mamba Drainage Services, drainage services vancouver, 18 December 2026 at 4:10 pm, 169 points over Vancouver, most pins ranked 1 or 2 from Stanley Park down to Bridgeport.">
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 5. GOOGLE ADS ============
-       Real Google Ads UI crop, All campaigns, Last 30 days, Nov 3 to Dec 2 2026
-       against the 30 days before. Cropped to the date bar and the four tiles. -->
+  <!-- ============ 5. SEARCH CONSOLE ============
+       Real Search Console tile, property https://mambadrainageservices.com/, web search,
+       read live Wed 23 Dec 2026: Total clicks 393 last 3 months against 129 same period
+       last year. Clicks only: impressions (54.9K against 12.1K) are padded by our own
+       LeadSnap scan days, so they are never quoted. 285x244 tile, shown at its own size. -->
   <section>
     <div class="rail">
       <div class="block">
-        <p class="pill lbl">Google Ads</p>
-        <h3 class="t26">Conversions <em>3.00</em>, up 2.00</h3>
+        <p class="pill lbl">Search Console</p>
+        <h3 class="t26"><em>393</em> clicks from Google in the last 3 months</h3>
         <div class="prose">
-          <p>3 November to 2 December 2026, against the 30 days before. Clicks 57, up 12. Conversion rate 5.26%, up 3.04 points.</p>
+          <p>The same 3 months a year earlier brought 129, so that's about 3 times the clicks.
+            We only count clicks here, because our own rank scans pad the impression numbers.</p>
         </div>
       </div>
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/cs/mamba/mamba-ads-last30-nov3-dec2-2026-crop2.jpg"
-             alt="Google Ads campaigns view for Mamba Drainage Services, last 30 days, November 3 to December 2, 2026: 799 impressions up 32, 57 clicks up 12, 3.00 conversions up 2.00, conversion rate 5.26% up 3.04%"
-             width="868" height="244" loading="lazy" decoding="async">
+      <div class="shot-box tile">
+        <img class="shot shot-sm" src="../assets/proof/2026-12/mamba/mamba-gsc-clicks-last-3-months-393-vs-129.jpg"
+             width="285" height="244" loading="lazy" decoding="async"
+             alt="Google Search Console total clicks for Mamba Drainage Services, read 23 December 2026: 393 in the last 3 months against 129 in the same period last year">
       </div>
     </div>
   </section>
@@ -290,34 +296,36 @@
         <div class="prose">
           <p>We post photo updates to the Google Business Profile, most weeks since June.</p>
           <p>We built new pages for services Mamba sells that had no page.</p>
-          <p>The ads run on trenchless work only, by Mamba's choice.</p>
         </div>
       </div>
     </div>
     <!-- back to the index, inside the last content section (VISUAL-QA root cause 6) -->
     <div class="rail csbar">
-      <a href="../case-studies.html">&#8592; Back to all case studies</a>
+      <a href="/case-studies">&#8592; Back to all case studies</a>
     </div>
   </section>
 
-  <!-- ============ 7. CTA BAND ============ -->
+  <!-- ============ 7. CTA BAND ============
+       His homepage closing CTA, word for word (rgm-site/backups/2026-11-04/index.html). -->
   <section>
     <div class="rail">
       <div class="band">
         <div class="band-in">
           <img src="../assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
           <span class="pill">Get started</span>
-          <h2 class="t56">Stop being invisible on <em>Google</em></h2>
-          <p class="muted">Send us your business. You get back a free three minute video: where you
-            sit on the local map, and what is holding the position down.</p>
+          <h2 class="t56">3 Minutes to See Where You <em>Rank</em></h2>
+          <p class="muted">Fill out the form and we'll record your personal analysis with the
+            exact things that need to happen for you to rank in the top 3 in your area. No
+            technical know-how needed.</p>
           <div class="band-btns">
-            <a class="btn" href="../free-analysis.html">Get my free analysis</a>
+            <a class="btn" href="/free-analysis">Get my free analysis</a>
             <a class="btn btn-wa" href="https://wa.me/19022790345" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
             </a>
           </div>
-          <p class="small muted">One business per category per service area. No long term contract.</p>
+          <p class="small muted">Start getting calls from Google. It takes 3 minutes and the fix
+            list is yours to keep.</p>
         </div>
       </div>
     </div>
@@ -332,7 +340,7 @@
     <div class="foot">
 
       <div class="foot-brand">
-        <a class="mark" href="../index.html" aria-label="RG Marketing home">
+        <a class="mark" href="/" aria-label="RG Marketing home">
           <img src="../assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
           <span>Marketing</span>
         </a>
@@ -343,34 +351,43 @@
       <div class="foot-col">
         <h3>Navigate</h3>
         <ul>
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../case-studies.html">Case studies</a></li>
-          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/case-studies">Case studies</a></li>
+          <li><a href="/blog">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/seo-for-movers">SEO for movers</a></li>
+          <li><a href="/google-business-profile-optimization">Google Business Profile optimization</a></li>
         </ul>
       </div>
 
       <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
-          <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
-          <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
-          <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
-          <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
-          <li><a href="../case-studies/everfinish.html">Everfinish</a></li>
-          <li><a href="../case-studies/mamba-drainage.html">Mamba Drainage</a></li>
-          <li><a href="../case-studies/always-best-moving.html">Always Best Moving</a></li>
-          <li><a href="../case-studies/picasshome.html">Picasshome Painting</a></li>
-          <li><a href="../case-studies/serve-ninja.html">Serve Ninja Legal Support</a></li>
+          <li><a href="/case-studies/local-movers">Local Movers Surrey Ltd</a></li>
+          <li><a href="/case-studies/sharon-babaeva">Sharon Babaeva</a></li>
+          <li><a href="/case-studies/toronto-restoration">Toronto Restoration Services</a></li>
+          <li><a href="/case-studies/mamba-drainage">Mamba Drainage Services</a></li>
+          <li><a href="/case-studies/always-best-moving">Always Best Moving</a></li>
+          <li><a href="/case-studies/ld-movers">LD Movers</a></li>
+          <li><a href="/case-studies/picasshome">Picasshome Painting</a></li>
+          <li><a href="/case-studies/serve-ninja">Serve Ninja Legal Support</a></li>
+          <li><a href="/case-studies/co-painting">Co Painting</a></li>
+          <li><a href="/case-studies/everfinish">Everfinish</a></li>
         </ul>
       </div>
 
       <div class="foot-col">
         <h3>Get started</h3>
         <ul>
-          <li><a href="../free-analysis.html">Free analysis</a></li>
-          <li><a href="../book-a-call.html">Book a call</a></li>
-          <li><a href="../terms.html">Terms and privacy</a></li>
+          <li><a href="/free-analysis">Free analysis</a></li>
+          <li><a href="/book-a-call">Book a call</a></li>
+          <li><a href="/terms">Terms and privacy</a></li>
         </ul>
       </div>
 
@@ -422,9 +439,9 @@
     {
       "@type": "Article",
       "headline": "Mamba Drainage Services, 10th to 1st on drainage vancouver",
-      "description": "On 28 October 2025 Mamba Drainage Services sat 10th in Google's local list for drainage vancouver. LeadSnap heatmap scans, 169 points each: on 22 January 2026, 10th on average rank 15.83, top 3 coverage 7.69%; on 4 April 2026, Local Pack, 1st on average rank 3.46, top 3 coverage 57.4%. On 3 December 2026, Local Pack, 1st on drainage services vancouver, average rank 1.75, top 3 coverage 93.49%. Google Ads, 3 November to 2 December 2026 against the 30 days before: 3.00 conversions, up 2.00, and 57 clicks, up 12, at a 5.26% conversion rate.",
+      "description": "On 28 October 2025 Mamba Drainage Services sat 10th in Google's local list for drainage vancouver. LeadSnap heatmap scans, 169 points each: on 22 January 2026, 10th on average rank 15.83, top 3 coverage 7.69%; on 4 April 2026, Local Pack, 1st on average rank 3.46, top 3 coverage 57.4%. On 18 December 2026, Local Pack, 1st on drainage services vancouver, average rank 1.94, top 3 coverage 90.53%, 1st on every December scan. Search Console: 393 clicks in the last 3 months against 129 in the same period a year earlier.",
       "datePublished": "2026-09-16",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-23",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/mamba-drainage",
       "author": {
         "@type": "Organization",

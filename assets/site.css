@@ -552,6 +552,13 @@ footer{border-top:1px solid var(--ink-10);padding-block:var(--sect) 24px}
 .foot{display:grid;
   grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.2fr);
   gap:48px 24px;align-items:start}
+/* 2026-12-23: footers that carry the Services column have six blocks
+   (brand + five columns). Give those six tracks so Contact stays on the
+   first row; the homepage stacks Services under Navigate and keeps five.
+   Desktop only, so the 1040 and 560 reflows below still win. */
+@media (min-width:1041px){
+  .foot:has(> :nth-child(6)){grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1.2fr)}
+}
 .foot-brand,.foot-col{display:grid;gap:12px;align-content:start;justify-items:start;min-width:0}
 /* ---- The brand stack is a logo, a 26px headline and a 14px line, three
    different sizes in a row, so the 12px that suits a list of 14px links is
@@ -579,7 +586,7 @@ footer{border-top:1px solid var(--ink-10);padding-block:var(--sect) 24px}
   margin-top:24px;padding-top:24px;border-top:1px solid var(--ink-10)}
 .foot-btm p{margin:0}
 
-/* footer reflow. 5 columns -> 2 with the brand across the top -> 1. */
+/* footer reflow. 5 or 6 columns -> 2 with the brand across the top -> 1. */
 @media (max-width:1040px){
   .foot{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
   .foot-brand{grid-column:1/-1;max-width:52ch}
@@ -917,3 +924,82 @@ footer,.foot,.foot-col,.foot-brand,.foot-btm,
 .board tr.is-client th,.board tr.is-client td{color:var(--ink)}
 .board tr.is-client{background:var(--ink-04)}
 .board-wrap{overflow-x:auto}
+
+/* =====================================================================
+   2026-12-23 SCREENSHOT RENDERING RULES (BRIEF.md 0.3, site rebuild).
+   Rendering only. No colour, type or spacing token changes; every value
+   below reuses an existing token (--card, --ink-*, --field, --gutter).
+   ===================================================================== */
+
+/* ---- (1) class B wide screenshots on a phone. Inside the existing .panx
+   scroller the export renders at a fixed 720 or 840 px, so the numbers in a
+   1235-1568 px GBP / Ads / GSC chart read at a legible scale instead of at
+   the export's own full width. Height follows the file's ratio. The bar is
+   forced on (overflow-x:scroll) so the pan is visible before anyone swipes.
+   ls-* map crops keep their own fit-the-card rule further up. ---- */
+@media (max-width:700px){
+  .panx.pan-720,.panx.pan-840{overflow-x:scroll}
+  .panx.pan-720 img:not([hidden]):not([src*="/ls-"]):not(.shot-sm){width:720px;max-width:none;height:auto}
+  .panx.pan-840 img:not([hidden]):not([src*="/ls-"]):not(.shot-sm){width:840px;max-width:none;height:auto}
+}
+/* above the phone break a class B shot fills its card up to 1024 px, centred */
+@media (min-width:701px){
+  .panx:is(.pan-720,.pan-840) img:not([src*="/ls-"]):not(.shot-sm){max-width:1024px;margin-inline:auto}
+}
+
+/* ---- (2) class C small tiles, files narrower than 600 px. Shown at their
+   own pixel size or smaller, never blown up past it, centred in the card.
+   Beats .shot{width:100%} and, on a phone, the .panx natural-width rule. ---- */
+.shot.shot-sm,img.shot-sm{display:block;width:auto;max-width:100%;height:auto;
+  margin-inline:auto;justify-self:center}
+@media (max-width:700px){
+  .panx img.shot-sm:not([hidden]){width:auto;max-width:100%}
+  .panx:has(>img.shot-sm){overflow-x:visible;padding-bottom:0}
+}
+
+/* ---- (3) before/after map pairs. Figures align to the top and keep the
+   same column width; the Before/After tag reads above its image. The page's
+   own .rmap-ba rules set the grid and the figure card, these only add the
+   alignment and the tag order (one step more specific than the page's
+   `.rmap-ba figcaption`, so the padding flip wins). ---- */
+.rmap-ba{align-items:start}
+.rmap-ba>figure{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.rmap-ba>figure>figcaption{order:-1;padding:4px 10px 12px}
+/* Optional aspect box, for a pair whose two ratios differ by more than 8%.
+   Wrap each img in <div class="ba-box"> and set the TALLER image's ratio on
+   the pair, e.g. <div class="rmap-ba" style="--ba-ratio:644/1006">. The
+   box takes that ratio; the image sits inside at its own ratio (contain),
+   card white behind, nothing cropped or stretched. Only while the pair sits
+   side by side: at 760 px and under the page stacks the pair to one column,
+   and the box gets out of the way so the .panx / ls- phone rules apply as
+   they always have. */
+@media (min-width:761px){
+  .rmap-ba .ba-box{display:grid;place-items:center;width:100%;
+    aspect-ratio:var(--ba-ratio,1);background:var(--card);border-radius:9px;overflow:hidden}
+  .rmap-ba .ba-box>img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+}
+@media (max-width:760px){
+  .rmap-ba .ba-box{display:contents}
+}
+
+/* ---- (4) homepage hero results tiles, 2x2. White card surface + 12px card
+   radius, the 8px chip radius and --ink-04 fill for the "see it" link, the
+   .gbp-n type treatment for the number. Two columns on a phone too, so two
+   tiles sit above the fold at 390x844. Reads left like every other card. */
+.rtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  width:100%;justify-self:stretch}
+.rtile{background:var(--card);border-radius:12px;padding:16px;
+  display:flex;flex-direction:column;gap:4px;min-width:0;
+  text-align:left;--jc:normal;--mi:0}
+.rtile *{text-align:inherit;--mi:0}
+.rtile>*{margin:0}
+.rtile-num{font-size:clamp(22px,2.6vw,32px);font-weight:500;letter-spacing:-.06em;
+  line-height:1.05;color:var(--stat-good);overflow-wrap:anywhere}
+.rtile-num em{color:var(--ink)}
+.rtile-line{font-size:14px;line-height:1.35;color:var(--ink)}
+.rtile-who{font-size:13px;line-height:1.35;color:var(--ink-56)}
+.rtile-see{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;
+  min-height:32px;padding:4px 10px;font-size:13px;font-weight:500;color:var(--ink-56);
+  background:var(--ink-04);border-radius:var(--field);text-decoration:none}
+.rtile-see:hover{color:var(--ink)}
+@media (max-width:380px){.rtile{padding:12px}}

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-23">
 
 <style>
 /* free-analysis only. Everything else comes from assets/site.css. */
@@ -98,26 +98,12 @@
 /* ---- the real before/after LeadSnap pair (section 4) ----------------
    Replaced the drawn SVG grid on 2026-09-16, so .heat-img went with it.
 
-   These were two panes side by side, which sounds right - before against
-   after in one move - and was the one page where the evidence could not be
-   read. Half a 1072px rail is 484px, so a 1400px export rendered at a 34.6%
-   linear scale on desktop and 22.3% at 400px, with no pan and no zoom on
-   either. The figures this section publishes (1st, 100.00%, 42.6%) were
-   physically unreadable in the screenshot that is supposed to source them,
-   which is the whole point of publishing the screenshot.
-
-   One pane per row now. Each export gets the full rail, 1024px, a 73.1%
-   linear scale - the same read every case study gives - and .panx hands it
-   its own scroll under 700px so the phone reads it at 100%. Before and
-   after still read in one move, down the page instead of across it, and
-   each pane still carries its own dated header.
-
-   No aspect-ratio on the shot. The pair is 1400x1079 and 1400x869, and one
-   shared ratio box meant the shorter July export painted 484x300 inside a
-   484x373 box: 72.6px of dead card under it, 19.5% of the box. Each export
-   is now its own height, which is also the only honest way to show two
-   scans that genuinely are different shapes. */
-.scans{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gutter)}
+   2026-12-24: one column on phones, side by side from 900px so before and
+   after read in one look. Each shot sits in a box at the taller export's
+   ratio (1000x1143) with object-fit:contain, so the two cards line up and
+   neither map is stretched or cropped. */
+.scans{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gutter);align-items:start}
+@media (min-width:900px){.scans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scan-pane{display:grid;grid-template-rows:auto auto auto auto 1fr;
   padding:20px;min-width:0}
 /* The header and the three rows used to size themselves to half a rail. Now
@@ -132,6 +118,13 @@
 .scan-tag{font-size:16px;font-weight:500;letter-spacing:-.05em}
 .scan-shot{display:grid;align-content:start;min-width:0;margin-top:16px}
 .scan-shot .shot{border-radius:6px}
+/* side by side, the box keeps the taller ratio and contain shows the shorter export whole; stacked on a phone, each export keeps its own height */
+.scan-shot.panx img.shot{display:block;width:100%;max-width:640px;height:auto;margin-inline:auto}
+@media (min-width:900px){.scan-shot.panx img.shot{aspect-ratio:1000/1143;object-fit:contain;object-position:50% 0}}
+@media (max-width:520px){
+  .scan-pane .scan-shot{margin-inline:-20px}
+  .scan-shot.panx img.shot{max-width:100%;border-radius:0}
+}
 
 @media (max-width:980px){
   .hero-2{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -141,13 +134,15 @@
   .choices{grid-template-columns:minmax(0,1fr)}
 }
 .done-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.skip{margin-top:28px;padding-top:24px;border-top:1px solid var(--ink-10);
+/* was .skip, which collides with the site-wide skip link rule (.skip{position:absolute;left:-9999px}) and kept this block off screen */
+.dfy{margin-top:28px;padding-top:24px;border-top:1px solid var(--ink-10);
   display:grid;gap:10px;justify-items:start}
-.skip h3{margin:0}
-.skip-list{list-style:none;margin:2px 0;padding:0;display:grid;gap:7px}
-.skip-list li{font-size:15px;padding-left:24px;position:relative}
-.skip-list li::before{content:"\2713";position:absolute;left:0;top:0;font-size:13px}
-.skip .btn{margin-top:6px}
+.dfy h3{margin:0}
+.dfy,.dfy p,.dfy h3{text-align:left}
+.dfy-list{list-style:none;margin:2px 0;padding:0;display:grid;gap:7px}
+.dfy-list li{font-size:15px;padding-left:24px;position:relative}
+.dfy-list li::before{content:"\2713";position:absolute;left:0;top:0;font-size:13px}
+.dfy .btn{margin-top:6px}
 </style>
 <script src="assets/track.js?v=2026-09-17b"></script>
 <script src="assets/ui.js?v=2026-10-06" defer></script>
@@ -157,11 +152,11 @@
 <!-- ============ NAV ============ -->
 <header class="nav">
   <div class="nav-in">
-    <a class="mark" href="index.html" aria-label="RG Marketing home">
+    <a class="mark" href="/" aria-label="RG Marketing home">
       <img src="assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
       <span>Marketing</span>
     </a>
-    <a class="btn btn-sm" href="free-analysis.html">Get my free analysis</a>
+    <a class="btn btn-sm" href="/free-analysis">Get my free analysis</a>
   </div>
 </header>
 
@@ -179,7 +174,7 @@
 
       <ul class="ticks">
         <li><span class="tick" aria-hidden="true">&#10003;</span>
-          <span>Your rank at every point across the area you serve, not one search from one spot.</span></li>
+          <span>Where you rank on Google Maps from every spot across the area you serve.</span></li>
         <li><span class="tick" aria-hidden="true">&#10003;</span>
           <span>The businesses above you in the top 3, and what they have that you don't.</span></li>
         <li><span class="tick" aria-hidden="true">&#10003;</span>
@@ -205,11 +200,7 @@
           </div>
         </div>
 
-        <!-- No server on this build. Rather than swallow the lead, the last step hands
-             the filled details to the visitor's own email or WhatsApp client, prefilled and
-             addressed to roham@rghiasi.com. To move to a real endpoint, set
-             window.RGM_FORM_ENDPOINT before this page's script runs: the handler then POSTs
-             there and only shows the success state on a 2xx. -->
+        <!-- Posts to FormSubmit -> rohamghiasicw@gmail.com -> lead watcher -> Telegram (see seo-board/site-rebuild-2026-12-23/lead-alerts.md). A non-2xx falls back to prefilled email / WhatsApp. -->
         <form id="faForm" novalidate>
 
           <!-- step 1 -->
@@ -297,7 +288,7 @@
 
         <p class="consent">We use these details to run the analysis and send it back to you.
           Nothing else, and we never pass them on. Full detail on the
-          <a href="terms.html" style="text-decoration:underline;text-underline-offset:3px">terms and privacy page</a>.</p>
+          <a href="/terms" style="text-decoration:underline;text-underline-offset:3px">terms and privacy page</a>.</p>
       </div>
 
       <!-- success state. Two shapes: #sendWrap when the details still have to be
@@ -327,19 +318,20 @@
 
         <dl class="recap" id="recap"></dl>
 
-        <!-- their /main-ty "Skip The Work" block -->
-        <div class="skip">
-          <span class="pill">Skip the work</span>
-          <h3 class="t26">Want Us To Do This For <em>you</em>?</h3>
-          <p class="small muted">The analysis gets you started. Ranking in the top 3 takes the
-            full build.</p>
-          <ul class="skip-list">
-            <li>Google Business Profile optimization</li>
-            <li>Website and area pages</li>
-            <li>Citations and local authority</li>
+        <!-- done-for-you block, rewritten 2026-12-23 in Roham's voice (was copied from ProfResults) -->
+        <div class="dfy">
+          <span class="pill">Done for you</span>
+          <h3 class="t26">Would you rather we just <em>do it</em>?</h3>
+          <p class="small muted">The video shows you the fixes. Getting into the top 3 means doing
+            all of them properly, on your Google profile, your website and your citations, and
+            that's the work we do every month for our clients.</p>
+          <ul class="dfy-list">
+            <li>Google profile SEO</li>
+            <li>Website SEO</li>
+            <li>Citations</li>
           </ul>
-          <p class="small muted">We handle all of it.</p>
-          <a class="btn" href="book-a-call.html">See How We Get You to The Top 3</a>
+          <p class="small muted">If you'd like, we can go through it on a call sometime this week.</p>
+          <a class="btn" href="/book-a-call">Book a call this week</a>
         </div>
       </div>
     </div>
@@ -400,7 +392,7 @@
     <div class="head mid">
       <span class="pill">What you get</span>
       <h2 class="t40">What is in the <em>video</em>.</h2>
-      <p class="lede">Three minutes, screen recorded, your profile on screen
+      <p class="lede">It's about 3 minutes long, a screen recording with your profile on screen
         the whole time.</p>
     </div>
 
@@ -408,20 +400,20 @@
       <div class="card">
         <span class="ico" aria-hidden="true">&#9632;</span>
         <h3 class="t26">The grid</h3>
-        <p class="small muted">Your rank at every point on a grid over your
-          area. Where you win, and where the calls go to someone else.</p>
+        <p class="small muted">We show your rank at every point on a grid over
+          your area, so you can see where you win and where the calls go to someone else.</p>
       </div>
       <div class="card">
         <span class="ico" aria-hidden="true">&#9650;</span>
         <h3 class="t26">The gap</h3>
-        <p class="small muted">The top 3 where you're losing, side by side
-          with you. Categories, reviews, services, photos.</p>
+        <p class="small muted">We put the top 3 next to you in the spots where
+          you're losing and compare categories, reviews, services and photos.</p>
       </div>
       <div class="card">
         <span class="ico" aria-hidden="true">&#9679;</span>
         <h3 class="t26">The fix list</h3>
-        <p class="small muted">What needs to happen, by impact. Profile, then
-          site, then citations. Run it yourself if you want.</p>
+        <p class="small muted">What needs to happen, biggest fix first, starting with your Google
+          profile, then your website, then your citations. You can run it yourself if you want.</p>
       </div>
     </div>
   </div>
@@ -439,12 +431,14 @@
   <div class="rail">
     <div class="head mid">
       <span class="pill">A real scan</span>
-      <h2 class="t40">The same keyword, <em>ten weeks</em> apart.</h2>
-      <p class="lede">Every dot is one search from one spot. Green is top 3, yellow is further
-        down page one, red is nowhere. Mamba Drainage Services on "drainage vancouver", Local
-        Jan 22 to Apr 4, 169 points both times. Tenth to first. The full read
-        is on the <a href="case-studies/mamba-drainage.html">Mamba Drainage Services case
-        study</a>, and yours comes back in this format.</p>
+      <h2 class="t40">The same keyword, <em>10 weeks</em> apart.</h2>
+      <p class="lede">Green pins mean top 3 on Google. Every dot is one real search run
+        from one real spot in the service area. This is Mamba Drainage Services on "drainage
+        vancouver". Placed <em>10th</em>, average rank 15.83 on Jan 22, then placed <em>1st</em>,
+        average rank 3.46 on Apr 4. Both scans are 169 points. The January scan ran on Google Maps
+        and the April one on the Local Pack, over a slightly smaller grid (121 to 106 km&sup2;). Your video comes back looking like
+        this, and the full story is on the <a href="/case-studies/mamba-drainage">Mamba Drainage
+        Services case study</a>.</p>
     </div>
 
     <div class="scans">
@@ -453,7 +447,7 @@
           <span class="scan-tag">Before</span>
           <span class="tiny muted">22 January 2026</span>
         </div>
-        <div class="mrow"><span class="mrow-l">Position in market</span><span class="badge">10th</span></div>
+        <div class="mrow"><span class="mrow-l">Average rank 15.83</span><span class="badge">10th</span></div>
         <div class="mrow"><span class="mrow-l">Market share</span><span class="badge">18.05%</span></div>
         <div class="mrow"><span class="mrow-l">Top 3 coverage</span><span class="badge">7.69%</span></div>
         <div class="scan-shot panx" tabindex="0">
@@ -468,7 +462,7 @@
           <span class="scan-tag">After</span>
           <span class="tiny muted">4 April 2026</span>
         </div>
-        <div class="mrow"><span class="mrow-l">Position in market</span><span class="badge good">1st</span></div>
+        <div class="mrow"><span class="mrow-l">Average rank 3.46</span><span class="badge good">1st</span></div>
         <div class="mrow"><span class="mrow-l">Market share</span><span class="badge good">100.00%</span></div>
         <div class="mrow"><span class="mrow-l">Top 3 coverage</span><span class="badge good">57.4%</span></div>
         <div class="scan-shot panx" tabindex="0">
@@ -486,7 +480,7 @@
   <div class="rail">
     <div class="head mid">
       <span class="pill">How it runs</span>
-      <h2 class="t40">Three steps, no <em>meeting</em>.</h2>
+      <h2 class="t40">3 steps, no <em>meeting</em>.</h2>
     </div>
 
     <div class="rows">
@@ -523,15 +517,15 @@
       </details>
       <details open>
         <summary>Do I have to get on a call?</summary>
-        <p>No. The video goes to your inbox. Want to talk after? Book a call. If not, we leave you alone.</p>
+        <p>No. The video goes straight to your inbox. If you want to talk after, you can book a call, and if not we leave you alone.</p>
       </details>
       <details open>
         <summary>How do I know you can actually get me into the top 3?</summary>
-        <p>We audit your market first and only take it on if we're confident. Local Movers Surrey Ltd went from 10th to 1st on "movers surrey". The maps are on their <a href="case-studies/local-movers.html">case study</a>.</p>
+        <p>We audit your market first and only take it on if we're confident. Local Movers Surrey Ltd went from 11th to 1st on "movers surrey". The maps are on their <a href="/case-studies/local-movers">case study</a>.</p>
       </details>
       <details open>
         <summary>What do you actually work on?</summary>
-        <p>Three things. Your Google Business Profile gets optimized and posted to. Your website gets the service and area pages it's missing, written off real local research. Your citations get matched across the directories Google reads. Month to month, all on your own accounts.</p>
+        <p>We work on 3 things. Your Google Business Profile gets optimized and posted to. Your website gets the service and area pages it's missing, written off real local research. Your citations get matched across the directories Google reads. It runs month to month, all on your own accounts.</p>
       </details>
       <details open>
         <summary>Will this work for my specific type of business?</summary>
@@ -539,11 +533,11 @@
       </details>
       <details open>
         <summary>How long until I actually see results?</summary>
-        <p>Local Movers Surrey Ltd went from 4.44% to 100% market share between Jun 30 and Nov 3 2026. You see the map climb first. Once you're in the top 3 the phone rings, and that's where the return is.</p>
+        <p>Local Movers Surrey Ltd went from 11th to 1st on "movers surrey" between Apr 7 and Dec 14 2026, and the grid we track widened from 99 to 466 km² on the way. You see the map climb first. Once you're in the top 3 the phone rings, and that's where the return is.</p>
       </details>
       <details open>
         <summary>How much of my time does this require?</summary>
-        <p>One onboarding call and access to your Google Business Profile. After that we handle optimization, reviews, posts and citations. You keep running your business.</p>
+        <p>One onboarding call and access to your Google Business Profile. After that we handle your Google profile, your website pages and your citations. You keep running your business.</p>
       </details>
       <details open>
         <summary>Who records the video?</summary>
@@ -584,7 +578,7 @@
     <div class="foot">
 
       <div class="foot-brand">
-        <a class="mark" href="index.html" aria-label="RG Marketing home">
+        <a class="mark" href="/" aria-label="RG Marketing home">
           <img src="assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
           <span>Marketing</span>
         </a>
@@ -595,34 +589,43 @@
       <div class="foot-col">
         <h3>Navigate</h3>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="case-studies.html">Case studies</a></li>
-          <li><a href="blog.html">Blog</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/case-studies">Case studies</a></li>
+          <li><a href="/blog">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/seo-for-movers">SEO for movers</a></li>
+          <li><a href="/google-business-profile-optimization">Google Business Profile optimization</a></li>
         </ul>
       </div>
 
       <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
-          <li><a href="case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
-          <li><a href="case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
-          <li><a href="case-studies/ld-movers.html">LD Movers</a></li>
-          <li><a href="case-studies/co-painting.html">Co Painting</a></li>
-          <li><a href="case-studies/everfinish.html">Everfinish</a></li>
-          <li><a href="case-studies/mamba-drainage.html">Mamba Drainage</a></li>
-          <li><a href="case-studies/always-best-moving.html">Always Best Moving</a></li>
-          <li><a href="case-studies/picasshome.html">Picasshome Painting</a></li>
-          <li><a href="case-studies/serve-ninja.html">Serve Ninja Legal Support</a></li>
+          <li><a href="/case-studies/local-movers">Local Movers Surrey Ltd</a></li>
+          <li><a href="/case-studies/sharon-babaeva">Sharon Babaeva</a></li>
+          <li><a href="/case-studies/toronto-restoration">Toronto Restoration Services</a></li>
+          <li><a href="/case-studies/mamba-drainage">Mamba Drainage Services</a></li>
+          <li><a href="/case-studies/always-best-moving">Always Best Moving</a></li>
+          <li><a href="/case-studies/ld-movers">LD Movers</a></li>
+          <li><a href="/case-studies/picasshome">Picasshome Painting</a></li>
+          <li><a href="/case-studies/serve-ninja">Serve Ninja Legal Support</a></li>
+          <li><a href="/case-studies/co-painting">Co Painting</a></li>
+          <li><a href="/case-studies/everfinish">Everfinish</a></li>
         </ul>
       </div>
 
       <div class="foot-col">
         <h3>Get started</h3>
         <ul>
-          <li><a href="free-analysis.html">Free analysis</a></li>
-          <li><a href="book-a-call.html">Book a call</a></li>
-          <li><a href="terms.html">Terms and privacy</a></li>
+          <li><a href="/free-analysis">Free analysis</a></li>
+          <li><a href="/book-a-call">Book a call</a></li>
+          <li><a href="/terms">Terms and privacy</a></li>
         </ul>
       </div>
 
@@ -665,12 +668,12 @@
   "@type":"FAQPage",
   "mainEntity":[
     {"@type":"Question","name":"Is this actually free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No cost, no obligation, no sales pitch. You keep the video and the fix list, and you can run it yourself."}},
-    {"@type":"Question","name":"Do I have to get on a call?","acceptedAnswer":{"@type":"Answer","text":"No. The video goes to your inbox. Want to talk after? Book a call. If not, we leave you alone."}},
-    {"@type":"Question","name":"How do I know you can actually get me into the top 3?","acceptedAnswer":{"@type":"Answer","text":"We audit your market first and only take it on if we're confident. Local Movers Surrey Ltd went from 10th to 1st on movers surrey on the same 169 points. The maps are on their case study."}},
-    {"@type":"Question","name":"What do you actually work on?","acceptedAnswer":{"@type":"Answer","text":"Three things. Your Google Business Profile gets optimized and posted to. Your website gets the service and area pages it's missing, written off real local research. Your citations get matched across the directories Google reads. Month to month, all on your own accounts."}},
+    {"@type":"Question","name":"Do I have to get on a call?","acceptedAnswer":{"@type":"Answer","text":"No. The video goes straight to your inbox. If you want to talk after, you can book a call, and if not we leave you alone."}},
+    {"@type":"Question","name":"How do I know you can actually get me into the top 3?","acceptedAnswer":{"@type":"Answer","text":"We audit your market first and only take it on if we're confident. Local Movers Surrey Ltd went from 11th to 1st on movers surrey. The maps are on their case study."}},
+    {"@type":"Question","name":"What do you actually work on?","acceptedAnswer":{"@type":"Answer","text":"We work on 3 things. Your Google Business Profile gets optimized and posted to. Your website gets the service and area pages it's missing, written off real local research. Your citations get matched across the directories Google reads. It runs month to month, all on your own accounts."}},
     {"@type":"Question","name":"Will this work for my specific type of business?","acceptedAnswer":{"@type":"Answer","text":"If you're a Canadian local business with a real service area, yes. We've ranked movers, painters, drainage companies and cabinet refinishers. If your market's too competitive, the video says so."}},
-    {"@type":"Question","name":"How long until I actually see results?","acceptedAnswer":{"@type":"Answer","text":"Local Movers Surrey Ltd went from 4.44% to 100% market share between Jun 30 and Nov 3 2026. You see the map climb first. Once you're in the top 3 the phone rings, and that's where the return is."}},
-    {"@type":"Question","name":"How much of my time does this require?","acceptedAnswer":{"@type":"Answer","text":"One onboarding call and access to your Google Business Profile. After that we handle optimization, reviews, posts and citations. You keep running your business."}},
+    {"@type":"Question","name":"How long until I actually see results?","acceptedAnswer":{"@type":"Answer","text":"Local Movers Surrey Ltd went from 11th to 1st on movers surrey between Apr 7 and Dec 14 2026, and the grid we track widened from 99 to 466 km² on the way. You see the map climb first. Once you're in the top 3 the phone rings, and that's where the return is."}},
+    {"@type":"Question","name":"How much of my time does this require?","acceptedAnswer":{"@type":"Answer","text":"One onboarding call and access to your Google Business Profile. After that we handle your Google profile, your website pages and your citations. You keep running your business."}},
     {"@type":"Question","name":"Who records the video?","acceptedAnswer":{"@type":"Answer","text":"Roham, one business at a time. It's a screen recording of your real profile and grid, not a template with your name dropped in."}}
   ]
 }
@@ -680,28 +683,7 @@
 (function () {
   "use strict";
 
-  /* ------------------------------------------------------------------
-     WHERE THE LEADS GO.  Paste one URL between the quotes and the form
-     stops handing off to the visitor's mail app and posts silently in
-     the background instead.  The "we have it" screen only appears on a
-     2xx; any other response falls straight back to the Email / WhatsApp
-     buttons, so a broken endpoint still cannot swallow a lead.
-
-       window.RGM_FORM_ENDPOINT = "https://formsubmit.co/ajax/roham@rghiasi.com";
-
-     That one needs no account - the first submission emails a one-time
-     activation link to that address.  Formspree, Getform and a
-     Cloudflare Pages function all take the same JSON POST, so any of
-     them drops in here unchanged.  Left empty on purpose: an endpoint
-     that is not live yet would show "sent" for a lead that never
-     arrived, which is worse than asking the visitor to press send.
-     ------------------------------------------------------------------ */
-  /* LIVE. Needs one activation click: submit this form once yourself, then
-     open the email FormSubmit sends to roham@rghiasi.com and click the link
-     in it. Until that is done the endpoint answers with a not-activated body,
-     the handler above refuses to show the success state, and the visitor gets
-     the prefilled email and WhatsApp buttons instead. No lead is lost either
-     way; before activation they just arrive by hand rather than silently. */
+  /* Posts to FormSubmit -> rohamghiasicw@gmail.com -> lead watcher -> Telegram (see seo-board/site-rebuild-2026-12-23/lead-alerts.md). */
   window.RGM_FORM_ENDPOINT = window.RGM_FORM_ENDPOINT
     || "https://formsubmit.co/ajax/rohamghiasicw@gmail.com";
   /* Deliberately the gmail, NOT roham@rghiasi.com which the site shows publicly.
@@ -838,8 +820,7 @@
     }
     if (at < total - 1) { show(at + 1, true); return; }
 
-    /* last step. No backend on this build: swap to the success state locally.
-       Wire the collected object below to a real endpoint before launch. */
+    /* last step. Posts to FormSubmit -> rohamghiasicw@gmail.com -> lead watcher -> Telegram (see seo-board/site-rebuild-2026-12-23/lead-alerts.md). */
     var picked = form.querySelector('input[name="timing"]:checked');
     var data = {
       fullname: val("fullname"),
@@ -848,7 +829,10 @@
       website:  val("site"),
       company:  val("biz"),
       gmaps:    val("gmaps"),
-      timing:   picked ? picked.value : ""
+      timing:   picked ? picked.value : "",
+      page:     location.origin + location.pathname,
+      referrer: document.referrer,
+      _subject: "Free analysis request - " + (val("biz") || val("fullname"))
     };
 
     recap.innerHTML = "";

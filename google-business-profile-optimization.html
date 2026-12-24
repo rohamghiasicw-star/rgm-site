@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logos/marquee/rg-favicon.png" sizes="any">
+<title>Google Business Profile Optimization Service | Categories, Services, Photos and Posts | RG Marketing</title>
+<meta name="description" content="We set up your Google Business Profile: categories, services, description, photos and posts. Mamba Drainage went from 10th to 1st in 10 weeks.">
+<link rel="canonical" href="https://rgresults.ca/google-business-profile-optimization">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RG Marketing">
+<meta property="og:title" content="Google Business Profile Optimization Service">
+<meta property="og:description" content="Categories, services, description, photos and posts, checked against the top 3 in your area. Mamba Drainage went from 10th to 1st on drainage vancouver in 10 weeks.">
+<meta property="og:url" content="https://rgresults.ca/google-business-profile-optimization">
+<meta property="og:image" content="https://rgresults.ca/assets/leadsnap/ls-mamba-AFTER-2026-04-04.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/site.css?v=2026-12-23">
+
+<style>
+/* ---- page-local only. Everything else comes from assets/site.css ---- */
+
+/* hero opt-in: the homepage form, centred */
+.hero-form{width:100%;max-width:440px;justify-self:center}
+.form-note{font-size:14px;color:var(--ink-48);margin-top:10px;width:100%;text-align:center}
+.byline{font-size:14px;color:var(--ink-48)}
+.byline a{color:var(--ink-56)}
+@media (max-width:560px){
+  .inline-form .field{min-width:0}
+  .hero-form .btn{width:100%}
+}
+
+/* ---- labelled prose block ---- */
+.prose{max-width:64ch;display:grid;gap:16px;margin-inline:auto;text-align:left;--jc:normal;--mi:0}
+.prose p,.prose li{color:var(--ink-56);font-size:18px;letter-spacing:-.05em}
+.prose ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.prose li strong{color:var(--ink);font-weight:500}
+.prose a{color:var(--ink)}
+
+/* ---- map pairs: same width, tag above, nothing cropped or stretched.
+   Each pair whose two ratios differ by more than 8% sets --ba-ratio to the
+   taller image and uses the site.css .ba-box. ---- */
+.rmap{margin-top:var(--head-end)}
+.rmap + .rmap{margin-top:44px}
+.rmap-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:6px 18px;margin-bottom:14px;text-align:left}
+.rmap-who{margin:0;font-size:clamp(18px,2.2vw,22px);font-weight:500;letter-spacing:-.05em}
+.rmap-when{margin:0;font-size:13px;color:var(--ink-56)}
+.rmap-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.rmap-ba figure{margin:0;background:var(--card);border-radius:14px;padding:9px;
+  box-shadow:0 22px 44px -30px rgba(0,0,0,.42), 0 0 0 1px var(--ink-04)}
+.rmap-ba img{display:block;width:100%;height:auto;border-radius:9px}
+.pair-pan{width:100%}
+.rmap-tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;padding:5px 11px;border-radius:50px;
+  background:var(--ink-08);color:var(--ink-56)}
+.rmap-tag.is-after{background:var(--stat-good);color:#fff}
+.rmap-note{margin:14px auto 0;max-width:64ch;text-align:left;color:var(--ink-56);font-size:17px;letter-spacing:-.05em}
+@media (max-width:760px){ .rmap-ba{grid-template-columns:minmax(0,1fr)} }
+/* Fitted to a 390 px card, LeadSnap's stats text reads 7 to 8 px. On a phone every
+   map in both pairs renders 480 px wide inside a scroller with a visible bar: Mamba's
+   Avg Ranking line reads about 12 px, the place badges and most of each grid stay
+   in view, and the pairs stay one size. Sharon's crops carry smaller type (about 9 px
+   at 480), and 640 px pushed her grid off screen (tried 2026-12-24), so on phones only
+   each Sharon map gets a tighter crop of its own stats block above it (cut from the
+   same LeadSnap file, 254x102, shown at natural size, never upscaled) where the Avg
+   Ranking line reads at LeadSnap's own size. Desktop hides them: the full crops read
+   there. Beats the site's ls- fit-the-card rule. */
+@media (max-width:700px){
+  .rmap .panx.pair-pan{overflow-x:scroll;padding-bottom:10px;align-self:stretch;width:100%;max-width:100%;min-width:0}
+  .panx.pair-pan img[src*="/ls-"]:not([hidden]){width:480px;max-width:none;height:auto}
+}
+.rmap-ba img.rmap-stats{display:none}
+@media (max-width:700px){
+  .rmap-ba img.rmap-stats{display:block;width:254px;max-width:100%;height:auto;margin:10px 0 8px;border-radius:6px}
+}
+
+/* ---- calls cards (homepage .gbp-card), two up ---- */
+.gbp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter);align-items:stretch;margin-top:var(--head-end)}
+.gbp-card{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.gbp-shot{display:block;width:100%;height:auto;background:#202124}
+.gbp-card .panx{border-bottom:1px solid var(--ink-10);background:#202124}
+.gbp-body{padding:20px 22px 22px}
+.gbp-n{font-size:34px;font-weight:500;letter-spacing:-.06em;line-height:1.05;color:var(--stat-good)}
+.gbp-l{margin-top:6px;font-size:15px;color:var(--ink-56)}
+.gbp-w{margin-top:2px;font-size:14px;color:var(--ink-36)}
+@media (max-width:880px){.gbp-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.gbp-card .panx{padding-bottom:10px}}
+
+.faq-list{display:grid;gap:12px;max-width:760px;margin:var(--head-end) auto 0;text-align:left}
+
+.band-in img{height:30px;width:auto}
+
+/* footer: 6 columns once Services is in, so the desktop grid gets one more track */
+@media (min-width:1041px){
+  .foot{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1.3fr)}
+  .foot .btn-wa-sm{white-space:nowrap}
+}
+</style>
+<script src="assets/track.js?v=2026-09-17b"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV (shared) ============ -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="/">
+      <img src="assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
+      <span>Marketing</span>
+    </a>
+    <a class="btn btn-sm" href="/free-analysis">Get my free analysis</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 1. HERO ============
+       N22 / sales-writing R74 first screen: the service (H1), where (Canada), how it's
+       billed (month to month, the site's own line on about.html and book-a-call.html),
+       the opt-in button, and why trust us (the Mamba seed).
+       Seed: seo-board/site-rebuild-2026-12-23/clients/mamba.md, drainage vancouver,
+       Placed 10th, average rank 15.83 on Thu 22 Jan 2026 to Placed 1st, average rank 3.46
+       on Sat 4 Apr 2026. Ten weeks.
+       Opt-in: the homepage pattern, email hands off to /free-analysis?email=, so the lead
+       takes the alerted FormSubmit route with page + referrer (lead-alerts.md). -->
+  <section class="hero" id="signup">
+    <div class="rail">
+      <div class="stack">
+        <div><span class="pill">Google Business Profile</span></div>
+        <h1 class="t56">Google Business Profile <em>Optimization</em> Service</h1>
+        <p class="lede">We set up your Google Business Profile the way Google reads it. Categories,
+          services, description, photos and posts, all checked against the businesses already
+          sitting in the top 3 in your area.</p>
+        <p class="lede">That's how Mamba Drainage went from 10th to 1st on "drainage vancouver" in
+          10 weeks. It's month to month, for local businesses across Canada, and it starts with a
+          free look at where you rank now.</p>
+
+        <form class="inline-form hero-form" id="optin" novalidate="">
+          <input class="field" id="email" name="email" type="email" inputmode="email" autocomplete="email" aria-label="Your email address" placeholder="name@email.com" required="">
+          <button class="btn btn-form" type="submit">Get my free analysis</button>
+          <p class="form-note" id="formNote">No costs, no obligations, no annoying sales pitch. Guaranteed.</p>
+        </form>
+
+        <p class="byline">Written by <a href="/about">Roham Ghiasi</a>, RG Marketing. Updated Wednesday 23 December 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. THE MAP ============
+       Mamba (mamba.md): Thu 22 Jan 2026, 13x13, 169 points, 121.28 km2, Avg Ranking 15.83,
+       10th (layer not printed on the frame). Sat 4 Apr 2026, Local pack, 13x13, 169 points,
+       105.76 km2, 3.46, 1st, Top 3 57.4%. Both on screen in the crops.
+       December hold (mamba.md, scans 1674254 etc.): drainage services vancouver, Local
+       Pack, 1st on Thu 3 Dec, Wed 9 Dec and Fri 18 Dec 2026. Text only.
+       No "still 1st" on drainage vancouver (BRIEF 0.2).
+       Ratios 1143/1000 vs 1051/1000 differ by 8.75%, so the aspect box at 1000/1143.
+       Sharon (sharon.md): Google Maps, same 169 points over 134.75 km2.
+       Fri 27 Nov 2026 Avg 20.00, 53rd. Mon 21 Dec 2026 Avg 3.43, 2nd, Top 3 47.34%. 24 days.
+       What we did: main category set to Life insurance agency, a page per main service
+       (sharon.md + her sop-ledger, 30 Nov to 2 Dec 2026). Rankings only, never calls.
+       Ratios 733/687 vs 954/708 differ by 26%, so the aspect box at 708/954. -->
+  <section id="maps">
+    <div class="rail">
+      <div class="head mid">
+        <span class="pill">The map</span>
+        <h2 class="t40">What does it look like <em>on the map</em>?</h2>
+        <p class="lede">Green pins mean top 3 on Google. Every dot is one real search run
+          from one real spot in the service area.</p>
+      </div>
+
+      <div class="rmap">
+        <div class="rmap-head">
+          <p class="rmap-who">Mamba Drainage Services, Vancouver BC</p>
+          <p class="rmap-when">drainage vancouver, Jan 22 to Apr 4, grid 121 then 106 km&sup2;</p>
+        </div>
+        <div class="rmap-ba" style="--ba-ratio:1000/1143">
+          <figure>
+            <figcaption><span class="rmap-tag">Before</span></figcaption>
+            <div class="panx pair-pan" tabindex="0">
+              <div class="ba-box">
+                <img src="assets/leadsnap/ls-mamba-BEFORE-2026-01-22.jpg" width="1000" height="1143" loading="lazy" decoding="async"
+                     alt="LeadSnap heatmap for Mamba Drainage Services, keyword drainage vancouver, 22 January 2026. Average ranking 15.83 placing 10th, top 3 on 7.69% of the grid, on a 13 by 13 grid of 169 points covering 121.28 square kilometres. Most pins over Vancouver are red.">
+              </div>
+            </div>
+          </figure>
+          <figure>
+            <figcaption><span class="rmap-tag is-after">After</span></figcaption>
+            <div class="panx pair-pan" tabindex="0">
+              <div class="ba-box">
+                <img src="assets/leadsnap/ls-mamba-AFTER-2026-04-04.jpg" width="1000" height="1051" loading="lazy" decoding="async"
+                     alt="LeadSnap Local Pack heatmap for Mamba Drainage Services, keyword drainage vancouver, 4 April 2026. Average ranking 3.46 placing 1st, top 3 on 57.4% of the grid, market share 100%, on a 13 by 13 grid of 169 points covering 105.76 square kilometres. The pins are green and yellow.">
+              </div>
+            </div>
+          </figure>
+        </div>
+        <p class="rmap-note">In January most of Vancouver was red and Mamba placed 10th. By April 4 it
+          placed 1st, average rank 3.46. This month it's 1st on "drainage services vancouver" in
+          all 3 of our December scans too. <a href="/case-studies/mamba-drainage">See the Mamba case study</a></p>
+      </div>
+
+      <div class="rmap">
+        <div class="rmap-head">
+          <p class="rmap-who">Sharon Babaeva, Richmond Hill ON</p>
+          <p class="rmap-when">life insurance agent richmond hill, Nov 27 to Dec 21, same 169 points</p>
+        </div>
+        <div class="rmap-ba" style="--ba-ratio:708/954">
+          <figure>
+            <figcaption><span class="rmap-tag">Before</span></figcaption>
+            <img class="rmap-stats" src="assets/proof/2026-12/sharon/sharon-stats-row-53rd-2026-11-27.jpg" width="254" height="102" loading="lazy" decoding="async"
+                 alt="LeadSnap stats for Sharon Babaeva on 27 November 2026: Avg Ranking 20.00 placing 53rd, Top 3% 0% placing 14th, Market Share 0.00% placing 14th">
+            <div class="panx pair-pan" tabindex="0">
+              <div class="ba-box">
+                <img src="assets/proof/2026-12/sharon/ls-sharon-statsmap-life-insurance-agent-richmond-hill-53rd-2026-11-27.jpg" width="687" height="733" loading="lazy" decoding="async"
+                     alt="LeadSnap Google Maps heatmap for Sharon Babaeva, keyword life insurance agent richmond hill, 27 November 2026. Average ranking 20.00 placing 53rd, top 3 on 0% of the grid, every pin red, on 169 points covering 134.75 square kilometres of Richmond Hill.">
+              </div>
+            </div>
+          </figure>
+          <figure>
+            <figcaption><span class="rmap-tag is-after">After</span></figcaption>
+            <img class="rmap-stats" src="assets/proof/2026-12/sharon/sharon-stats-row-2nd-2026-12-21.jpg" width="254" height="102" loading="lazy" decoding="async"
+                 alt="LeadSnap stats for Sharon Babaeva on 21 December 2026: Avg Ranking 3.43 placing 2nd, Top 3% 47.34% placing 3rd, Market Share 52.98% placing 3rd">
+            <div class="panx pair-pan" tabindex="0">
+              <div class="ba-box">
+                <img src="assets/proof/2026-12/sharon/ls-sharon-statsmap-life-insurance-agent-richmond-hill-2nd-2026-12-21.jpg" width="708" height="954" loading="lazy" decoding="async"
+                     alt="LeadSnap Google Maps heatmap for Sharon Babaeva, same keyword, 21 December 2026, on the same 13 by 13 grid of 169 points. Average ranking 3.43 placing 2nd, top 3 on 47.34% of the grid, the pins mostly green and yellow 1s to 5s.">
+              </div>
+            </div>
+          </figure>
+        </div>
+        <p class="rmap-note">Sharon's a life insurance agent. On Nov 27 every pin read 20 and she placed
+          53rd. We switched her main category to Life insurance agency and gave each main service its
+          own page. 24 days later she placed 2nd, average rank 3.43. <a href="/case-studies/sharon-babaeva">See Sharon's case study</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. CALLS ============
+       Serve Ninja (others.md): GBP Performance, Calls, Jul to Nov 2026, 84, +394.1% vs
+       Jul to Nov 2025, November 20 the best month. Engagement 21 Apr to 19 Aug 2026; GBP API monthly
+       calls (others.md line 23) read 17 in each of Aug, Sep and Oct, then 20 in November, so the
+       note says "held at 17 a month after we handed it back, then hit 20 in November" to match the chart. Image: the existing site crop
+       assets/cs/serve-ninja/gbp-calls-jul-nov-2026.jpg (same panel, same numbers, 1235x636,
+       the same size as the LM card so the two cards match).
+       Local Movers Surrey Ltd (local-movers.md): Calls, Jul to Nov 2026, 289, +2,308.3%,
+       October 73 the best month. No person named. -->
+  <section id="calls">
+    <div class="rail">
+      <div class="head mid">
+        <span class="pill">Straight off Google</span>
+        <h2 class="t40">Do the <em>calls</em> actually come?</h2>
+        <p class="lede">These are the Calls tabs from 2 of our clients' profiles, exactly as
+          Google shows them.</p>
+      </div>
+
+      <div class="gbp-grid">
+        <article class="gbp-card">
+          <div class="panx pan-720" tabindex="0">
+            <img class="gbp-shot" src="assets/cs/serve-ninja/gbp-calls-jul-nov-2026.jpg" width="1235" height="636" loading="lazy" decoding="async"
+                 alt="Google Business Profile Calls tab for Serve Ninja Legal Support showing 84 calls made from the profile from July to November 2026, up 394.1% on July to November 2025, with November, the best month, at 20 calls">
+          </div>
+          <div class="gbp-body">
+            <p class="gbp-n">84</p>
+            <p class="gbp-l">Calls made from the profile</p>
+            <p class="gbp-w">Calgary process server &middot; Jul to Nov 2026 &middot; up 394.1% on 2025</p>
+          </div>
+        </article>
+
+        <article class="gbp-card">
+          <div class="panx pan-720" tabindex="0">
+            <img class="gbp-shot" src="assets/gbp/local-movers-calls-2026-jul-nov.jpg" width="1235" height="636" loading="lazy" decoding="async"
+                 alt="Google Business Profile Calls tab for Local Movers Surrey Ltd showing 289 calls made from the profile from July to November 2026, up 2,308.3% on July to November 2025, with October, the best month, at 73 calls">
+          </div>
+          <div class="gbp-body">
+            <p class="gbp-n">289</p>
+            <p class="gbp-l">Calls made from the profile</p>
+            <p class="gbp-w">Surrey mover &middot; Jul to Nov 2026 &middot; up 2,308.3% on 2025</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="rmap-note">We worked on Serve Ninja from April 21 to August 19, 2026, and the calls
+        held at 17 a month after we handed it back, then hit 20 in November.
+        <a href="/case-studies/serve-ninja">See the Serve Ninja case study</a></p>
+      <p class="rmap-note">Run a moving company? Here's how we do <a href="/seo-for-movers">SEO for movers</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. WHAT'S INCLUDED + TIMING ============
+       N21 hard facts in a short list. Parts from his homepage step 02 ("Categories, services,
+       description, photos and posts, set against what the businesses already sitting in the
+       top 3 are filed under"). Numbers from profresults-sop section M: M19 categories (every
+       true one), M30 services 30 to 40, M35 descriptions of 300 characters or less for the
+       top 20, M20 complete profile, M24 special hours for every holiday, set ahead.
+       Reviews are out of scope (mem LESSON 2026-12-10). No price (N21: NEEDS OWNER).
+       Timing: Sharon 24 days (sharon.md), Mamba 10 weeks (mamba.md), Serve Ninja 10th,
+       9.87 on Tue 21 Apr 2026 to 3rd, 3.94 on Thu 2 Jul 2026, Google Maps, 574.71 vs
+       731.59 km2 (others.md). "Few weeks" then site and citations: M1 + his step 03. -->
+  <section id="included">
+    <div class="rail">
+
+      <div class="block">
+        <p class="pill lbl">What's included</p>
+        <h2 class="t40">What do we actually <em>change</em>?</h2>
+        <div class="prose">
+          <p>Same list on every profile. We look at what the top 3 in your area are filed under first, then fill yours in to match what's true for your business.</p>
+          <ul>
+            <li><strong>Categories.</strong> Your main one, plus every extra one that fits the work you really do</li>
+            <li><strong>Services.</strong> 30 to 40 of your actual jobs, each under the right category, and a short description on the top 20</li>
+            <li><strong>Description.</strong> What you do and where you do it, in plain words</li>
+            <li><strong>Photos.</strong> Your own job photos, never stock</li>
+            <li><strong>Posts.</strong> Regular updates with real photos from your jobs</li>
+            <li><strong>The basics.</strong> Hours, holiday hours set ahead of time, service area and website link, all matching your site</li>
+          </ul>
+          <p>Reviews aren't part of this service. Those come from your customers.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <p class="pill lbl">Timing</p>
+        <h2 class="t40">How long until the <em>map</em> moves?</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>24 days.</strong> Sharon Babaeva, 53rd to 2nd on "life insurance agent richmond hill", Nov 27 to Dec 21, 2026</li>
+            <li><strong>10 weeks.</strong> Mamba Drainage, 10th to 1st on "drainage vancouver", Jan 22 to Apr 4, 2026</li>
+            <li><strong>About 10 weeks.</strong> Serve Ninja, 10th to 3rd on "process server calgary", Apr 21 to Jul 2, 2026 (the July grid covered more ground)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 5. FAQ (visible, every details open) ============
+       Questions from the live Google read, Wed 23 Dec 2026, google.ca, gl=ca, pws=0, signed
+       out, separate Playwright browser: PAA "What does Google Business Profile Optimization
+       do?", "How much does Google business optimization cost?", "How to fully optimize your
+       Google Business Profile?"; related "...service worth it", "...pricing", "...cost";
+       autocomplete "google business profile optimization checklist" (seo-plan.md). -->
+  <section id="faq">
+    <div class="rail">
+      <div class="head mid">
+        <span class="pill">FAQ</span>
+        <h2 class="t40">Frequently Asked <em>Questions</em></h2>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>What does Google Business Profile optimization do?</summary>
+          <p>It tells Google exactly what you do and where, so you show up when people nearby search for that job. On the map, that's red pins turning green.</p>
+        </details>
+        <details open>
+          <summary>How much does Google Business Profile optimization cost?</summary>
+          <p>It's month to month, no long contract. We go over the price on a call, after you've seen your free analysis and know how far you are from the top 3.</p>
+        </details>
+        <details open>
+          <summary>How do you fully optimize a Google Business Profile?</summary>
+          <p>Fill it out until the completeness circle next to your business name is fully green. Then go deeper: every category that's true for you, 30 to 40 services with descriptions on the top 20, your own photos, regular posts, holiday hours set ahead, and a website link that matches the name, address and phone on your site.</p>
+        </details>
+        <details open>
+          <summary>How long does it take to rank higher on Google Maps?</summary>
+          <p>Sharon took 24 days to go from 53rd to 2nd. Mamba took 10 weeks to go from 10th to 1st. The profile goes first because it moves the map fastest. If it hasn't got you into the top 3 in a few weeks, the website and citations come next.</p>
+        </details>
+        <details open>
+          <summary>Is it worth paying for, or can I do it myself?</summary>
+          <p>You can do it yourself, every item on the list above is free to change. Filling in the blanks is the easy part though. What you're paying for is knowing which categories and services the top 3 in your area use, and a grid scan before and after that shows whether it worked.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. CTA BAND (his closing CTA from the homepage, word for word) ============ -->
+  <section>
+    <div class="rail">
+      <div class="band">
+        <div class="band-in">
+          <img src="assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
+          <span class="pill">Free stuff</span>
+          <h2 class="t56">3 Minutes to See Where You <em>Rank</em></h2>
+          <p class="muted">Fill out the form and we'll record your personal analysis with the
+            exact things that need to happen for you to rank in the top 3 in your area. No
+            technical know-how needed.</p>
+          <div class="band-btns">
+            <a class="btn" href="/free-analysis">Get my free analysis</a>
+            <a class="btn btn-wa" href="https://wa.me/19022790345" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
+              <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER (his footer text word for word, plus Services) ============ -->
+<footer>
+  <div class="rail">
+
+    <div class="foot">
+
+      <div class="foot-brand">
+        <a class="mark" href="/" aria-label="RG Marketing home">
+          <img src="assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
+          <span>Marketing</span>
+        </a>
+        <h2 class="t26 foot-tag">Dominate Your Local <em>Market</em>.</h2>
+        <p class="small muted">Built for local businesses in Canada.</p>
+      </div>
+
+      <div class="foot-col">
+        <h3>Navigate</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/case-studies">Case studies</a></li>
+          <li><a href="/blog">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/seo-for-movers">SEO for movers</a></li>
+          <li><a href="/google-business-profile-optimization">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Case studies</h3>
+        <ul>
+          <li><a href="/case-studies/local-movers">Local Movers Surrey Ltd</a></li>
+          <li><a href="/case-studies/sharon-babaeva">Sharon Babaeva</a></li>
+          <li><a href="/case-studies/toronto-restoration">Toronto Restoration Services</a></li>
+          <li><a href="/case-studies/mamba-drainage">Mamba Drainage Services</a></li>
+          <li><a href="/case-studies/always-best-moving">Always Best Moving</a></li>
+          <li><a href="/case-studies/ld-movers">LD Movers</a></li>
+          <li><a href="/case-studies/picasshome">Picasshome Painting</a></li>
+          <li><a href="/case-studies/serve-ninja">Serve Ninja Legal Support</a></li>
+          <li><a href="/case-studies/co-painting">Co Painting</a></li>
+          <li><a href="/case-studies/everfinish">Everfinish</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Get started</h3>
+        <ul>
+          <li><a href="/free-analysis">Free analysis</a></li>
+          <li><a href="/book-a-call">Book a call</a></li>
+          <li><a href="/terms">Terms and privacy</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Contact</h3>
+        <a class="btn btn-wa btn-wa-sm" href="https://wa.me/19022790345" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
+          <span>WhatsApp us</span>
+        </a>
+        <p class="foot-num">902 279 0345</p>
+        <ul>
+          <li><a href="mailto:roham@rghiasi.com">roham@rghiasi.com</a></li>
+          <li><a href="https://rgresults.ca">rgresults.ca</a></li>
+          <li>Canada</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="foot-btm">
+      <p class="tiny">&copy; <span id="yr">2026</span> RG Marketing. All rights reserved.</p>
+      <p class="tiny">Canada</p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- sticky mobile CTA, shown under 880px by site.css -->
+<div class="tapbar">
+  <a class="btn btn-wa" href="https://wa.me/19022790345" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
+    <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
+  </a>
+</div>
+
+<!-- N28: Service + FAQPage only, no LocalBusiness subtype (design ledger 8, H1/H10).
+     FAQ answers match the visible text word for word. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://rgresults.ca/"},
+        {"@type":"ListItem","position":2,"name":"Google Business Profile optimization"}
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://rgresults.ca/google-business-profile-optimization#webpage",
+      "url": "https://rgresults.ca/google-business-profile-optimization",
+      "name": "Google Business Profile Optimization Service",
+      "dateModified": "2026-12-23",
+      "author": {"@type":"Person","name":"Roham Ghiasi","url":"https://rgresults.ca/about"},
+      "about": {"@id": "https://rgresults.ca/google-business-profile-optimization#service"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://rgresults.ca/google-business-profile-optimization#service",
+      "name": "Google Business Profile Optimization Service",
+      "serviceType": "Google Business Profile optimization",
+      "description": "We set up a local business's Google Business Profile the way Google reads it: categories, services, description, photos and posts, checked against the businesses already in the top 3 in its area. Month to month.",
+      "url": "https://rgresults.ca/google-business-profile-optimization",
+      "areaServed": {"@type":"Country","name":"Canada"},
+      "provider": {"@type":"Organization","name":"RG Marketing","url":"https://rgresults.ca"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"What does Google Business Profile optimization do?",
+         "acceptedAnswer":{"@type":"Answer","text":"It tells Google exactly what you do and where, so you show up when people nearby search for that job. On the map, that's red pins turning green."}},
+        {"@type":"Question","name":"How much does Google Business Profile optimization cost?",
+         "acceptedAnswer":{"@type":"Answer","text":"It's month to month, no long contract. We go over the price on a call, after you've seen your free analysis and know how far you are from the top 3."}},
+        {"@type":"Question","name":"How do you fully optimize a Google Business Profile?",
+         "acceptedAnswer":{"@type":"Answer","text":"Fill it out until the completeness circle next to your business name is fully green. Then go deeper: every category that's true for you, 30 to 40 services with descriptions on the top 20, your own photos, regular posts, holiday hours set ahead, and a website link that matches the name, address and phone on your site."}},
+        {"@type":"Question","name":"How long does it take to rank higher on Google Maps?",
+         "acceptedAnswer":{"@type":"Answer","text":"Sharon took 24 days to go from 53rd to 2nd. Mamba took 10 weeks to go from 10th to 1st. The profile goes first because it moves the map fastest. If it hasn't got you into the top 3 in a few weeks, the website and citations come next."}},
+        {"@type":"Question","name":"Is it worth paying for, or can I do it myself?",
+         "acceptedAnswer":{"@type":"Answer","text":"You can do it yourself, every item on the list above is free to change. Filling in the blanks is the easy part though. What you're paying for is knowing which categories and services the top 3 in your area use, and a grid scan before and after that shows whether it worked."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var yr = document.getElementById("yr");
+  if (yr) { yr.textContent = String(new Date().getFullYear()); }
+
+  /* homepage opt-in pattern: email hands off to /free-analysis?email=, which posts the
+     lead to FormSubmit with page + referrer, so this page shows as the start */
+  var form = document.getElementById("optin");
+  var note = document.getElementById("formNote");
+  if (form && note) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = (document.getElementById("email").value || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+        note.textContent = "That email does not look right. Check it and try again.";
+        return;
+      }
+      window.location.href = "/free-analysis?email=" + encodeURIComponent(v);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
