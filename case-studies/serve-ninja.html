@@ -20,87 +20,75 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-24">
 
 <style>
-/* ---- page-specific only. everything else comes from site.css ---- */
-
-/* top utility row: back link + pager (COMPONENTS 13b) */
-.pager{display:flex;gap:8px}
-.pager a{display:inline-flex;align-items:center;gap:7px;
-  text-decoration:underline;text-underline-offset:3px}
-
-/* centred CMS detail hero */
-.logotile{display:inline-flex;align-items:center;justify-content:center;
-  background:var(--card);border:0;border-radius:12px;
-  padding:18px 26px}
-/* the mark is near square (151 x 140), so it is capped on height alone and
-   left to find its own width, the way the marquee sizes optically. */
-.logotile img{max-height:64px;width:auto;display:block}
-.metaline{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-
-/* ---- the proof on this page is two real LeadSnap Google Maps reads of the
-   same keyword, listing and 13 by 13 grid: 21 April 2026 (574.71 km2, 9.87,
-   10th) and 2 July 2026 (731.59 km2, 3.94, 3rd). Same ranking source both
-   times; only the area differs, and the copy says so above the pair.
-   No caption sits under a shot. ---- */
-
-/* business identity at the top of the left panel, same block as the home page */
-.biz{display:flex;align-items:center;gap:11px;padding-bottom:16px}
-.biz-mk{width:36px;height:36px;border-radius:8px;flex:none;overflow:hidden;
-  border:1px solid var(--ink-12);display:grid;place-items:center}
-.biz-mk img{max-width:30px;max-height:30px;width:auto;height:auto;display:block}
-.biz-n{font-size:16px;font-weight:500;line-height:1.25}
-/* the read date sits with the rows it belongs to and swaps with them, so it is
-   never a caption under the screenshot */
-.scan-src{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink-48)}
-.scan-when{margin-top:16px;font-size:14px;color:var(--ink-48);
-  font-variant-numeric:tabular-nums}
-
-/* ---- the shot shells (.shot-box, .shot, .panx) come from site.css. The
-   rules below are left from the old toggle layout and are unused now. ---- */
-.shot-fig{margin:0;width:100%}
-.shot-frame{width:100%}
-.shot-frame img{display:block;width:100%;height:auto;border-radius:6px}
-
-
-/* 3-cell details strip with dividers (COMPONENTS 13b.2) */
-.details{display:grid;grid-template-columns:repeat(3,1fr);
-  border:0;border-radius:12px;background:var(--card);overflow:hidden}
-.details div{padding:22px 24px}
-.details div+div{border-left:1px solid var(--ink-10)}
-.details dt{font-size:14px;color:var(--ink-48);margin:0 0 7px}
-.details dd{margin:0;font-size:16px;line-height:1.45}
-
-/* labelled content blocks */
-.prose{max-width:64ch;display:grid;gap:16px}
-.prose p{color:var(--ink-56);font-size:18px}
-.prose p strong{color:var(--ink);font-weight:500}
-
-/* 3-up stats row, value / suffix / label / caption (COMPONENTS 8) */
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
-.stat{background:var(--card);border:0;border-radius:12px;
-  padding:26px 22px;display:grid;gap:8px;justify-items:center;align-content:start;text-align:center}
-/* value and suffix share one baseline row so a suffix cannot make a tile taller
-   than its neighbours. Same fix the Local Movers page carries. */
-.stat-val{display:flex;align-items:baseline;gap:3px;min-height:52px}
-.stat-num{font-size:48px;font-weight:500;line-height:52px;letter-spacing:-.06em;
-  font-variant-numeric:tabular-nums}
-.stat-suf{font-size:30px;font-weight:500;line-height:52px;letter-spacing:-.06em;color:var(--ink-24)}
-.stat h3{font-size:18px}
-.stat .cap{font-size:14px;color:var(--ink-48);max-width:28ch}
-
-.band-in img{height:30px;width:auto}
-
+/* ---- page-only. Every shared component (.strip .kpi .proof .gbp .ba .quote
+   .band footer) lives in assets/site.css, SPEC.md section 2. ---- */
+.cshero .metaline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cshero .rail>.strip{justify-self:stretch;width:100%;margin-top:calc(var(--head-end) - var(--hero-gap))}
+.head-l .lede{margin:0;max-width:62ch}
+.head-l h2{margin:0}
+/* business row inside a map card (same look as the homepage cards) */
+.ba-who{display:flex;align-items:center;gap:12px;background:var(--inset);border-radius:12px;padding:12px 14px}
+.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden}
+.ba-mk img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}
+.ba-when{margin:2px 0 0;color:var(--faint)}
+.ba-note{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ba-side>.seg{align-self:flex-start;margin-bottom:6px}
+.ba-both .ba-bar{display:block}
+.ba-both .ba-body{gap:16px}
+.ba-both .ba-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ba-both .ba-tag{font-weight:500}
+.ba-both .ba-tag.neutral{background:var(--chip);color:var(--ink)}
+.proof-kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proof-kpis.k1{grid-template-columns:minmax(0,1fr)}
+.stackg{display:grid;gap:var(--gutter)}
+.stackg>*{min-width:0}
+/* text beside a small screenshot card */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start;text-align:left;--jc:normal;--mi:0}
+.split .head-l{margin-bottom:0}
+.split .proof.sm{max-width:none;margin:0}
+.split-copy{display:grid;gap:14px}
+.split-copy p{margin:0;color:var(--body);font-size:16px;line-height:1.6}
+.gbp.full{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.gbp.full>.proof-bar{grid-column:1/-1}
+.gbp.full>.gbp-head{flex-direction:column;align-items:flex-start;justify-content:center;align-self:center;gap:12px;padding:24px}
+.gbp.full>.proof-shot{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--line);margin-top:0}
+#quote .quote{margin-inline:auto}
+@media (min-width:881px){.foot{grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr))}}
+.gbp-note{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:52ch}
+.wd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tile-gap);text-align:left;--jc:normal;--mi:0}
+.wd .row p{margin:0;color:var(--body);font-size:16px;line-height:1.55}
+.prose-l{display:grid;gap:12px;max-width:64ch;text-align:left;--jc:normal;--mi:0}
+.prose-l p{margin:0;color:var(--body);font-size:17px;line-height:1.6}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tile-gap);margin:0;text-align:left;--jc:normal;--mi:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);padding:16px 18px}
+.facts dt{font-size:13px;color:var(--muted);margin:0 0 4px}
+.facts dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.band-logo img[src*="white"]{filter:none}
 @media (max-width:880px){
-  .details,.stats-row{grid-template-columns:minmax(0,1fr)}
-  .details div+div{border-left:0;border-top:1px solid var(--ink-10)}
+  .strip.s3>.kpi:nth-child(3){grid-column:1/-1}
+  .gbp.full{display:flex}
+  .gbp.full>.gbp-head{flex-direction:row;align-items:flex-end;padding:20px 20px 18px}
+  .gbp.full>.proof-shot{border-left:0;border-top:1px solid var(--line)}
+  .split{grid-template-columns:minmax(0,1fr);gap:24px}
+  .wd,.facts{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:460px){
-  .csbar{gap:12px}
-  .logotile{padding:14px 18px}
-  .logotile img{max-height:48px}
-  .stats-row{gap:10px}
+@media (max-width:880px){.proof-kpis.k2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .ba-both .ba-stats{grid-template-columns:minmax(0,1fr)}
+}
+/* review fixes 2026-12-24 */
+.foot .btn-wa{white-space:nowrap;padding-inline:16px}
+@media (min-width:881px){.foot{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr)) minmax(max-content,1fr)}}
+.split-copy .head-l p.mono{font-size:12px;line-height:18px;color:var(--muted)}
+@media (min-width:881px){.wd:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:880px){.gbp.full>.gbp-head:has(.gbp-note){flex-direction:column;align-items:flex-start;gap:10px}}
+@media (min-width:701px){
+  #maps-pair .ba-maps{grid-template-columns:minmax(0,1.731fr) minmax(0,1.2fr);align-items:end}
+  #maps-pair .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
 }
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
@@ -121,185 +109,156 @@
 
 <main id="main">
 
-  <!-- 1. back link -->
   <div class="rail csbar">
     <a href="../case-studies.html">&#8592; All case studies</a>
-    <nav class="pager" aria-label="Case study pagination">
-      <a href="local-movers.html">Local Movers Ltd &#8594;</a>
-    </nav>
+    <nav class="pager" aria-label="Case study pagination"><a href="local-movers.html">Local Movers Ltd &#8594;</a></nav>
   </div>
 
-  <!-- 2. centred CMS detail hero -->
+  <!-- Rebuilt 2026-12-24 to seo-board/site-visual-2026-12-24/SPEC.md 3.3 (serve-ninja).
+       Numbers: site-rebuild-2026-12-23/clients/others.md (Serve Ninja).
+       MAP PAIR, same layer both times (Google Maps), map panel crops only (no phone, no CPC):
+       BEFORE Loom frame 21 Apr 2026, 574.71 km2, avg 9.87, 10th, top 3 0.59%, share 0.59%.
+       AFTER LeadSnap 2 Jul 2026, 731.59 km2, avg 3.94, 3rd, top 3 43.2%, share 43.20%.
+       The old 22 Jun Local Pack after (different layer) is dropped.
+       CALLS: GBP Performance capture, Calls tab, Jul to Nov 2026, November hovered: 84 calls,
+       +394.1% vs Jul to Nov 2025, Nov best at 20. Off the roster from 19 Aug 2026, so the copy
+       says the calls kept climbing after handover and never implies we were still working it.
+       No owner quote on file. -->
   <section class="cshero">
     <div class="rail">
-      <div class="logotile">
-        <img src="../assets/logos/marquee/serve-ninja.png"
-             alt="Serve Ninja Legal Support Calgary Alberta logo"
-             width="151" height="140">
-      </div>
       <div class="metaline">
         <span class="pill">Legal support</span>
         <span class="pill">Calgary, Alberta</span>
+        <span class="pill">Local SEO</span>
       </div>
       <h1 class="t56">The local search build for a Calgary <em>process server</em></h1>
       <p class="lede">Process server calgary on Google Maps: 10th in April 2026, 3rd by July.</p>
+      <div class="strip s3">
+      <a class="kpi" href="#map">
+        <span class="kpi-top"><span class="kpi-t">process server calgary</span><span class="mono">Jul 2, 2026</span></span>
+        <span class="kpi-n"><span class="was">10th</span><span class="to">&rarr;</span><span class="now">3rd</span></span>
+        <span class="kpi-s">Avg Ranking place on Google Maps, first scan Apr 21</span>
+      </a>
+      <a class="kpi" href="#calls">
+        <span class="kpi-top"><span class="kpi-t">Calls from Google</span><span class="mono">Jul to Nov 2026</span></span>
+        <span class="kpi-n">84</span>
+        <span class="kpi-s">Up 394.1% on the same months of 2025</span>
+      </a>
+      <a class="kpi" href="#calls">
+        <span class="kpi-top"><span class="kpi-t">Best month</span><span class="mono">Nov 2026</span></span>
+        <span class="kpi-n">20</span>
+        <span class="kpi-s">calls from the profile in November</span>
+      </a>
+      </div>
     </div>
   </section>
 
-  <!-- 3. THE RESULT: first scan against best newest scan, same source.
-       Rewritten 2026-12-03 per seo-board/proof-refresh-2026-12-03/other-clients.md.
-       BEFORE: Loom frame, LeadSnap, 21 Apr 2026, Google Maps, process server calgary,
-       9.87 / 10th, Top 3% 0.59% (12th), Market Share 0.59% (12th), 13x13, 574.71 km2,
-       2004 m. Card already cropped to stats, date/keyword row and map (no phone, no CPC).
-       AFTER: LeadSnap UI screenshot, 2 Jul 2026, Google Maps, same keyword,
-       3.94 / 3rd, Top 3% 43.2% (3rd), Market Share 43.20% (3rd), 13x13, 731.59 km2,
-       1864 m. Composed from seo-board/.../serve-ninja-2026-07-02-maps-avg3.94-3rd-BEST.png:
-       stats, area/grid/source block, date/keyword row and map cropped; phone and CPC cut.
-       Same source both times, different area, said above the pair.
-       GBP refreshed 2026-12-03 from seo-board/proof-refresh-2026-12-03/fresh/serve-ninja/:
-       calls 84, Jul 2026 to Nov 2026 (Jul 13, Aug 17, Sep 17, Oct 17, Nov 20),
-       +394.1% vs Jul 2025 to Nov 2025. Replaces the old 43 calls Feb to Jul.
-       Website clicks (179, flat, Nov 35 below Jul 39) and interactions (520,
-       falling from Jul 118) left off as weak lines. Old 124 clicks Feb to Jul
-       dropped: smaller and older than the fresh read. -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">The result</span>
-        <h2 class="t40">From 10th to 3rd on <em>process server calgary</em></h2>
-        <p class="muted">Google Maps both times, 13 by 13 grid. April scanned 574.71 km², July scanned 731.59 km².</p>
-      </div>
-
-      <div class="block">
-        <p class="pill lbl">Before</p>
-        <h3 class="t26">Placed <em>10th</em>, average rank 9.87</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-serve-ninja-BEFORE-2026-04-21.jpg"
-             alt="LeadSnap Google Maps heatmap for Serve Ninja Legal Support, keyword process server calgary, 21 April 2026. Average rank 9.87 placing 10th, top 3 at 0.59%, market share 0.59%, on a 13 by 13 grid. The east half of Calgary runs 11 to 15."
-             width="1000" height="1103" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">After</p>
-        <h3 class="t26">Placed <em>3rd</em>, average rank 3.94</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-serve-ninja-AFTER-2026-07-02.jpg"
-             alt="LeadSnap Google Maps heatmap for Serve Ninja Legal Support, keyword process server calgary, 2 July 2026. Average rank 3.94 placing 3rd, top 3 at 43.2%, market share 43.20%, on a 13 by 13 grid over 731.59 km². Mostly 2s and 3s across central Calgary."
-             width="1000" height="1143" decoding="async">
-      </div>
-
-      <div class="stats-row">
-        <div class="stat">
-          <p class="stat-val"><span class="stat-num">3rd</span></p>
-          <h3>Place on Google Maps</h3>
-          <p class="cap">Up from 10th on 21 April.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-val"><span class="stat-num">43.20</span><span class="stat-suf">%</span></p>
-          <h3>Market share on 2 July</h3>
-          <p class="cap">Up from 0.59% on 21 April.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-val"><span class="stat-num">84</span></p>
-          <h3>Calls from the profile</h3>
-          <p class="cap">July to November 2026.</p>
-        </div>
-      </div>
-
+  <section id="map">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">LeadSnap &middot; Google Maps</p>
+      <h2 class="t40">From 10th to 3rd on process server calgary</h2>
+      <p class="lede">Google Maps both times, 13 by 13 grid. April scanned 574.71 km&sup2;, July scanned 731.59 km&sup2;.</p>
     </div>
+    <article class="ba ba-both" id="map-pair" style="--ba-ratio:995/968;--ba-h:500px">
+      <header class="ba-bar">
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="../assets/logos/marquee/serve-ninja.png" alt="" width="151" height="140"></span>
+          <div>
+            <p class="ba-name">Serve Ninja Legal Support</p>
+            <p class="ba-meta mono">process server calgary &middot; Google Maps &middot; Apr 21 to Jul 2, 2026 &middot; grid 574.71 then 731.59 km&sup2;</p>
+          </div>
+        </div>
+      </header>
+      <div class="ba-body">
+        <div class="ba-maps">
+          <figure>
+            <span class="ba-tag">Before &middot; Apr 21, 2026</span>
+            <div class="ba-map" style="--ba-ratio:995/968"><img src="../assets/proof/2026-12/serve-ninja/ls-serve-ninja-2026-04-21-maps-process-server-calgary-10th.jpg" width="995" height="968" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for process server calgary, 21 April 2026, 13 by 13 grid over 574.71 square kilometres: the east half of Calgary runs 11 to 15, average rank 9.87, placed 10th"></div>
+          </figure>
+          <figure>
+            <span class="ba-tag good">After &middot; Jul 2, 2026</span>
+            <div class="ba-map" style="--ba-ratio:920/939"><img src="../assets/proof/2026-12/serve-ninja/ls-serve-ninja-2026-07-02-maps-process-server-calgary-3rd.jpg" width="920" height="939" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for process server calgary, 2 July 2026, 13 by 13 grid over 731.59 square kilometres: mostly 2s and 3s across central Calgary, average rank 3.94, placed 3rd"></div>
+          </figure>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">10th</b><span class="to" aria-label="to">&rarr;</span><b class="good">3rd</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">9.87</b><span class="to" aria-label="to">&rarr;</span><b class="good">3.94</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">0.59%</b><span class="to" aria-label="to">&rarr;</span><b class="good">43.2%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">0.59%</b><span class="to" aria-label="to">&rarr;</span><b class="good">43.20%</b></span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
   </section>
-
-  <!-- 4. more from Google -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">More from Google</span>
-        <h2 class="t40">What the profile <em>sent back</em></h2>
-      </div>
-
-      <div class="block">
-        <h3 class="t26">84 calls from the profile, <em>Jul to Nov 2026</em></h3>
-        <div class="prose">
-          <p>Up 394.1% on the same months of 2025. November was the best month, with 20.</p>
+  <section id="calls">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">Google Business Profile</p>
+      <h2 class="t40">What the profile <em>sent back</em></h2>
+      <p class="lede">Up 394.1% on the same months of 2025. November was the best month, with 20.</p>
+    </div>
+    <article class="gbp full" id="calls-card">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+        <span class="proof-when mono">Jul to Nov 2026</span>
+      </header>
+      <div class="gbp-head">
+        <p class="gbp-n">84</p>
+        <div class="gbp-l">
+          <p class="gbp-what">calls Jul to Nov 2026, up 394.1%</p>
+          <p class="gbp-who">Best month November, 20</p>
+          <p class="gbp-note">We handed over on Aug 19, 2026. The calls kept climbing after that.</p>
         </div>
       </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/serve-ninja/gbp-calls-jul-nov-2026.jpg"
-             alt="Google Business Profile Calls tab, July to November 2026: 84 calls made from the Business Profile, up 394.1% on July to November 2025. Monthly calls climb from 13 in July to 20 in November."
-             width="1235" height="636" loading="lazy" decoding="async">
+      <div class="proof-shot panx pan-720" data-pan-at="1" tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+        <img src="../assets/proof/2026-12/serve-ninja/serve-ninja-gbp-calls-jul-nov-2026-84-nov20-best.jpg" width="1568" height="558" loading="lazy" decoding="async" alt="Google Business Profile Performance for Serve Ninja Legal Support, Calls tab: 84 calls made from the Business Profile from July to November 2026, up 394.1% on July to November 2025, November 2026 highlighted at 20">
       </div>
-
-    </div>
+    </article>
+  </div>
   </section>
-
-  <!-- 5. details strip -->
-  <section>
-    <div class="rail">
-      <dl class="details">
-        <div>
-          <dt>Services engaged</dt>
-          <dd>Local SEO, Google Business Profile</dd>
-        </div>
-        <div>
-          <dt>Service area</dt>
-          <dd>Calgary, Alberta</dd>
-        </div>
-        <div>
-          <dt>Scans compared</dt>
-          <dd>21 April and 2 July 2026, both Google Maps</dd>
-        </div>
-      </dl>
+  <section id="challenge">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">The challenge</p>
+      <h2 class="t40">Legal support is a <em>map pack</em> category</h2>
     </div>
+    <div class="prose-l">
+      <p>Somebody who needs papers served has a deadline. They search once and call whoever sits at the top of the map.</p>
+      <p>Calgary is wide. A profile can rank at its office on 5 Ave SW and fall away across the city. In April the east half of the grid sat mostly at 11 to 13.</p>
+    </div>
+  </div>
   </section>
-
-  <!-- 6. content blocks -->
-  <section>
-    <div class="rail">
-
-      <div class="block">
-        <p class="pill lbl">The challenge</p>
-        <h2 class="t40">Legal support is a <em>map pack</em> category</h2>
-        <div class="prose">
-          <p>Somebody who needs papers served has a deadline. They search once and call whoever sits at the top of the map.</p>
-          <p>Calgary is wide. A profile can rank at its office on 5 Ave SW and fall away across the city. In April the east half of the grid sat mostly at 11 to 13.</p>
-        </div>
-      </div>
-
-      <div class="block">
-        <p class="pill lbl">What we did</p>
-        <h2 class="t40">The profile first, then <em>the site</em></h2>
-        <div class="prose">
-          <p>We set the Google Business Profile up the way Google reads it: categories, services, service area, hours, description.</p>
-          <p>The site got a page for every service sold and every part of the city covered, linked in one clean silo.</p>
-          <p>Name, address and phone were matched across the directories, so nothing contradicted the profile.</p>
-        </div>
-      </div>
-
+  <section id="work">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">What we did</p>
+      <h2 class="t40">The profile first, then <em>the site</em></h2>
     </div>
-    <!-- back to the index. One markup for one job on all seven case studies.
-         It lives INSIDE the last content section, not between two sections:
-         as a bare top-level rail it made that one boundary 176px against the
-         page's 112 (VISUAL-QA root cause 6). Attached, it reads --stack under
-         its own section and the section's own --sect still pays half of the
-         112 into the CTA band. -->
-    <div class="rail csbar">
-      <a href="../case-studies.html">&#8592; Back to all case studies</a>
+    <ul class="wd">
+      <li class="row"><p>We set the Google Business Profile up the way Google reads it: categories, services, service area, hours, description.</p></li>
+      <li class="row"><p>The site got a page for every service sold and every part of the city covered, linked in one clean silo.</p></li>
+      <li class="row"><p>Name, address and phone were matched across the directories, so nothing contradicted the profile.</p></li>
+    </ul>
+    <div style="margin-top:var(--gutter)">
+    <dl class="facts">
+      <div><dt>Services engaged</dt><dd>Local SEO, Google Business Profile</dd></div>
+      <div><dt>Service area</dt><dd>Calgary, Alberta</dd></div>
+      <div><dt>Scans compared</dt><dd>21 April and 2 July 2026, both Google Maps</dd></div>
+    </dl>
     </div>
+  </div>
   </section>
+  <div class="rail csbar">
+    <a href="../case-studies.html">&#8592; Back to all case studies</a>
+  </div>
 
-  <!-- 7. CTA band -->
+  <!-- CTA band -->
   <section>
     <div class="rail">
       <div class="band">
+        <div class="band-logo" aria-hidden="true"><img src="../assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
         <div class="band-in">
-          <img src="../assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
           <span class="pill">Get started</span>
           <h2 class="t56">Stop being invisible on <em>Google</em></h2>
           <p class="muted">Send us your business. You get back a free three minute video: where you
@@ -311,7 +270,7 @@
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
             </a>
           </div>
-          <p class="small muted">One business per category per service area. No long term contract.</p>
+          <p class="band-note">One business per category per service area. No long term contract.</p>
         </div>
       </div>
     </div>
@@ -345,9 +304,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="../google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="../case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
@@ -408,17 +376,32 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://rgresults.ca/"},
-        {"@type":"ListItem","position":2,"name":"Case studies","item":"https://rgresults.ca/case-studies"},
-        {"@type":"ListItem","position":3,"name":"Serve Ninja Legal Support"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rgresults.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case studies",
+          "item": "https://rgresults.ca/case-studies"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Serve Ninja Legal Support"
+        }
       ]
     },
     {
       "@type": "Article",
       "headline": "The local search build for a Calgary process server",
-      "description": "Serve Ninja Legal Support went from 10th to 3rd on Google Maps for process server calgary between April and July 2026, then took 84 calls from its Google profile from July to November 2026.",
+      "description": "Serve Ninja Legal Support went from 10th to 3rd on Google Maps for process server calgary between April and July 2026, then took 84 calls from its Google profile from July to November 2026, up 394.1% on the same months of 2025.",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-24",
+      "image": "https://rgresults.ca/assets/proof/2026-12/serve-ninja/ls-serve-ninja-2026-07-02-maps-process-server-calgary-3rd.jpg",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/serve-ninja",
       "author": {
         "@type": "Organization",
@@ -443,10 +426,34 @@
 <script>
 (function () {
   "use strict";
-
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
 
+  /* GBP charts on a phone open on the highlighted best month (data-pan-at, 0 = left edge, 1 = right edge).
+     Above 700px the chart fits and this is a no-op. */
+  function panTo() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-at]"), function (el) {
+      var f = parseFloat(el.getAttribute("data-pan-at")) || 0;
+      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = (el.scrollWidth - el.clientWidth) * f; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-at] img"), function (img) {
+    if (img.complete) { panTo(); } else { img.addEventListener("load", panTo); }
+  });
+
+  /* before/after map cards: the toggle swaps only the map (same as the homepage) */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ba]"), function (card) {
+    var tabs = card.querySelectorAll("[data-ba-show]");
+    Array.prototype.forEach.call(tabs, function (t) {
+      t.addEventListener("click", function () {
+        var want = t.getAttribute("data-ba-show");
+        Array.prototype.forEach.call(tabs, function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+        Array.prototype.forEach.call(card.querySelectorAll("[data-ba-state]"), function (img) {
+          img.hidden = img.getAttribute("data-ba-state") !== want;
+        });
+      });
+    });
+  });
 })();
 </script>
 

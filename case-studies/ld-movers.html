@@ -5,61 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../assets/logos/marquee/rg-favicon.png" sizes="any">
 <title>LD Movers case study | RG Marketing</title>
-<meta name="description" content="LD Movers, Chicago suburbs. 8th to 3rd on movers arlington heights, September to October 2026. 45 calls from the Google profile July to November, up 136.8% on last year, and 16 tracked website leads in November.">
+<meta name="description" content="LD Movers, Palatine, Illinois. Calls from the Google profile went from 5 in September 2026 to 12 in October and 12 in November. 2nd to 1st in the local pack for movers palatine, 10 to 23 November 2026.">
 <link rel="canonical" href="https://rgresults.ca/case-studies/ld-movers">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RG Marketing">
 <meta property="og:title" content="LD Movers case study">
-<meta property="og:description" content="8th to 3rd on movers arlington heights, 45 calls from the Google profile July to November 2026 (up 136.8%), and 16 tracked website leads in November.">
+<meta property="og:description" content="Calls from the Google profile: 5 in September 2026, 12 in October, 12 in November. 1st in the local pack for movers palatine on 23 November.">
 <meta property="og:url" content="https://rgresults.ca/case-studies/ld-movers">
-<meta property="og:image" content="https://rgresults.ca/assets/leadsnap/ls-ld-movers-AFTER-2026-10-28.jpg">
+<meta property="og:image" content="https://rgresults.ca/assets/proof/2026-12/ld-movers/map-movers-palatine-localpack-2026-11-23-1st.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-24">
 
 <style>
-/* ---- page-local only. Everything else comes from ../assets/site.css ---- */
-
-/* ---- centred CMS detail hero (COMPONENTS 4d / 13b.1) ---- */
-/* LD's artwork is dark ink on transparent, so it sits on the light card tile
-   (same treatment as co-painting.html), not the ink tile. */
-.logotile{display:inline-flex;align-items:center;justify-content:center;
-  background:var(--card);border:0;border-radius:12px;padding:18px 26px}
-.logotile img{height:56px;width:auto;display:block}
-.metaline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-
-/* ---- labelled content block (COMPONENTS 13b.3) ---- */
-.prose{max-width:64ch;display:grid;gap:16px}
-.prose p{color:var(--ink-56);font-size:18px;letter-spacing:-.05em}
-.prose p strong{color:var(--ink);font-weight:500}
-
-/* ---- 3-up stats row, value + label + caption (COMPONENTS 8) ---- */
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);
-  margin-top:var(--head-end)}
-.stat{background:var(--card);border:0;border-radius:12px;padding:28px 24px;
-  display:grid;gap:8px;justify-items:center;align-content:start;text-align:center}
-.stat-v{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;
-  font-size:clamp(28px,3.2vw,40px);font-weight:500;line-height:1.1;letter-spacing:-.06em;
-  font-variant-numeric:tabular-nums}
-.stat-sfx{font-size:16px;font-weight:500;color:var(--ink-36);letter-spacing:-.04em}
-.stat-l{font-size:16px;font-weight:500;letter-spacing:-.04em}
-.stat-c{font-size:14px;color:var(--ink-48);line-height:1.4;max-width:28ch;text-wrap:balance}
-
-.band-in img{height:30px;width:auto}
-
+/* ---- page-local only. Tokens and every shared component (.strip, .proof,
+   .gbp, .ba, .quote, .band, footer) come from ../assets/site.css. Same
+   page-local set as the other case studies. ---- */
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cshero .strip{justify-self:stretch;width:100%;margin-top:12px}
+.proofs{display:grid;gap:var(--gutter)}
+.proofs>.head-l{margin-bottom:calc(var(--head-end) - var(--gutter))}
+.head-l .lede{margin:0}
+.ba-who{display:flex;align-items:center;gap:12px}
+.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden;font:500 14px/1 var(--sans);color:var(--ink);letter-spacing:-.02em}
+.ba-mk img{max-width:36px;max-height:30px;width:auto;height:auto;display:block}
+.ba-both .ba-body{gap:16px}
+.ba-both .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
+.ba-both .ba-stats{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.ba-both .ba-tag{margin-bottom:10px}
+@media (min-width:701px){
+  .ba-both .ba-maps{grid-template-columns:var(--cols,repeat(2,minmax(0,1fr)))}
+  .ba-both .ba-maps figure{display:flex;flex-direction:column}
+  .ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio));flex:1 1 auto}
+}
+@media (max-width:700px){.ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio))}}
+.ba-both .ba-stats:has(>.ps:nth-child(4)) .ps{flex-direction:column;align-items:flex-start;gap:10px}
+.ba-single .ba-body{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px;align-items:center}
+.ba-single .ba-side{display:grid;gap:16px;align-content:center}
+.ba-single .ba-bar{margin:0}
+.ba-single .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
+.ba-single .proof-open{justify-self:start}
+.proof-kpis.k1{grid-template-columns:minmax(0,1fr)}
+.proof-kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proof.sm .proof-shot img{width:auto}
+.did{justify-self:stretch;width:100%;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.did .row{background:var(--card);display:flex;gap:14px;align-items:baseline;text-align:left}
+.did .row p{margin:0;color:var(--body)}
+.did .num{font-family:var(--mono);font-size:12px;color:var(--accent-ink);flex:none}
+.did .row b{font:500 16px/1 var(--sans);color:var(--good);flex:none;min-width:2.2ch;font-variant-numeric:tabular-nums}
+.foot .btn-wa-sm{white-space:nowrap;padding:12px 18px}
+.band-logo img[src*="white"]{filter:none}
+@media (min-width:1041px){
+  .foot{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.2fr);gap:48px 20px}
+}
+@media (max-width:700px){.gbp-head{flex-direction:column;align-items:flex-start;gap:8px}}
 @media (max-width:880px){
-  .stats-row{grid-template-columns:minmax(0,1fr)}
-  .stats-row{margin-top:48px}
+  .strip.s3>.kpi:last-child:nth-child(odd){grid-column:1/-1}
+  .ba-single .ba-body{grid-template-columns:minmax(0,1fr);gap:16px}
+  .did{grid-template-columns:minmax(0,1fr)}
+  .ba-both .ba-stats{grid-template-columns:minmax(0,1fr)}
+  .proof-kpis.k2{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:460px){
-  .logotile{padding:16px 22px}
-  .logotile img{height:40px}
+/* ---- review pass 2026-12-24: header wrap on phones, balanced "did" grids ---- */
+@media (max-width:700px){
+  .proof-src{flex-wrap:wrap;white-space:nowrap;row-gap:2px}
+  .proof-src .proof-who{flex-basis:100%;margin-left:18px}
 }
+@media (min-width:881px){
+  .did:has(>.row:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .did>.row:nth-child(n+5):last-child:nth-child(odd){grid-column:1/-1}
+}
+.gbp .proof-foot{padding:6px 20px}
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
 </head>
@@ -87,231 +109,255 @@
   </div>
 
   <!-- ============ 2. HERO ============ -->
+  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/ld-movers.md (Wed 23 Dec 2026).
+       Arlington Heights card removed (that keyword fell after the move to Palatine).
+       No bookings, no ChatGPT claim, no lead counts. December calls: 2 for Dec 1 to 13,
+       month not closed. If December closes well under 12, the calls line becomes
+       "5 to 12 a month in Oct and Nov". -->
   <section class="cshero">
     <div class="rail">
-      <div class="logotile">
-        <img src="../assets/logos/marquee/ld-movers.png"
-             alt="LD Movers logo" width="664" height="140">
-      </div>
-      <h1 class="t56">LD Movers</h1>
-      <div class="metaline">
+      <div class="tags">
         <span class="pill">Mover</span>
-        <span class="pill">Arlington Heights, Illinois</span>
+        <span class="pill">Palatine, Illinois</span>
         <span class="pill">Local SEO</span>
       </div>
-      <p class="lede">Movers arlington heights: 8th in September, 3rd by the end of October. Calls from the Google profile up 136.8% on last year, and 16 tracked website leads in November.</p>
+      <h1 class="t56">LD Movers</h1>
+      <p class="lede">Calls from the Google profile went from 5 in September 2026, the month we started, to 12 in October and 12 again in November.</p>
+      <div class="strip">
+        <a class="kpi" href="#calls">
+          <span class="kpi-top"><span class="kpi-t">Calls from Google</span><span class="mono">Sep to Nov 2026</span></span>
+          <span class="kpi-n"><span class="was">5</span><span class="to" aria-label="to">&rarr;</span><span class="now">12</span></span>
+          <span class="kpi-s">12 in October, 12 again in November</span>
+        </a>
+        <a class="kpi" href="#map">
+          <span class="kpi-top"><span class="kpi-t">Local Pack place</span><span class="mono">Nov 10 to 23</span></span>
+          <span class="kpi-n"><span class="was">2nd</span><span class="to" aria-label="to">&rarr;</span><span class="now">1st</span></span>
+          <span class="kpi-s">movers palatine</span>
+        </a>
+        <a class="kpi" href="#map-maps">
+          <span class="kpi-top"><span class="kpi-t">Google Maps place</span><span class="mono">Nov 10 to 23</span></span>
+          <span class="kpi-n"><span class="was">10th</span><span class="to" aria-label="to">&rarr;</span><span class="now">3rd</span></span>
+          <span class="kpi-s">movers palatine</span>
+        </a>
+        <a class="kpi" href="#search">
+          <span class="kpi-top"><span class="kpi-t">Mobile impressions</span><span class="mono">Dec 1 to 16</span></span>
+          <span class="kpi-n">2.54K</span>
+          <span class="kpi-s">Up from 1.25K, Nov 1 to 16</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 3. THE RESULT: one grid, scanned twice ============ -->
-  <!-- Source: seo-board/proof-refresh-2026-12-03/ld-movers.md (refreshed 2026-12-03).
-       BEFORE LeadSnap #1373417, Sun 6 Sep 2026, Google Maps, avg 8.34 = 8th, 13x13, 143.68 km2,
-       Tella audit video frame (earliest scan that exists; the scan 404s in the API now).
-       AFTER #1511836, Wed 28 Oct 2026 8:01 AM Chicago, Local Pack, avg 3.21 = 3rd, top 3 143/169,
-       13x13, 1,602 m, 368.73 km2. Different layer and a bigger grid, said in the line above the pair.
-       Nothing in Nov or Dec beats 3rd on this keyword (Nov 27: Maps 28th, Local Pack 22nd).
-       Leads: Lead Log sheet (Sheet1, read 2026-12-03 via Drive export). November 2026 = 18 rows on the
-       sheet's Monthly tab; the 2 test rows (18 Nov ZIP 77777 to 66666, 19 Nov 11:29 blank) are out = 16:
-       15 quote forms, 1 phone tap (23 Nov). October was 14. Do not mention GBP verification. -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">The result</span>
-        <h2 class="t40">From 8th to 3rd on <em>movers arlington heights</em></h2>
-        <p class="muted">Google Maps on 6 September, from the audit video. The local pack on 28 October. Different layers, and the October grid covers 368.73 km&sup2; against 143.68.</p>
+  <!-- ============ 3. CALLS ============
+       GBP Performance crops captured 2026-12-03, Jul to Nov 2026, tooltip on November.
+       Calls lead: they are LD's best proof (calls first, same as TRS). -->
+  <section id="calls">
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">Google Business Profile</p>
+        <h2 class="t40">More calls from the <em>profile</em></h2>
+        <p class="lede">We started in September 2026. July and August come before our work, so we count from September.</p>
       </div>
-
-      <div class="block">
-        <p class="pill lbl">Before, 6 September 2026</p>
-        <h3 class="t26">Placed <em>8th</em>, average rank 8.34</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-ld-movers-BEFORE-2026-09-06.jpg"
-             alt="LeadSnap Google Maps heatmap for LD Movers, then listed as Long distance movers USA, keyword movers arlington heights, 6 September 2026, from the audit video. Average rank 8.34 placing 8th, market share 0%, top 3 coverage 0%, on a 13 by 13 grid of 169 points covering 143.68 square kilometres."
-             width="1000" height="934" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">After, 28 October 2026</p>
-        <h3 class="t26">Placed <em>3rd</em>, average rank 3.21</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-ld-movers-AFTER-2026-10-28.jpg"
-             alt="LeadSnap Local Pack heatmap for LD Movers, keyword movers arlington heights, 28 October 2026, on a 13 by 13 grid of 169 points covering 368.73 square kilometres. Average rank 3.21 placing 3rd, market share 84.62%, top 3 coverage 84.62%."
-             width="1000" height="1053" decoding="async">
-      </div>
-
-      <div class="stats-row">
-        <div class="stat">
-          <p class="stat-v">84.62<span class="stat-sfx">%</span></p>
-          <h3 class="stat-l">Market share</h3>
-          <p class="stat-c">Local pack, 28 October 2026.</p>
+      <div class="gbp-grid">
+      <article class="gbp" id="calls-ld">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+          <span class="proof-when mono">Jul to Nov 2026</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">12</p>
+          <div class="gbp-l">
+            <p class="gbp-what">calls in November 2026, tied with October</p>
+            <p class="gbp-who">5 in September, the month we started</p>
+          </div>
         </div>
-        <div class="stat">
-          <p class="stat-v">143<span class="stat-sfx">/169</span></p>
-          <h3 class="stat-l">Points in the top 3</h3>
-          <p class="stat-c">Local pack, 28 October 2026.</p>
+        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+          <img src="../assets/cs/ld-movers/ld-movers-gbp-calls-2026-jul-nov.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for LD Movers, Calls tab, July to November 2026: 45 calls made from the Business Profile, up 136.8% against July to November 2025, November highlighted at 12">
         </div>
-        <div class="stat">
-          <p class="stat-v">16</p>
-          <h3 class="stat-l">Website leads</h3>
-          <p class="stat-c">November 2026. 15 quote forms, 1 phone tap.</p>
+        <div class="proof-foot">
+          <span class="proof-swipe mono">Swipe to see it all</span>
+          <a class="proof-open" href="../assets/cs/ld-movers/ld-movers-gbp-calls-2026-jul-nov.jpg" target="_blank" rel="noopener">Open full size</a>
         </div>
+      </article>
+      <article class="gbp" id="clicks-ld">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+          <span class="proof-when mono">Jul to Nov 2026</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">22</p>
+          <div class="gbp-l">
+            <p class="gbp-what">website clicks in November 2026</p>
+            <p class="gbp-who">18 in September, 22 in October</p>
+          </div>
+        </div>
+        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+          <img src="../assets/cs/ld-movers/ld-movers-gbp-website-clicks-2026-jul-nov.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for LD Movers, Website clicks tab, July to November 2026: 95 website clicks made from the Business Profile, up 102.1% against July to November 2025, November highlighted at 22">
+        </div>
+        <div class="proof-foot">
+          <span class="proof-swipe mono">Swipe to see it all</span>
+          <a class="proof-open" href="../assets/cs/ld-movers/ld-movers-gbp-website-clicks-2026-jul-nov.jpg" target="_blank" rel="noopener">Open full size</a>
+        </div>
+      </article>
       </div>
-
     </div>
   </section>
 
-  <!-- ============ 3b. MOVERS PALATINE ============
-       LD moved to 520 S Hicks Rd, Palatine (verified Nov 5). Same Palatine pin, 13x13, 1602 m,
-       both scans in open hours. Maps #1558506 (Nov 10, 9.39, 10th) to #1593082 (Nov 23, 4.59, 3rd).
-       Local Pack #1558507 (2.99, 2nd) to #1593083 (2.36, 1st). Fresh share-page captures.
-       2026-12-03 check: nothing newer beats these. Nov 27 Maps 3rd (4.72), Local Pack 2nd (2.04);
-       Dec 3 Maps 4th (4.76), Local Pack 2nd (2.12). So the 1st is dated to 23 November. -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">The new address</span>
-        <h2 class="t40">10th to 3rd on <em>movers palatine</em></h2>
-        <p class="muted">Google Maps, 10 and 23 November 2026, the same 169 points around the Palatine shop.</p>
+  <!-- ============ 4. MAPS ============
+       Each map is one element capture of the LeadSnap share view's map panel, clean Playwright,
+       1440x1000 at 2x, Chicago time, taken 2026-12-24. Local Pack #1558507 (2.99, 2nd, 68.05%,
+       72.79%) to #1593083 (2.36, 1st, 84.02%, 96.60%). Maps #1558506 (9.39, 10th, 2.37%, 2.43%)
+       to #1593082 (4.59, 3rd, 21.3%, 24.16%). Dec 3: Maps 4th (4.76), Local Pack 2nd (2.12). -->
+  <section id="map-sec">
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">LeadSnap &middot; movers palatine</p>
+        <h2 class="t40">1st in the local pack for movers palatine</h2>
+        <p class="lede">LD moved to Palatine in November. Same pin and same 169 points both times, both scans in open hours. On Dec 3 it read 2nd in the pack and 4th on Maps.</p>
       </div>
-
-      <div class="block">
-        <p class="pill lbl">Before, 10 November 2026</p>
-        <h3 class="t26">Placed <em>10th</em>, average rank 9.39</h3>
-      </div>
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-ld-movers-palatine-BEFORE-2026-11-10.jpg"
-             alt="LeadSnap Google Maps heatmap for LD Movers, keyword movers palatine, 10 November 2026. Average rank 9.39 placing 10th, top 3 coverage 2.37%, on a 13 by 13 grid of 169 points."
-             width="1000" height="1385" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">After, 23 November 2026</p>
-        <h3 class="t26">Placed <em>3rd</em>, average rank 4.59</h3>
-      </div>
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-ld-movers-palatine-AFTER-2026-11-23.jpg"
-             alt="LeadSnap Google Maps heatmap for LD Movers, keyword movers palatine, 23 November 2026, same 169 points. Average rank 4.59 placing 3rd, top 3 coverage 21.3%."
-             width="1000" height="1385" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">Local pack, 23 November: placed <em>1st</em>, average rank 2.36</h3>
-        <div class="prose">
-          <p>Up from 2nd, average rank 2.99, on 10 November.</p>
+    <article class="ba ba-both" id="map">
+      <header class="ba-bar">
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true">LD</span>
+          <div>
+            <p class="ba-name">LD Movers</p>
+            <p class="ba-meta mono">movers palatine &middot; Local Pack &middot; Nov 10 to Nov 23, 2026 &middot; same Palatine pin, 368.73 km&sup2;</p>
+          </div>
         </div>
+      </header>
+      <div class="ba-body">
+        <div class="ba-maps" style="--cols:minmax(0,0.842fr) minmax(0,0.842fr)">
+        <figure>
+          <span class="ba-tag">Before &middot; Nov 10, 2026</span>
+          <div class="ba-map" style="--ba-ratio:1384/1644;--own:1384/1644">
+            <img src="../assets/proof/2026-12/ld-movers/map-movers-palatine-localpack-2026-11-10-2nd.jpg" width="1384" height="1644" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers palatine, 10 November 2026, 169 points around Palatine: mostly 2s, 3s and 4s, average rank 2.99, placed 2nd">
+          </div>
+        </figure>
+        <figure>
+          <span class="ba-tag good">After &middot; Nov 23, 2026</span>
+          <div class="ba-map" style="--ba-ratio:1384/1644;--own:1384/1644">
+            <img src="../assets/proof/2026-12/ld-movers/map-movers-palatine-localpack-2026-11-23-1st.jpg" width="1384" height="1644" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers palatine, 23 November 2026, same 169 points: mostly green 1s and 2s, average rank 2.36, placed 1st">
+          </div>
+        </figure>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">2nd</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">2.99</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.36</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">68.05%</b><span class="to" aria-label="to">&rarr;</span><b class="good">84.02%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">72.79%</b><span class="to" aria-label="to">&rarr;</span><b class="good">96.60%</b></span></li>
+        </ul>
       </div>
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-ld-movers-palatine-localpack-AFTER-2026-11-23.jpg"
-             alt="LeadSnap Local Pack heatmap for LD Movers, keyword movers palatine, 23 November 2026. Average rank 2.36 placing 1st, top 3 coverage 84.02%, on a 13 by 13 grid of 169 points."
-             width="1000" height="1385" loading="lazy" decoding="async">
+    </article>
+    <article class="ba ba-both" id="map-maps">
+      <header class="ba-bar">
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true">LD</span>
+          <div>
+            <p class="ba-name">LD Movers</p>
+            <p class="ba-meta mono">movers palatine &middot; Google Maps &middot; Nov 10 to Nov 23, 2026 &middot; same Palatine pin, 368.73 km&sup2;</p>
+          </div>
+        </div>
+      </header>
+      <div class="ba-body">
+        <div class="ba-maps" style="--cols:minmax(0,0.842fr) minmax(0,0.842fr)">
+        <figure>
+          <span class="ba-tag">Before &middot; Nov 10, 2026</span>
+          <div class="ba-map" style="--ba-ratio:1384/1644;--own:1384/1644">
+            <img src="../assets/proof/2026-12/ld-movers/map-movers-palatine-maps-2026-11-10-10th.jpg" width="1384" height="1644" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for movers palatine, 10 November 2026, 169 points around Palatine: mostly yellow and orange 8s to 13s, average rank 9.39, placed 10th">
+          </div>
+        </figure>
+        <figure>
+          <span class="ba-tag good">After &middot; Nov 23, 2026</span>
+          <div class="ba-map" style="--ba-ratio:1384/1644;--own:1384/1644">
+            <img src="../assets/proof/2026-12/ld-movers/map-movers-palatine-maps-2026-11-23-3rd.jpg" width="1384" height="1644" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for movers palatine, 23 November 2026, same 169 points: mostly yellow 3s, 4s and 5s, average rank 4.59, placed 3rd">
+          </div>
+        </figure>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">10th</b><span class="to" aria-label="to">&rarr;</span><b class="good">3rd</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">9.39</b><span class="to" aria-label="to">&rarr;</span><b class="good">4.59</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">2.37%</b><span class="to" aria-label="to">&rarr;</span><b class="good">21.3%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">2.43%</b><span class="to" aria-label="to">&rarr;</span><b class="good">24.16%</b></span></li>
+        </ul>
       </div>
-
+    </article>
     </div>
   </section>
 
-  <!-- ============ 4. MORE FROM GOOGLE ============ -->
-  <!-- 2026-12-03 refresh. Order: calls, website clicks, leads, then the blue link.
-       GBP Performance crops, captured 2026-12-03, range Jul 2026 to Nov 2026 (June no longer selectable):
-       seo-board/proof-refresh-2026-12-03/fresh/ld-movers/gbp-calls-2026-jul-nov.jpg (45, +136.8%, Oct 12, Nov 12)
-       and gbp-website-clicks-2026-jul-nov.jpg (95, +102.1%, Nov 22 ties Jul and Oct). Checked: no money, phone or email.
-       Left off: GBP interactions (355, +7.9%, Nov 65 down from Oct 92), and Search Console (144 clicks
-       include the 2 Nov bot spike, ROUTE-CLICK-DROP-2026-12-03.md, and weekly clicks fall after it;
-       the 132 vs 12 compare has only 4 weeks in the earlier period). No Google Ads. No AI screenshot.
-       Leads by source, last touch, November real rows: GBP 6 (3, 10, 11, 20 Nov, 23 Nov tap, 24 Nov),
-       search 5 (Google 7 and 17 Nov, Bing 17 and 23 Nov, Yahoo 19 Nov), ChatGPT 4 (9, 13, 14, 29 Nov;
-       13 and 14 Nov carry gbp UTMs but chatgpt.com as source, counted ChatGPT as in the Nov 23 report), Direct 1.
-       SERP: ~/Desktop/Screenshot 2026-11-03 at 3.40.15 PM.png, incognito, recropped to ...-nophone.jpg.
-       Still the only Google #1 screenshot (sweep 2026-12-03). -->
-  <section>
-    <div class="rail">
-
-      <div class="block">
-        <p class="pill lbl">More proof</p>
+  <!-- ============ 5. SEARCH ============
+       SERP: incognito, 3 Nov 2026, phone cut (-nophone file only). GSC: captured Dec 17. -->
+  <section id="search">
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">Google search</p>
         <h2 class="t40">More from <em>Google</em></h2>
-        <h3 class="t26">45 calls from the Google profile, July to November 2026</h3>
-        <div class="prose">
-          <p>Up 136.8% on the same months of 2025.</p>
-        </div>
+        <p class="lede">Top organic result for chicago to kailua movers in an incognito search, and twice the mobile impressions in the first half of December.</p>
       </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/cs/ld-movers/ld-movers-gbp-calls-2026-jul-nov.jpg"
-             alt="Google Business Profile Performance for LD Movers, Calls tab, July 2026 to November 2026. 45 calls made from the Business Profile, up 136.8% against July to November 2025, with 12 calls in November 2026."
-             width="1235" height="636" loading="lazy" decoding="async">
+    <figure class="proof" id="serp">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-ai" aria-hidden="true"></i>Google search<span class="proof-who">chicago to kailua movers</span></span>
+        <span class="proof-when mono">Nov 3, 2026</span>
+      </header>
+      <div class="proof-kpis k1">
+        <div class="pk"><span class="pk-n">1st</span><span class="pk-l">organic result, and the AI Overview cites two LD pages</span></div>
       </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">95 website clicks from the profile, same months</h3>
-        <div class="prose">
-          <p>Up 102.1% on 2025.</p>
-        </div>
+      <div class="proof-shot panx pan-840" tabindex="0" role="region" aria-label="Google search screenshot, scroll sideways">
+        <img src="../assets/cs/ld-movers/ld-movers-serp-chicago-to-kailua-movers-2026-11-03-nophone.jpg" width="1600" height="789" loading="lazy" decoding="async" alt="Google search for chicago to kailua movers on 3 November 2026. The AI Overview cites two ld-movers.com pages, and the first organic result is the LD Movers page Moving from Chicago to Kailua.">
       </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/cs/ld-movers/ld-movers-gbp-website-clicks-2026-jul-nov.jpg"
-             alt="Google Business Profile Performance for LD Movers, Website clicks tab, July 2026 to November 2026. 95 website clicks made from the Business Profile, up 102.1% against July to November 2025, with 22 clicks in November 2026."
-             width="1235" height="636" loading="lazy" decoding="async">
+      <div class="proof-foot">
+      <span class="proof-swipe mono">Swipe to see it all</span>
+        <a class="proof-open" href="../assets/cs/ld-movers/ld-movers-serp-chicago-to-kailua-movers-2026-11-03-nophone.jpg" target="_blank" rel="noopener">Open full size</a>
       </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">Where November's 16 leads <em>came from</em></h3>
-        <div class="prose">
-          <p>Google Business Profile 6. Google, Bing and Yahoo search 5. ChatGPT 4. Direct 1.</p>
-        </div>
+    </figure>
+    <figure class="proof" id="gsc">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-gsc" aria-hidden="true"></i>Search Console<span class="proof-who">mobile</span></span>
+        <span class="proof-when mono">Dec 1 to 16 vs Nov 1 to 16, 2026</span>
+      </header>
+      <div class="proof-kpis k2">
+        <div class="pk"><span class="pk-n">2.54K</span><span class="pk-l">mobile search impressions, Dec 1 to 16</span></div>
+        <div class="pk"><span class="pk-n">1.25K</span><span class="pk-l">Nov 1 to 16</span></div>
       </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">Top organic result for <em>chicago to kailua movers</em></h3>
-        <div class="prose">
-          <p>Incognito search, 3 November 2026. Google's AI Overview cites two LD pages too.</p>
-        </div>
+      <div class="proof-shot panx pan-720" tabindex="0" role="region" aria-label="Search Console chart, scroll sideways">
+        <img src="../assets/cs/ld-movers/ld-movers-gsc-mobile-dec1-16-vs-nov1-16-2026.jpg" width="1054" height="455" loading="lazy" decoding="async" alt="Google Search Console, mobile search, 1 to 16 December 2026 against 1 to 16 November: 2.54K impressions against 1.25K, 9 clicks against 8">
       </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/cs/ld-movers/ld-movers-serp-chicago-to-kailua-movers-2026-11-03-nophone.jpg"
-             alt="Google search for chicago to kailua movers on 3 November 2026. The AI Overview cites two ld-movers.com pages, and the first organic result is the LD Movers page Moving from Chicago to Kailua."
-             width="1600" height="789" loading="lazy" decoding="async">
+      <div class="proof-foot">
+      <span class="proof-swipe mono">Swipe to see it all</span>
+        <a class="proof-open" href="../assets/cs/ld-movers/ld-movers-gsc-mobile-dec1-16-vs-nov1-16-2026.jpg" target="_blank" rel="noopener">Open full size</a>
       </div>
-
+    </figure>
     </div>
   </section>
 
-  <!-- ============ 5. WHAT WE DID ============ -->
+  <!-- ============ WHAT WE DID ============ -->
   <section>
-    <div class="rail">
-
-      <div class="block">
-        <p class="pill lbl">What we did</p>
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">What we did</p>
         <h2 class="t40">What we <em>changed</em></h2>
-        <div class="prose">
-          <p>Took the fake star rating and the duplicate business schema off every page of the site.</p>
-          <p>Filled the Google Business Profile service list and tied the services to the pages that cover them.</p>
-          <p>Rebuilt the Hawaii and Alaska route pages, Chicago to Kailua among them.</p>
-          <p>Wired every quote form and phone tap into a lead log.</p>
-        </div>
       </div>
-
+      <ul class="did">
+        <li class="row"><span class="num">01</span><p>Took the fake star rating and the duplicate business schema off every page of the site.</p></li>
+        <li class="row"><span class="num">02</span><p>Filled the Google Business Profile service list and tied the services to the pages that cover them.</p></li>
+        <li class="row"><span class="num">03</span><p>Rebuilt the Hawaii and Alaska route pages, Chicago to Kailua among them.</p></li>
+        <li class="row"><span class="num">04</span><p>Wired every quote form and phone tap into a lead log.</p></li>
+      </ul>
     </div>
     <div class="rail csbar">
       <a href="../case-studies.html">&#8592; Back to all case studies</a>
     </div>
   </section>
 
-<!-- ============ 7. CTA BAND (shared) ============ -->
+  <!-- ============ CTA BAND (shared) ============ -->
   <section>
     <div class="rail">
       <div class="band">
         <div class="band-in">
-          <img src="../assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
+          <div class="band-logo" aria-hidden="true"><img src="../assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
           <span class="pill">Get started</span>
           <h2 class="t56">Stop being invisible on <em>Google</em></h2>
-          <p class="muted">Send us your business. You get back a free three minute video: where you sit on your own local map, and what is holding the position down.</p>
+          <p class="muted">Send us your business. You get back a free three minute video: where you
+            sit on the local map, and what is holding the position down.</p>
           <div class="band-btns">
             <a class="btn" href="../free-analysis.html">Get my free analysis</a>
             <a class="btn btn-wa" href="https://wa.me/19022790345" target="_blank" rel="noopener">
@@ -319,7 +365,7 @@
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
             </a>
           </div>
-          <p class="small muted">One business per category per service area. No long term contract.</p>
+          <p class="band-note">One business per category per service area. No long term contract.</p>
         </div>
       </div>
     </div>
@@ -353,9 +399,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="../google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="../case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
@@ -416,32 +471,52 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://rgresults.ca/"},
-        {"@type":"ListItem","position":2,"name":"Case studies","item":"https://rgresults.ca/case-studies"},
-        {"@type":"ListItem","position":3,"name":"LD Movers"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rgresults.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case studies",
+          "item": "https://rgresults.ca/case-studies"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LD Movers"
+        }
       ]
     },
     {
       "@type": "Article",
-      "headline": "LD Movers case study",
-      "description": "Two LeadSnap scans for LD Movers, keyword movers arlington heights. 6 September 2026, Google Maps, 13 by 13 grid over 143.68 square kilometres: 8th on average rank 8.34. 28 October 2026, local pack, 13 by 13 grid over 368.73 square kilometres: 3rd on average rank 3.21, top 3 at 143 of 169 points. Movers palatine on Google Maps went from 10th on 10 November to 3rd on 23 November 2026, and 1st in the local pack on 23 November. Google Business Profile, July to November 2026: 45 calls, up 136.8% on the same months of 2025, and 95 website clicks, up 102.1%. 16 tracked website leads in November 2026, 15 quote forms and 1 phone tap.",
+      "headline": "LD Movers, 5 to 12 calls a month from the Google profile",
+      "description": "LD Movers, Palatine, Illinois. Google Business Profile calls: 5 in September 2026, 12 in October, 12 in November. Movers palatine, same 169 points over 368.73 km²: local pack 2nd on average rank 2.99 on 10 November 2026 to 1st on 2.36 on 23 November; Google Maps 10th on 9.39 to 3rd on 4.59. Top organic result for chicago to kailua movers on 3 November 2026. Mobile search impressions 2.54K for 1 to 16 December against 1.25K for 1 to 16 November.",
       "image": [
-        "https://rgresults.ca/assets/leadsnap/ls-ld-movers-BEFORE-2026-09-06.jpg",
-        "https://rgresults.ca/assets/leadsnap/ls-ld-movers-AFTER-2026-10-28.jpg",
-        "https://rgresults.ca/assets/leadsnap/ls-ld-movers-palatine-AFTER-2026-11-23.jpg",
+        "https://rgresults.ca/assets/proof/2026-12/ld-movers/map-movers-palatine-localpack-2026-11-10-2nd.jpg",
+        "https://rgresults.ca/assets/proof/2026-12/ld-movers/map-movers-palatine-localpack-2026-11-23-1st.jpg",
         "https://rgresults.ca/assets/cs/ld-movers/ld-movers-gbp-calls-2026-jul-nov.jpg",
-        "https://rgresults.ca/assets/cs/ld-movers/ld-movers-gbp-website-clicks-2026-jul-nov.jpg",
         "https://rgresults.ca/assets/cs/ld-movers/ld-movers-serp-chicago-to-kailua-movers-2026-11-03-nophone.jpg"
       ],
       "datePublished": "2026-11-04",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/ld-movers",
-      "author": {"@type":"Organization","name":"RG Marketing","url":"https://rgresults.ca"},
-      "publisher": {"@type":"Organization","name":"RG Marketing","url":"https://rgresults.ca"},
+      "author": {
+        "@type": "Organization",
+        "name": "RG Marketing",
+        "url": "https://rgresults.ca"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "RG Marketing",
+        "url": "https://rgresults.ca"
+      },
       "about": {
         "@type": "MovingCompany",
         "name": "LD Movers",
-        "areaServed": "Arlington Heights, Illinois, United States"
+        "areaServed": "Palatine, Illinois, United States"
       }
     }
   ]
@@ -453,6 +528,16 @@
   "use strict";
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
+  /* wide screenshots on a phone open on their right edge, where the
+     highlighted month sits. No-op when the image fits. */
+  function panToEnd() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end]"), function (el) {
+      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = el.scrollWidth; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end] img"), function (img) {
+    if (img.complete) { panToEnd(); } else { img.addEventListener("load", panToEnd); }
+  });
 })();
 </script>
 

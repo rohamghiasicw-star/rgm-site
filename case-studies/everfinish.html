@@ -20,88 +20,75 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-24">
 
 <style>
-/* ---- page-specific only. everything else comes from site.css ---- */
-
-/* centred CMS detail hero (COMPONENTS 4d) */
-.logotile{display:inline-flex;align-items:center;justify-content:center;
-  background:var(--card);border:0;border-radius:12px;
-  padding:18px 26px}
-.logotile img{max-height:52px;width:auto;display:block}
-.metaline{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-
-/* 3-cell details strip with dividers (COMPONENTS 13b.2) */
-/* the strip sits inside the centred hero, so it has to reset the inherited
-   text-align, and it has to out-specify `.cshero .rail>*+*` to set its own
-   top margin rather than inherit the 24px hero gap. */
-.details{display:grid;grid-template-columns:repeat(3,1fr);
-  border:0;border-radius:12px;background:var(--card);overflow:hidden;
-  text-align:left}
-.details div{padding:22px 24px}
-.details div+div{border-left:1px solid var(--ink-10)}
-.details dt{font-size:14px;color:var(--ink-48);margin:0 0 7px}
-.details dd{margin:0;font-size:16px;line-height:1.45}
-
-/* labelled content blocks */
-.prose{max-width:64ch;display:grid;gap:16px}
-.prose p{color:var(--ink-56);font-size:18px}
-.prose p strong{color:var(--ink);font-weight:500}
-
-/* 3-up stats row, value / suffix / label / caption (COMPONENTS 8).
-   Identical to co-painting's: one component, one size, on every case study.
-   .stat sits on site.css's read-left opt-out list, so it carries --jc:normal
-   and .stat-val has to state its own axis. Without that line the three values
-   measured 23.6 to 36.2px left of their tile centres (VISUAL-QA root cause 5). */
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.stat{background:var(--card);border:0;border-radius:12px;
-  padding:26px 22px;display:grid;gap:8px;justify-items:center;align-content:start;text-align:center}
-.stat-val{display:flex;align-items:baseline;justify-content:center;gap:2px;
-  font-size:clamp(26px,3vw,34px);font-weight:500;line-height:45px;letter-spacing:-.06em}
-.stat-suf{font-size:22px;font-weight:500;letter-spacing:-.06em;color:var(--ink-24)}
-.stat h3{font-size:18px}
-.stat .cap{font-size:14px;color:var(--ink-48);max-width:28ch}
-
-/* The rendered SVG coverage map and every rule that painted it were deleted on
-   2026-09-16. Its viewBox was 640x541 inside a 732x408 box, a +52.0% aspect
-   mismatch that letterboxed 124.7px of dead white onto each side and dropped
-   its labels to 4.70px at 400px wide (VISUAL-QA root cause 15). What replaces
-   it is the real thing: the table of the LeadSnap scan results of 10 September
-   2026. Do not draw a substitute map and do not reuse another client's.
-
-   That image is a TABLE of the scan results. It does not imitate the LeadSnap
-   interface and it must never be called a screenshot, a scan image or a
-   heatmap anywhere on the page. No grid, no pins, no coverage percentage, no
-   point count is published, because none of those appear in the table.
-
-   The scan stack reads as one unit: table, scan metadata, figures. Held at
-   12px so the three pieces sit together instead of floating apart. */
-.shot-box+.details{margin-top:12px}
-
-/* A results TABLE is words, not pins, so a 640px floor was put on it to keep
-   its rows near 11px on a phone, with .shot-box taking the sideways scroll.
-   REMOVED 2026-09-16. The floor only ever engaged below about 712px, which is
-   the exact width where it made the export 640px wide inside a 352px box: at
-   400px, 300px of the table sat outside the frame. A reader on a phone sees an
-   image with its right-hand side missing, and a cut-off image is the complaint
-   this pass exists to clear.
-
-   Nothing is lost by dropping it. Every figure the page publishes is written
-   out in the prose beside it (1st, 100%, 2.32, 2.10), so the image is the
-   receipt, not the only copy. It now scales to whatever the column gives it
-   and is whole at every width. */
-
-.band-in img{height:30px;width:auto}
-
+/* ---- page-only. Every shared component (.strip .kpi .proof .gbp .ba .quote
+   .band footer) lives in assets/site.css, SPEC.md section 2. ---- */
+.cshero .metaline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cshero .rail>.strip{justify-self:stretch;width:100%;margin-top:calc(var(--head-end) - var(--hero-gap))}
+.head-l .lede{margin:0;max-width:62ch}
+.head-l h2{margin:0}
+/* business row inside a map card (same look as the homepage cards) */
+.ba-who{display:flex;align-items:center;gap:12px;background:var(--inset);border-radius:12px;padding:12px 14px}
+.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden}
+.ba-mk img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}
+.ba-when{margin:2px 0 0;color:var(--faint)}
+.ba-note{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ba-side>.seg{align-self:flex-start;margin-bottom:6px}
+.ba-both .ba-bar{display:block}
+.ba-both .ba-body{gap:16px}
+.ba-both .ba-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ba-both .ba-tag{font-weight:500}
+.ba-both .ba-tag.neutral{background:var(--chip);color:var(--ink)}
+.proof-kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proof-kpis.k1{grid-template-columns:minmax(0,1fr)}
+.stackg{display:grid;gap:var(--gutter)}
+.stackg>*{min-width:0}
+/* text beside a small screenshot card */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start;text-align:left;--jc:normal;--mi:0}
+.split .head-l{margin-bottom:0}
+.split .proof.sm{max-width:none;margin:0}
+.split-copy{display:grid;gap:14px}
+.split-copy p{margin:0;color:var(--body);font-size:16px;line-height:1.6}
+.gbp.full{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.gbp.full>.proof-bar{grid-column:1/-1}
+.gbp.full>.gbp-head{flex-direction:column;align-items:flex-start;justify-content:center;align-self:center;gap:12px;padding:24px}
+.gbp.full>.proof-shot{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--line);margin-top:0}
+#quote .quote{margin-inline:auto}
+@media (min-width:881px){.foot{grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr))}}
+.gbp-note{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:52ch}
+.wd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tile-gap);text-align:left;--jc:normal;--mi:0}
+.wd .row p{margin:0;color:var(--body);font-size:16px;line-height:1.55}
+.prose-l{display:grid;gap:12px;max-width:64ch;text-align:left;--jc:normal;--mi:0}
+.prose-l p{margin:0;color:var(--body);font-size:17px;line-height:1.6}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tile-gap);margin:0;text-align:left;--jc:normal;--mi:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);padding:16px 18px}
+.facts dt{font-size:13px;color:var(--muted);margin:0 0 4px}
+.facts dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.band-logo img[src*="white"]{filter:none}
 @media (max-width:880px){
-  .details,.stats-row{grid-template-columns:minmax(0,1fr)}
-  .details div+div{border-left:0;border-top:1px solid var(--ink-10)}
+  .strip.s3>.kpi:nth-child(3){grid-column:1/-1}
+  .gbp.full{display:flex}
+  .gbp.full>.gbp-head{flex-direction:row;align-items:flex-end;padding:20px 20px 18px}
+  .gbp.full>.proof-shot{border-left:0;border-top:1px solid var(--line)}
+  .split{grid-template-columns:minmax(0,1fr);gap:24px}
+  .wd,.facts{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:460px){
-  .csbar{gap:12px}
-  .logotile{padding:14px 18px}
-  .logotile img{max-height:40px}
+@media (max-width:880px){.proof-kpis.k2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .ba-both .ba-stats{grid-template-columns:minmax(0,1fr)}
+}
+/* review fixes 2026-12-24 */
+.foot .btn-wa{white-space:nowrap;padding-inline:16px}
+@media (min-width:881px){.foot{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr)) minmax(max-content,1fr)}}
+.split-copy .head-l p.mono{font-size:12px;line-height:18px;color:var(--muted)}
+@media (min-width:881px){.wd:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:880px){.gbp.full>.gbp-head:has(.gbp-note){flex-direction:column;align-items:flex-start;gap:10px}}
+@media (min-width:701px){
+  #maps-pair .ba-maps{grid-template-columns:minmax(0,1.731fr) minmax(0,1.2fr);align-items:end}
+  #maps-pair .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
 }
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
@@ -122,20 +109,28 @@
 
 <main id="main">
 
-  <!-- 1. back link + pager -->
   <div class="rail csbar">
     <a href="../case-studies.html">&#8592; All case studies</a>
     <a href="../book-a-call.html">Book a call &#8594;</a>
   </div>
 
-  <!-- 2. centred CMS detail hero -->
+  <!-- Rebuilt 2026-12-24 to seo-board/site-visual-2026-12-24/SPEC.md 3.3 (everfinish). Former
+       client, results stay, no new claims. Numbers: site-rebuild-2026-12-23/clients/everfinish.md.
+       MAP IMAGES: the old ls-everfinish-* files were joined from 3 to 4 pieces (ls_compose.py:
+       stats + grid block + date row + map). Every map here is the map piece ONLY, one rectangle,
+       so nothing is spliced; date, keyword, layer and area move to the card meta and pills.
+       PACK: #1480477 Thu 15 Oct 10:22 EDT 4th 4.47, top 3 19.53%, share 20.00% ->
+             #1535796 Tue 3 Nov 09:44 EST 1st 2.08, top 3 76.92%, share 79.27%. Same 404.27 km2.
+       MAPS: first scan Mon 3 Aug 2026 (WhatsApp shot, 0 reviews) 1st 2.40, top 3 78.7%, 143.68 km2;
+             #1610649 Mon 30 Nov 12:38 EST 1st 2.22, top 3 93.49%, share 100%, 404.27 km2.
+       RICHMOND HILL: #1480478 38th 19.75 -> #1579261 7th 10.78, same 119.72 km2, top 3 0% both.
+       NEAR ME: #1535799 2nd 4.35 -> #1573265 1st 2.70; 2nd at 4.86 on 18 Nov.
+       GBP: Performance capture 3 Dec 2026, Jul to Nov 2026, September tooltip (best month, 64).
+       BLUE LINK: logged-out SERP 17 Nov 2026, cropped above the map pack, no phone in frame.
+       Left off: GSC (our scans made the impressions), website clicks (7), the 2 Nov form leads,
+       AI Mode mentions (no screenshot). No Ads ran. -->
   <section class="cshero">
     <div class="rail">
-      <div class="logotile">
-        <img src="../assets/logos/marquee/everfinish.png"
-             alt="Everfinish cabinet refinishing Vaughan Ontario logo"
-             width="358" height="140">
-      </div>
       <div class="metaline">
         <span class="pill">Cabinet refinishing</span>
         <span class="pill">Vaughan, Ontario</span>
@@ -144,236 +139,230 @@
       <h1 class="t56">Everfinish Kitchen Cabinet <em>Refinishing</em></h1>
       <p class="lede">A brand new profile in July. 1st on Google Maps by 3 August, then 4th to 1st
         in the local pack for kitchen cabinet refinishing vaughan.</p>
+      <div class="strip">
+      <a class="kpi" href="#pack">
+        <span class="kpi-top"><span class="kpi-t">Local Pack</span><span class="mono">Nov 3, 2026</span></span>
+        <span class="kpi-n"><span class="was">4th</span><span class="to">&rarr;</span><span class="now">1st</span></span>
+        <span class="kpi-s">kitchen cabinet refinishing vaughan, from Oct 15</span>
+      </a>
+      <a class="kpi" href="#maps">
+        <span class="kpi-top"><span class="kpi-t">Google Maps</span><span class="mono">Nov 30, 2026</span></span>
+        <span class="kpi-n"><span class="now">1st</span></span>
+        <span class="kpi-s">Average rank 2.22, top 3 on 93.49% of points</span>
+      </a>
+      <a class="kpi" href="#maps">
+        <span class="kpi-top"><span class="kpi-t">First scan</span><span class="mono">Aug 3, 2026</span></span>
+        <span class="kpi-n"><span class="now">1st</span></span>
+        <span class="kpi-s">Google Maps, with 0 reviews</span>
+      </a>
+      <a class="kpi" href="#more">
+        <span class="kpi-top"><span class="kpi-t">Profile interactions</span><span class="mono">Jul to Nov</span></span>
+        <span class="kpi-n">202</span>
+        <span class="kpi-s">9 in July, 64 in September</span>
+      </a>
+      </div>
     </div>
   </section>
 
-  <!-- 3. THE RESULT. Rewritten 2026-12-03 from seo-board/proof-refresh-2026-12-03/everfinish.md.
-       FIRST: LeadSnap UI shot Roham sent on WhatsApp 2026-08-03 20:03, Google Maps, 143.68 km2,
-       0 reviews. The first LeadSnap scan anywhere for this client.
-       PACK BEFORE: LeadSnap share capture #1480477, Local Pack, Thu 15 Oct 2026 10:22 EDT (open).
-       PACK AFTER: LeadSnap share capture #1535796, Local Pack, Tue 3 Nov 2026 09:44 EST (open).
-       Both 404.27 km2, 13x13. LeadSnap labels the spacing 1264 vs 1000, so the copy says "same area".
-       Stats from the two images: top 3 19.53% to 76.92%, market share 20.00% to 79.27%.
-       Profile interactions 202, Jul 9 to Nov 53: GBP Performance screenshot captured 2026-12-03,
-       seo-board/proof-refresh-2026-12-03/fresh/everfinish/gbp-interactions-2026-jul-nov.jpg.
-       Replaced the stale "profile views 165 Aug to 295 Sep" stat.
-       MAPS NOW: LeadSnap share capture #1610649, Google Maps, Mon 30 Nov 2026 12:38 EST, 404.27 km2.
-       All share captures retaken 2026-12-03 at 3600x2500, cropped with ls_compose.py. -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">The result</span>
-        <h2 class="t40">From 4th to 1st in the <em>local pack</em></h2>
-        <p class="muted">Kitchen cabinet refinishing vaughan.</p>
-      </div>
-
-      <div class="block">
-        <p class="pill lbl">First scan, 3 August 2026</p>
-        <h3 class="t26">Placed <em>1st</em>, average rank 2.40</h3>
-        <p class="muted">Google Maps, with 0 reviews.</p>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-everfinish-FIRST-2026-08-03.jpg"
-             alt="LeadSnap Google Maps heatmap for Everfinish Kitchen Cabinet Refinishing, keyword kitchen cabinet refinishing vaughan, 3 August 2026, the first scan on the brand new profile with 0 reviews. Average rank 2.40 placing 1st, market share 100%, top 3 coverage 78.7%."
-             width="1000" height="868" decoding="async">
-      </div>
-
-      <p class="muted" style="margin-top:var(--boundary)">Local pack both times, same 404.27 km&sup2; around
-        Vaughan, both scanned during business hours.</p>
-
-      <div class="block" style="margin-top:12px">
-        <p class="pill lbl">Local pack before, 15 October</p>
-        <h3 class="t26">Placed <em>4th</em>, average rank 4.47</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-everfinish-BEFORE-2026-10-15-localpack.jpg"
-             alt="LeadSnap Local Pack heatmap for Everfinish Kitchen Cabinet Refinishing, keyword kitchen cabinet refinishing vaughan, 15 October 2026 at 10:22 am. Average rank 4.47 placing 4th, top 3 coverage 19.53%, market share 20.00%, on a 13 by 13 grid covering 404.27 square kilometres. Mostly 4s and 5s across Vaughan."
-             width="1000" height="1155" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">Local pack after, 3 November</p>
-        <h3 class="t26">Placed <em>1st</em>, average rank 2.08</h3>
-        <p class="muted">It has held 2nd or 3rd since 10 November.</p>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-everfinish-AFTER-2026-11-03-localpack.jpg"
-             alt="LeadSnap Local Pack heatmap for Everfinish Kitchen Cabinet Refinishing, keyword kitchen cabinet refinishing vaughan, 3 November 2026 at 9:44 am. Average rank 2.08 placing 1st, top 3 coverage 76.92%, market share 79.27%, on a 13 by 13 grid covering 404.27 square kilometres. Most of the west and south of the grid reads 1."
-             width="1000" height="1153" decoding="async">
-      </div>
-
-      <div class="stats-row">
-        <div class="stat">
-          <p class="stat-val">76.92<span class="stat-suf">%</span></p>
-          <h3>Points in the top 3</h3>
-          <p class="cap">Up from 19.53% on 15 October.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-val">79.27<span class="stat-suf">%</span></p>
-          <h3>Market share</h3>
-          <p class="cap">Up from 20.00% on 15 October.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-val">202</p>
-          <h3>Profile interactions</h3>
-          <p class="cap">July to November 2026. 9 in July, 64 in September.</p>
-        </div>
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">Google Maps, 30 November</p>
-        <h3 class="t26">Placed <em>1st</em>, average rank 2.22</h3>
-        <p class="muted">Still 1st, on a grid almost three times the August one.</p>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-everfinish-AFTER-2026-11-30-maps.jpg"
-             alt="LeadSnap Google Maps heatmap for Everfinish Kitchen Cabinet Refinishing, keyword kitchen cabinet refinishing vaughan, 30 November 2026 at 12:38 pm. Average rank 2.22 placing 1st, top 3 coverage 93.49%, market share 100%, on a 13 by 13 grid covering 404.27 square kilometres."
-             width="1000" height="1152" decoding="async">
-      </div>
-
+  <section id="pack">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">LeadSnap &middot; Local Pack</p>
+      <h2 class="t40">From 4th to 1st in the <em>local pack</em></h2>
+      <p class="lede">Kitchen cabinet refinishing vaughan. Local pack both times, same 404.27 km&sup2; around Vaughan, both scanned during business hours.</p>
     </div>
+    <article class="ba ba-both" id="pack-pair" style="--ba-ratio:1000/836;--ba-h:450px">
+      <header class="ba-bar">
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="../assets/logos/marquee/everfinish.png" alt="" width="358" height="140"></span>
+          <div>
+            <p class="ba-name">Everfinish Kitchen Cabinet Refinishing</p>
+            <p class="ba-meta mono">kitchen cabinet refinishing vaughan &middot; Local Pack &middot; Oct 15 to Nov 3, 2026 &middot; same 404.27 km&sup2;</p>
+          </div>
+        </div>
+      </header>
+      <div class="ba-body">
+        <div class="ba-maps">
+          <figure>
+            <span class="ba-tag">Before &middot; Oct 15, 2026</span>
+            <div class="ba-map" style="--ba-ratio:1000/836"><img src="../assets/proof/2026-12/everfinish/map-kcr-vaughan-localpack-2026-10-15-4th.jpg" width="1000" height="836" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for kitchen cabinet refinishing vaughan, 15 October 2026 at 10:22 am, 13 by 13 grid over 404.27 square kilometres: mostly 4s and 5s across Vaughan, average rank 4.47, placed 4th"></div>
+          </figure>
+          <figure>
+            <span class="ba-tag good">After &middot; Nov 3, 2026</span>
+            <div class="ba-map" style="--ba-ratio:1000/834"><img src="../assets/proof/2026-12/everfinish/map-kcr-vaughan-localpack-2026-11-03-1st.jpg" width="1000" height="834" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for kitchen cabinet refinishing vaughan, 3 November 2026 at 9:44 am, same 404.27 square kilometres: most of the west and south of the grid reads 1, average rank 2.08, placed 1st"></div>
+          </figure>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">4th</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">4.47</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.08</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">19.53%</b><span class="to" aria-label="to">&rarr;</span><b class="good">76.92%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">20.00%</b><span class="to" aria-label="to">&rarr;</span><b class="good">79.27%</b></span></li>
+        </ul>
+        <p class="ba-note">It has held 2nd or 3rd since 10 November.</p>
+      </div>
+    </article>
+  </div>
   </section>
-
-  <!-- 3b. MORE FROM GOOGLE. Added 2026-12-03.
-       Richmond Hill: LeadSnap share captures #1480478 (Thu 15 Oct 10:22 EDT) and #1579261
-       (Wed 18 Nov 12:05 EST), Google Maps, same centre 43.9027,-79.4278, both 119.72 km2, both
-       open hours. Spacing labelled 772 vs 1000, so "same area". Top 3 is 0% on both: never
-       claim Richmond Hill is won.
-       Near me: LeadSnap share captures #1535799 (Tue 3 Nov 09:44 EST) and #1573265 (Mon 16 Nov
-       11:56 EST), Google Maps, 404.27 km2. CPC row cut by the crop. It read 4.86, 2nd on 18 Nov.
-       Blue Link: logged-out Google SERP, 17 Nov 2026, Clients/Everfinish/audit-2026-11-17-state/
-       google-bluelink-3.png, cropped above the snippet and the map pack so no phone numbers show.
-       GBP interactions: Performance panel, Jul 2026 to Nov 2026, captured Thu 3 Dec 2026, tooltip
-       on Nov (53). Google prints no year-on-year line (new profile). Calls (4) and website clicks
-       (7) are too small, left off.
-       Left off: AI Mode / Gemini mentions (no screenshot), GSC (6 clicks since 20 Oct, too new),
-       the 2 November form leads (no screenshot). Never use the GSC "41 to 1" line, LeadSnap scans
-       made it. No Ads ran. -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">More from Google</span>
-        <h2 class="t40">Four more <em>moves</em></h2>
-      </div>
-
-      <div class="block">
-        <p class="pill lbl">Google Business Profile, July to November 2026</p>
-        <h3 class="t26"><em>202</em> interactions, 9 in July to 64 in September</h3>
-      </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/everfinish/gbp-interactions-2026-jul-nov.jpg"
-             alt="Google Business Profile Performance panel for Everfinish Kitchen Cabinet Refinishing, July 2026 to November 2026. 202 Business Profile interactions, rising from 9 in July to 64 in September and 53 in November."
-             width="1235" height="636" decoding="async" loading="lazy">
-      </div>
-
-      <p class="muted" style="margin-top:var(--boundary)">Kitchen cabinet refinishing richmond hill on Google Maps, same 119.72 km&sup2;
-        both times. Not top 3 there yet.</p>
-
-      <div class="block" style="margin-top:12px">
-        <p class="pill lbl">Richmond Hill before, 15 October</p>
-        <h3 class="t26">Placed <em>38th</em>, average rank 19.75</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-everfinish-richmond-hill-maps-BEFORE-2026-10-15.jpg"
-             alt="LeadSnap Google Maps heatmap for Everfinish Kitchen Cabinet Refinishing, keyword kitchen cabinet refinishing richmond hill, 15 October 2026 at 10:22 am. Average rank 19.75 placing 38th, top 3 coverage 0%, on a 13 by 13 grid covering 119.72 square kilometres. Almost every point reads 20."
-             width="1000" height="1495" decoding="async" loading="lazy">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">Richmond Hill after, 18 November</p>
-        <h3 class="t26">Placed <em>7th</em>, average rank 10.78</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-everfinish-richmond-hill-maps-AFTER-2026-11-18.jpg"
-             alt="LeadSnap Google Maps heatmap for Everfinish Kitchen Cabinet Refinishing, keyword kitchen cabinet refinishing richmond hill, 18 November 2026 at 12:05 pm. Average rank 10.78 placing 7th, top 3 coverage 0%, on the same 119.72 square kilometre area. Most points now read 6 to 13."
-             width="1000" height="1498" decoding="async" loading="lazy">
-      </div>
-
-      <p class="muted" style="margin-top:var(--boundary)">Kitchen cabinet refinishing near me on Google
-        Maps, same 404.27 km&sup2; both times.</p>
-
-      <div class="block" style="margin-top:12px">
-        <p class="pill lbl">Near me before, 3 November</p>
-        <h3 class="t26">Placed <em>2nd</em>, average rank 4.35</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-everfinish-near-me-maps-BEFORE-2026-11-03.jpg"
-             alt="LeadSnap Google Maps heatmap for Everfinish Kitchen Cabinet Refinishing, keyword kitchen cabinet refinishing near me, 3 November 2026 at 9:44 am. Average rank 4.35 placing 2nd, top 3 coverage 48.52%, market share 76.64%, on a 13 by 13 grid covering 404.27 square kilometres."
-             width="1000" height="1155" decoding="async" loading="lazy">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">Near me after, 16 November</p>
-        <h3 class="t26">Placed <em>1st</em>, average rank 2.70</h3>
-        <p class="muted">Back to 2nd on 18 November, average rank 4.86.</p>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-everfinish-near-me-maps-AFTER-2026-11-16.jpg"
-             alt="LeadSnap Google Maps heatmap for Everfinish Kitchen Cabinet Refinishing, keyword kitchen cabinet refinishing near me, 16 November 2026 at 11:56 am. Average rank 2.70 placing 1st, top 3 coverage 69.23%, market share 100%, on the same 404.27 square kilometre grid."
-             width="1000" height="1156" decoding="async" loading="lazy">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">1st on Google, named in the <em>AI Overview</em></h3>
-        <p class="muted">A phrase we picked, searched logged out on 17 November.</p>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/cs/everfinish/bluelink-serp-2026-11-17.jpg"
-             alt="Google search results for most carefully prepped kitchen cabinets in vaughan, 17 November 2026. The AI Overview opens with Everfinish Kitchen Cabinet Refinishing by name, and everfinish.ca is the first result below it."
-             width="1200" height="744" decoding="async" loading="lazy">
-      </div>
-
+  <section id="maps">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">LeadSnap &middot; Google Maps</p>
+      <h2 class="t40">1st on Google Maps, 3 August and 30 November</h2>
+      <p class="lede">Still 1st, on a grid almost three times the August one. The August scan ran on the brand new profile with 0 reviews.</p>
     </div>
+    <article class="ba ba-both" id="maps-pair" style="--ba-ratio:1000/833;--ba-h:450px">
+      <header class="ba-bar">
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="../assets/logos/marquee/everfinish.png" alt="" width="358" height="140"></span>
+          <div>
+            <p class="ba-name">Everfinish Kitchen Cabinet Refinishing</p>
+            <p class="ba-meta mono">kitchen cabinet refinishing vaughan &middot; Google Maps &middot; Aug 3 and Nov 30, 2026 &middot; 143.68 then 404.27 km&sup2;</p>
+          </div>
+        </div>
+      </header>
+      <div class="ba-body">
+        <div class="ba-maps">
+          <figure>
+            <span class="ba-tag good">First scan &middot; Aug 3, 2026</span>
+            <div class="ba-map" style="--ba-ratio:964/557"><img src="../assets/proof/2026-12/everfinish/map-kcr-vaughan-maps-2026-08-03-1st.jpg" width="964" height="557" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for kitchen cabinet refinishing vaughan, 3 August 2026, the first scan on the brand new profile with 0 reviews: green 1s and 2s across most of the grid, average rank 2.40, placed 1st"></div>
+          </figure>
+          <figure>
+            <span class="ba-tag good">Nov 30, 2026</span>
+            <div class="ba-map" style="--ba-ratio:1000/833"><img src="../assets/proof/2026-12/everfinish/map-kcr-vaughan-maps-2026-11-30-1st.jpg" width="1000" height="833" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for kitchen cabinet refinishing vaughan, 30 November 2026 at 12:38 pm, 13 by 13 grid over 404.27 square kilometres: mostly green 1s, average rank 2.22, placed 1st"></div>
+          </figure>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="good">1st</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="good">2.40</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.22</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="good">78.7%</b><span class="to" aria-label="to">&rarr;</span><b class="good">93.49%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="good">100%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
   </section>
-
-
-  <!-- 4. what we did. Source: everfinish.md (live 2026-10-21, 51 of 51 indexed).
-       Cut 2026-11-04 after the checker pass: the old-site because-clause, weekly GBP posts
-       and citations lines. They trace only to Clients/Everfinish/CHANGE-LOG.md, not the
-       proof files. Restore once everfinish.md logs CHANGE-LOG rows EF-SITE-LAUNCH-2026-10-21,
-       the post rows and EF-CIT-2026-10-27. -->
-  <section>
-    <div class="rail">
-
-      <div class="block">
-        <p class="pill lbl">What we did</p>
-        <h2 class="t40">The work behind <em>it</em></h2>
-        <div class="prose">
-          <p>Rebuilt everfinish.ca. It went live on 21 October.</p>
-          <p>All 51 pages in the sitemap are indexed.</p>
+  <section id="more">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">More from Google</p>
+      <h2 class="t40">Four more <em>moves</em></h2>
+    </div>
+    <div class="stackg">
+    <article class="gbp full" id="gbp-interactions">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+        <span class="proof-when mono">Jul to Nov 2026</span>
+      </header>
+      <div class="gbp-head">
+        <p class="gbp-n">202</p>
+        <div class="gbp-l">
+          <p class="gbp-what">profile interactions Jul to Nov 2026</p>
+          <p class="gbp-who">9 in July, 64 in September, the best month</p>
+          <p class="gbp-note">A new profile, so Google prints no year-on-year line.</p>
         </div>
       </div>
-
+      <div class="proof-shot panx pan-720" data-pan-at=".5" tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+        <img src="../assets/proof/2026-12/everfinish/everfinish-gbp-interactions-jul-nov-2026-202-best-sep-64.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Everfinish Kitchen Cabinet Refinishing, July to November 2026: 202 Business Profile interactions, rising from 9 in July, September 2026 highlighted at 64">
+      </div>
+    </article>
+    <article class="ba" data-ba id="rh-pair" style="--ba-ratio:1000/1180;--ba-h:600px">
+      <div class="ba-body">
+      <div class="ba-side">
+        <div class="seg" role="tablist" aria-label="Show the map before or after">
+          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
+          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
+        </div>
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="../assets/logos/marquee/everfinish.png" alt="" width="358" height="140"></span>
+          <div>
+            <p class="ba-name">Everfinish Kitchen Cabinet Refinishing</p>
+            <p class="ba-meta mono">kitchen cabinet refinishing richmond hill &middot; Google Maps</p>
+          </div>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad hot">38th</b><span class="to" aria-label="to">&rarr;</span><b class="good">7th</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">19.75</b><span class="to" aria-label="to">&rarr;</span><b class="good">10.78</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">0%</b><span class="to" aria-label="to">&rarr;</span><b class="bad">0%</b></span></li>
+        </ul>
+        <p class="ba-when mono">Oct 15 to Nov 18, 2026 &middot; same 119.72 km&sup2;</p>
+        <p class="ba-note">Not top 3 there yet.</p>
+      </div>
+      <div class="ba-map">
+        <img class="ba-img" data-ba-state="before" hidden src="../assets/proof/2026-12/everfinish/map-kcr-richmond-hill-maps-2026-10-15-38th.jpg" width="1000" height="1177" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for kitchen cabinet refinishing richmond hill, 15 October 2026 at 10:22 am, 119.72 square kilometres: almost every pin red at 20, average rank 19.75, placed 38th">
+        <img class="ba-img" data-ba-state="after" src="../assets/proof/2026-12/everfinish/map-kcr-richmond-hill-maps-2026-11-18-7th.jpg" width="1000" height="1180" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for kitchen cabinet refinishing richmond hill, 18 November 2026 at 12:05 pm, same 119.72 square kilometres: most pins now read 6 to 13, average rank 10.78, placed 7th">
+      </div>
+      </div>
+    </article>
+    <article class="ba" data-ba id="nm-pair" style="--ba-ratio:1000/837;--ba-h:470px">
+      <div class="ba-body">
+      <div class="ba-side">
+        <div class="seg" role="tablist" aria-label="Show the map before or after">
+          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
+          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
+        </div>
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="../assets/logos/marquee/everfinish.png" alt="" width="358" height="140"></span>
+          <div>
+            <p class="ba-name">Everfinish Kitchen Cabinet Refinishing</p>
+            <p class="ba-meta mono">kitchen cabinet refinishing near me &middot; Google Maps</p>
+          </div>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">2nd</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">4.35</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.70</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">48.52%</b><span class="to" aria-label="to">&rarr;</span><b class="good">69.23%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">76.64%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
+        </ul>
+        <p class="ba-when mono">Nov 3 to Nov 16, 2026 &middot; same 404.27 km&sup2;</p>
+        <p class="ba-note">Back to 2nd on 18 November, average rank 4.86.</p>
+      </div>
+      <div class="ba-map">
+        <img class="ba-img" data-ba-state="before" hidden src="../assets/proof/2026-12/everfinish/map-kcr-near-me-maps-2026-11-03-2nd.jpg" width="1000" height="836" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for kitchen cabinet refinishing near me, 3 November 2026 at 9:44 am, 404.27 square kilometres: average rank 4.35, placed 2nd">
+        <img class="ba-img" data-ba-state="after" src="../assets/proof/2026-12/everfinish/map-kcr-near-me-maps-2026-11-16-1st.jpg" width="1000" height="837" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for kitchen cabinet refinishing near me, 16 November 2026 at 11:56 am, same 404.27 square kilometres: average rank 2.70, placed 1st">
+      </div>
+      </div>
+    </article>
+    <figure class="proof" id="serp-proof">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-gsc" aria-hidden="true"></i>Google search<span class="proof-who">logged out</span></span>
+        <span class="proof-when mono">Tue 17 Nov 2026</span>
+      </header>
+      <div class="proof-kpis k1">
+        <div class="pk"><span class="pk-n">1st</span><span class="pk-l">organic result, and named first in the AI Overview, for a phrase we picked</span></div>
+      </div>
+      <div class="proof-shot panx pan-840" tabindex="0" role="region" aria-label="Screenshot, scroll sideways">
+        <img src="../assets/cs/everfinish/bluelink-serp-2026-11-17.jpg" width="1200" height="744" loading="lazy" decoding="async" alt="Google search results for most carefully prepped kitchen cabinets in vaughan, 17 November 2026. The AI Overview opens with Everfinish Kitchen Cabinet Refinishing by name, and everfinish.ca is the first result below it.">
+      </div>
+      <div class="proof-foot">
+        <span class="proof-swipe mono">Swipe sideways</span>
+        <a class="proof-open" href="../assets/cs/everfinish/bluelink-serp-2026-11-17.jpg" target="_blank" rel="noopener">Open full size</a>
+      </div>
+    </figure>
     </div>
-    <!-- back to the index. One markup for one job on all seven case studies.
-         It lives INSIDE the last content section, not between two sections:
-         as a bare top-level rail it made that one boundary 176px against the
-         page's 112 (VISUAL-QA root cause 6). Attached, it reads --stack under
-         its own section and the section's own --sect still pays half of the
-         112 into the CTA band. -->
-    <div class="rail csbar">
-      <a href="../case-studies.html">&#8592; Back to all case studies</a>
-    </div>
+  </div>
   </section>
+  <section id="work">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">What we did</p>
+      <h2 class="t40">The work behind <em>it</em></h2>
+    </div>
+    <ul class="wd">
+      <li class="row"><p>Rebuilt everfinish.ca. It went live on 21 October.</p></li>
+      <li class="row"><p>All 51 pages in the sitemap are indexed.</p></li>
+    </ul>
+  </div>
+  </section>
+  <div class="rail csbar">
+    <a href="../case-studies.html">&#8592; Back to all case studies</a>
+  </div>
 
-  <!-- 7. CTA band -->
+  <!-- CTA band -->
   <section>
     <div class="rail">
       <div class="band">
+        <div class="band-logo" aria-hidden="true"><img src="../assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
         <div class="band-in">
-          <img src="../assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
           <span class="pill">Get started</span>
           <h2 class="t56">Stop being invisible on <em>Google</em></h2>
           <p class="muted">Send us your business. You get back a free three minute video: where you
@@ -385,7 +374,7 @@
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
             </a>
           </div>
-          <p class="small muted">One business per category per service area. No long term contract.</p>
+          <p class="band-note">One business per category per service area. No long term contract.</p>
         </div>
       </div>
     </div>
@@ -419,9 +408,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="../google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="../case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
@@ -482,17 +480,32 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://rgresults.ca/"},
-        {"@type":"ListItem","position":2,"name":"Case studies","item":"https://rgresults.ca/case-studies"},
-        {"@type":"ListItem","position":3,"name":"Everfinish"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rgresults.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case studies",
+          "item": "https://rgresults.ca/case-studies"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Everfinish"
+        }
       ]
     },
     {
       "@type": "Article",
       "headline": "Everfinish Kitchen Cabinet Refinishing, 4th to 1st in the Vaughan local pack",
-      "description": "Everfinish Kitchen Cabinet Refinishing went from 4th to 1st in the local pack for kitchen cabinet refinishing vaughan, 20.00% to 79.27% market share, 15 October to 3 November 2026.",
+      "description": "Everfinish Kitchen Cabinet Refinishing went from 4th to 1st in the local pack for kitchen cabinet refinishing vaughan, 20.00% to 79.27% market share, 15 October to 3 November 2026, and was 1st on Google Maps on 30 November 2026.",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-24",
+      "image": "https://rgresults.ca/assets/proof/2026-12/everfinish/map-kcr-vaughan-localpack-2026-11-03-1st.jpg",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/everfinish",
       "author": {
         "@type": "Organization",
@@ -519,6 +532,32 @@
   "use strict";
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
+
+  /* GBP charts on a phone open on the highlighted best month (data-pan-at, 0 = left edge, 1 = right edge).
+     Above 700px the chart fits and this is a no-op. */
+  function panTo() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-at]"), function (el) {
+      var f = parseFloat(el.getAttribute("data-pan-at")) || 0;
+      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = (el.scrollWidth - el.clientWidth) * f; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-at] img"), function (img) {
+    if (img.complete) { panTo(); } else { img.addEventListener("load", panTo); }
+  });
+
+  /* before/after map cards: the toggle swaps only the map (same as the homepage) */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ba]"), function (card) {
+    var tabs = card.querySelectorAll("[data-ba-show]");
+    Array.prototype.forEach.call(tabs, function (t) {
+      t.addEventListener("click", function () {
+        var want = t.getAttribute("data-ba-show");
+        Array.prototype.forEach.call(tabs, function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+        Array.prototype.forEach.call(card.querySelectorAll("[data-ba-state]"), function (img) {
+          img.hidden = img.getAttribute("data-ba-state") !== want;
+        });
+      });
+    });
+  });
 })();
 </script>
 

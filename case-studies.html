@@ -1,140 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/logos/marquee/rg-favicon.png" sizes="any">
 <title>Case studies | RG Marketing</title>
-<meta name="description" content="RG Marketing case studies. Before and after LeadSnap scans from local businesses, with the keyword and dates on every card.">
-<meta property="og:title" content="RG Marketing | Case Studies">
-<meta property="og:description" content="Before and after LeadSnap scans from real local businesses. Keyword and dates on every card.">
+<meta name="description" content="RG Marketing case studies. Before and after LeadSnap scans, Google Ads leads and calls from Google for real local businesses, with the keyword and dates on every card.">
+<link rel="canonical" href="https://rgresults.ca/case-studies">
+
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="RG Marketing">
+<meta property="og:title" content="RG Marketing | Case Studies">
+<meta property="og:description" content="Before and after LeadSnap scans, Google Ads leads and calls from Google for real local businesses. Keyword and dates on every card.">
 <meta property="og:url" content="https://rgresults.ca/case-studies">
 <meta property="og:image" content="https://rgresults.ca/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://rgresults.ca/case-studies">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=2026-11-03">
-<style>
-/* ---- page-specific only. everything else comes from assets/site.css ---- */
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-/* hero */
+<link rel="stylesheet" href="assets/site.css?v=2026-12-24">
+
+<style>
+/* ---- page-local only. Tokens and every shared component (.strip, .proof,
+   .gbp, .ba, .rc, .quote, .band, footer) come from assets/site.css ---- */
+
+/* hero: the centred head, then the stat strip at full rail */
+.hero .hero-in>.strip{justify-self:stretch;width:100%;margin-top:12px}
 
 /* filter bar */
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-  margin-bottom:var(--head-gap)}
-/* min-height only. The 14px type, the 8px radius and the horizontal padding
-   are the design system's chip and do not change; the chips measured 29px
-   tall, which is the smallest tap target on the site and 15px under the 44px
-   minimum, on this page's primary interaction. */
-.filt{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.04em;
-  cursor:pointer;color:var(--ink-56);background:var(--ink-04);border:0;
-  border-radius:var(--field);padding:6px 12px;transition:.2s;
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:var(--head-end)}
+.filt{font:500 14px/1 var(--sans);letter-spacing:-.02em;cursor:pointer;color:var(--muted);
+  background:var(--chip);border:0;border-radius:var(--pill);padding:8px 14px;transition:background .2s,color .2s;
   display:inline-flex;align-items:center;min-height:44px}
 .filt:hover{color:var(--ink)}
-.filt[aria-pressed="true"]{background:var(--ink);color:#fff}
-.filt-count{font-size:14px;color:var(--ink-48);margin-left:auto;white-space:nowrap}
+.filt[aria-pressed="true"]{background:var(--ink);color:var(--raised)}
+.filt-count{font-size:13px;color:var(--faint);margin:0 0 0 auto;white-space:nowrap}
+.rc-grid li[hidden]{display:none}
+.rc-grid>li{display:flex;min-width:0}
+.rc-grid>li>.rc{width:100%}
 
-/* ---- case study card (Viral 13a, adapted: 8px mat, logo dead centre,
-       metadata bar name left / category right, then the 3-up stat row) ---- */
-.cs-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gutter);
-  list-style:none;margin:0;padding:0}
-/* calc(50% - 12px) is the same 524px track the 2-column grid resolved to */
-.cs-grid>li{flex:0 1 calc(50% - 12px);min-width:0;display:flex}
-.cs-grid>li>.cs-card{width:100%}
-.cs-grid li[hidden]{display:none}
+/* result card: kpi values can carry an arrow, so they step down a size */
+.rc-kpis dd{font-size:16px;line-height:1.25}
+/* every thumb the same square well; the map sits inside it, contained */
+.rc-thumb{position:relative;aspect-ratio:1/1;padding:0}
+.rc-thumb img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}
+.rc-kpis dd .was{color:var(--bad)}.rc-kpis dd .now{color:var(--good)}
+.rc-kpis dd .to{color:var(--faint);margin:0 .15em}
+.rc-body .mono{margin:0}
+.rc-go svg{width:14px;height:14px}
+.band-logo img[src*="white"]{filter:none}
 
-.cs-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;
-  background:var(--card);border:0;border-radius:16px;
-  padding:8px;height:100%;transition:transform .2s}
-a.cs-card:hover{transform:translateY(-2px)}
-
-/* No forced aspect ratio. aspect-ratio:1.37073 rendered this plate 508x370.6
-   on every card around 210x56 of actual logo: 15.1% inked vertically,
-   157.3px of dead plate above the logo and 157.3px below it, seven times
-   over, and it was the plate - not the copy - that drove the card height
-   and made the rows step 696 / 677 / 659. The plate is now sized by what
-   is in it: the tallest logo box this component allows (88px, the mark
-   shape) plus its own padding, plus the clearance the chip pinned at
-   bottom:10px needs. Same height on every card, derived, no magic number. */
-.cs-top{position:relative;width:100%;border-radius:10px;
-  background:var(--ink-04);border:0;
-  display:grid;place-items:center;overflow:hidden;
-  padding:24px 20px}
-/* the chip is absolutely positioned at bottom:10px, so only a plate that
-   carries one owes it the clearance. Without the :has() an untagged plate
-   held 22px of empty floor for a chip that is not there, and its logo sat
-   above the optical centre. */
-.cs-top:has(.cs-tag){padding-bottom:46px}
-/* The plate is 508px wide. The logo box was capped at 210px and the wordmarks
-   inside it at 56px tall, so the widest ink on any card was 188.8px and the
-   narrowest was 48.4px - between 9.5% and 37.2% of the plate. The cap is the
-   thing that binds, not the box: at 56px tall a 287x140 wordmark can only ever
-   draw 114.8px wide. 64px lets the wordmarks read, and 240px stops the widest
-   of them (always-best-moving, 472x140) being clipped by the box instead.
-   Plate height is unchanged: .cs-logo still floors at 88px, which is taller
-   than either cap, so the derived plate stays 158px on every card. */
-.cs-logo{width:72%;max-width:240px;min-height:88px;display:grid;place-items:center}
-.cs-logo img{max-height:64px;width:auto;height:auto;object-fit:contain;display:block}
-/* square / portrait marks are unreadable capped at the wordmark height.
-   Four of the seven are marks rather than wordmarks (serve-ninja 151x140,
-   co-painting 126x140, mamba-drainage 121x140, picasshome 140x140); they
-   carry data-shape="mark" on the card and draw at the plate's full height. */
-.cs-logo img[data-shape="mark"]{max-height:88px}
-/* STANDING DECISION (Roham, 2026-09-16): no "Past client" badge anywhere on
-   the site, on any card, for any former client. This overrides section 4 of
-   content/METRICS-DECISION.md and section 4 of content/PUBLISH-STATS.md, which
-   both still ask for one. No badge markup or rule exists on any page. Do not
-   add it back off those two documents. */
-
-/* keyword chip, pinned bottom left of the logo tile */
-.cs-tag{position:absolute;left:10px;bottom:10px;z-index:1;white-space:nowrap;
-  font-size:14px;font-weight:500;letter-spacing:-.04em;color:var(--ink-56);
-  background:var(--card);border-radius:var(--field);padding:4px 10px}
-
-.cs-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  min-height:58px;padding:14px 16px 0}
-.cs-name{font-size:18px;font-weight:500;letter-spacing:-.04em;line-height:1.2}
-.cs-cat{flex:none;font-size:14px;font-weight:500;color:var(--ink-56);
-  background:var(--ink-04);border:0;
-  border-radius:var(--field);padding:5px 11px;white-space:nowrap}
-.cs-area{display:flex;align-items:center;gap:7px;padding:0 16px 14px;
-  font-size:14px;color:var(--ink-56);border-bottom:1px solid var(--ink-10)}
-.cs-area svg{flex:none;opacity:.5}
-
-/* ---- stats row (Viral §8): value + suffix + label + caption ---- */
-.stats-row{display:flex;align-items:flex-start;gap:10px;padding:16px 10px 10px}
-.stat{display:flex;flex-direction:column;align-items:center;gap:6px;
-  flex:1 1 0;min-width:0;text-align:center}
-.stat-v{display:flex;align-items:baseline;justify-content:center;gap:5px;flex-wrap:wrap}
-.stat-sfx{font-size:14px;font-weight:500;color:var(--ink-36);letter-spacing:-.04em}
-.stat-l{font-size:14px;font-weight:500;letter-spacing:-.04em;line-height:1.5}
-.stat-c{font-size:14px;color:var(--ink-48);line-height:1.35;text-wrap:balance}
-
-/* every card now ends on a live link into its study. All seven exist. */
-.cs-go{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-top:auto;padding:12px 16px 10px;border-top:1px solid var(--ink-10);
-  font-size:14px;font-weight:500;letter-spacing:-.04em;
-  color:var(--ink);text-decoration:none}
-.cs-go span:last-child{color:var(--ink-36);transition:transform .2s}
-.cs-go:hover span:last-child{transform:translateX(3px)}
-
-.empty{display:none;padding:32px 0;color:var(--ink-56);font-size:16px}
-
-@media (max-width:880px){
-  .cs-grid{gap:var(--stack)}
-  .cs-grid>li{flex-basis:100%}
-  .filt-count{margin-left:0;width:100%}
+/* ten cards in rows of three: a flex row centres the last card instead of
+   leaving it stranded on the left (filtered views centre the same way) */
+.rc-grid{display:flex;flex-wrap:wrap;justify-content:center}
+.rc-grid>li{flex:0 0 calc((100% - 2 * var(--gutter)) / 3)}
+/* every kpi tile puts its value on the bottom line, so values in a row align */
+.rc-kpis div{display:flex;flex-direction:column}
+.rc-kpis dd{margin-top:auto;padding-top:4px;white-space:nowrap}
+.rc-kpis dd:has(.to){font-size:14.5px;letter-spacing:-.035em}
+.rc-kpis dd .to{margin:0 .06em}
+@media (min-width:641px){
+  /* reserve two lines for the keyword line and the trade line so the big
+     placing and the kpi tiles line up across a row */
+  .rc-body .mono{min-height:2lh}
+  .rc-line{min-height:2lh}
 }
-@media (max-width:460px){
-  .stats-row{flex-direction:column;align-items:stretch;gap:14px;padding:14px 8px 8px}
-  .stat{flex-direction:row;align-items:center;justify-content:flex-start;
-    text-align:left;gap:10px;flex-wrap:wrap}
-  .stat-c{width:100%}
-  .cs-meta{flex-direction:column;align-items:flex-start;gap:8px;min-height:0}
+@media (max-width:1040px){.rc-grid>li{flex-basis:calc((100% - var(--gutter)) / 2)}}
+@media (max-width:640px){
+  .rc-grid>li{flex-basis:100%}
+  /* one column: the thumb takes the image's own shape, no empty well */
+  .rc-thumb{aspect-ratio:auto;padding:12px}
+  .rc-thumb img{position:static;width:100%;height:auto;max-height:440px}
 }
+@media (min-width:1041px){
+  .foot{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.2fr);gap:48px 20px}
+}
+.foot .btn-wa-sm{white-space:nowrap;padding:12px 18px}
+@media (max-width:880px){.filt-count{margin-left:0;width:100%}.strip.s3>.kpi:last-child{grid-column:1/-1}}
+
 </style>
 <script src="assets/track.js?v=2026-09-17b"></script>
 </head>
@@ -142,7 +87,7 @@ a.cs-card:hover{transform:translateY(-2px)}
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ============ NAV ============ -->
+<!-- ============ NAV (shared) ============ -->
 <header class="nav">
   <div class="nav-in">
     <a class="mark" href="index.html">
@@ -156,289 +101,250 @@ a.cs-card:hover{transform:translateY(-2px)}
 <main id="main">
 
   <!-- ============ HERO ============ -->
+  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/*.md (Wed 23 Dec 2026). -->
   <section class="hero">
     <div class="rail">
       <div class="hero-in">
         <h1 class="pill">Case studies</h1>
         <h2 class="t56">Read <em>this</em>.</h2>
         <p class="lede">Real LeadSnap scans. Keyword and dates on every card.</p>
-        <a class="btn" href="free-analysis.html">Get your free 3 minute analysis</a>
+        <a class="btn" href="free-analysis.html">Get your free 3 minute analysis <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="strip s3">
+        <a class="kpi" href="case-studies/local-movers.html">
+          <span class="kpi-top"><span class="kpi-t">Google Ads leads</span><span class="mono">Nov 2026</span></span>
+          <span class="kpi-n">68</span>
+          <span class="kpi-s">Local Movers Surrey Ltd, up from 13 in May</span>
+        </a>
+        <a class="kpi" href="case-studies/sharon-babaeva.html">
+          <span class="kpi-top"><span class="kpi-t">Google Maps place</span><span class="mono">24 days</span></span>
+          <span class="kpi-n"><span class="was">53rd</span><span class="to" aria-label="to">&rarr;</span><span class="now">2nd</span></span>
+          <span class="kpi-s">Sharon Babaeva, life insurance agent richmond hill</span>
+        </a>
+        <a class="kpi" href="case-studies/toronto-restoration.html">
+          <span class="kpi-top"><span class="kpi-t">Calls from Google</span><span class="mono">Nov 2026</span></span>
+          <span class="kpi-n">33</span>
+          <span class="kpi-s">Toronto Restoration Services, best in 18 months</span>
+        </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ FILTER BAR + CASE STUDY GRID (one section, one rhythm) ============ -->
+  <!-- ============ FILTER BAR + RESULT CARDS ============ -->
+  <!-- Thumbs are single-rectangle LeadSnap map panel crops (After state), or the calls
+       chart where the win is calls. object-fit:contain, never cropped or stretched.
+       Western Provincial Movers: no card until a complete December chart exists. -->
   <section>
     <div class="rail">
       <div class="filters" role="group" aria-label="Filter case studies by category">
         <button class="filt" type="button" data-filter="all" aria-pressed="true">All</button>
         <button class="filt" type="button" data-filter="mover" aria-pressed="false">Movers</button>
         <button class="filt" type="button" data-filter="painter" aria-pressed="false">Painters</button>
+        <button class="filt" type="button" data-filter="insurance" aria-pressed="false">Insurance</button>
         <button class="filt" type="button" data-filter="drainage" aria-pressed="false">Drainage</button>
         <button class="filt" type="button" data-filter="refinishing" aria-pressed="false">Cabinet refinishing</button>
         <button class="filt" type="button" data-filter="flooring" aria-pressed="false">Floor refinishing</button>
         <button class="filt" type="button" data-filter="legal" aria-pressed="false">Legal support</button>
-        <p class="filt-count" id="count" aria-live="polite">Showing 9 of 9</p>
+        <p class="filt-count" id="count" aria-live="polite">Showing 10 of 10</p>
       </div>
 
-      <ul class="cs-grid" id="grid">
-
-        <!-- Logo tiles, not heatmaps (content/METRICS-DECISION.md section 5, overrule box
-             of 15 Sep 2026). Every figure below comes from the newest best pick in
-             seo-board/proof-refresh-2026-12-03/<client>.md (refreshed 2026-12-03). -->
-        <li data-cat="mover">
-          <div class="cs-card">
-            <div class="cs-top">
-              <div class="cs-logo">
-                <img src="assets/logos/marquee/local-movers.png" alt="Local Movers Surrey Ltd logo" loading="lazy" decoding="async">
-              </div>
-              <span class="cs-tag">movers surrey</span>
-            </div>
-            <div class="cs-meta">
-              <h3 class="cs-name">Local Movers Surrey Ltd</h3>
-              <span class="cs-cat">Mover</span>
-            </div>
-            <p class="cs-area">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-              Surrey, British Columbia
-            </p>
-            <div class="stats-row">
-              <div class="stat">
-                <span class="stat-v">11th &rarr; 1st</span>
-                <p class="stat-l">Average rank 12.76 &rarr; 2.37</p>
-                <p class="stat-c">Local Pack, 7 Apr to 3 Dec 2026. Grid widened from 98.59 to 465.68 km&sup2;</p>
-              </div>
-            </div>
-            <a class="cs-go" href="case-studies/local-movers.html"><span>Read the full study</span><span>&rarr;</span></a>
-          </div>
-        </li>
-        <li data-cat="flooring">
-          <div class="cs-card">
-            <div class="cs-top">
-              <div class="cs-logo">
-                <img src="assets/logos/marquee/toronto-restoration-services.png" alt="Toronto Restoration Services logo" loading="lazy" decoding="async">
-              </div>
-              <span class="cs-tag">floor repair toronto</span>
-            </div>
-            <div class="cs-meta">
-              <h3 class="cs-name">Toronto Restoration Services</h3>
-              <span class="cs-cat">Floor refinishing</span>
-            </div>
-            <p class="cs-area">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-              Toronto, Ontario
-            </p>
-            <div class="stats-row">
-              <div class="stat">
-                <span class="stat-v">3rd &rarr; 1st</span>
-                <p class="stat-l">Average rank 11.06 &rarr; 2.13</p>
-                <p class="stat-c">Google Maps 19 Aug to Local Pack 28 Oct 2026</p>
-              </div>
-            </div>
-            <a class="cs-go" href="case-studies/toronto-restoration.html"><span>Read the full study</span><span>&rarr;</span></a>
-          </div>
-        </li>
-        <li data-cat="painter">
-          <div class="cs-card">
-            <div class="cs-top">
-              <div class="cs-logo">
-                <img src="assets/logos/marquee/co-painting.png" alt="Co Painting logo" data-shape="mark" loading="lazy" decoding="async">
-              </div>
-              <span class="cs-tag">painters north york</span>
-            </div>
-            <div class="cs-meta">
-              <h3 class="cs-name">Co Painting</h3>
-              <span class="cs-cat">Painter</span>
-            </div>
-            <p class="cs-area">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-              North York, Ontario
-            </p>
-            <div class="stats-row">
-              <div class="stat">
-                <span class="stat-v">14th &rarr; 1st</span>
-                <p class="stat-l">Average rank 15.68 &rarr; 2.14</p>
-                <p class="stat-c">Google Maps, 19 Jun to 3 Nov 2026. Grid widened from 80.82 to 132.53 km&sup2;</p>
-              </div>
-            </div>
-            <a class="cs-go" href="case-studies/co-painting.html"><span>Read the full study</span><span>&rarr;</span></a>
-          </div>
-        </li>
-        <li data-cat="refinishing">
-          <div class="cs-card">
-            <div class="cs-top">
-              <div class="cs-logo">
-                <img src="assets/logos/marquee/everfinish.png" alt="Everfinish Kitchen Cabinet Refinishing logo" loading="lazy" decoding="async">
-              </div>
-              <span class="cs-tag">kitchen cabinet refinishing vaughan</span>
-            </div>
-            <div class="cs-meta">
-              <h3 class="cs-name">Everfinish Kitchen Cabinet Refinishing</h3>
-              <span class="cs-cat">Cabinet refinishing</span>
-            </div>
-            <p class="cs-area">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-              Vaughan, Ontario
-            </p>
-            <div class="stats-row">
-              <div class="stat">
-                <span class="stat-v">4th &rarr; 1st</span>
-                <p class="stat-l">Average rank 4.47 &rarr; 2.08</p>
-                <p class="stat-c">Local Pack, same 169 points, 15 Oct to 3 Nov 2026</p>
-              </div>
-            </div>
-            <a class="cs-go" href="case-studies/everfinish.html"><span>Read the full study</span><span>&rarr;</span></a>
-          </div>
-        </li>
-        <li data-cat="drainage">
-          <div class="cs-card">
-            <div class="cs-top">
-              <div class="cs-logo">
-                <img src="assets/logos/marquee/mamba-drainage.png" alt="Mamba Drainage Services logo" data-shape="mark" loading="lazy" decoding="async">
-              </div>
-              <span class="cs-tag">drainage vancouver</span>
-            </div>
-            <div class="cs-meta">
-              <h3 class="cs-name">Mamba Drainage Services</h3>
-              <span class="cs-cat">Drainage</span>
-            </div>
-            <p class="cs-area">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-              Vancouver, British Columbia
-            </p>
-            <div class="stats-row">
-              <div class="stat">
-                <span class="stat-v">10th &rarr; 1st</span>
-                <p class="stat-l">Average rank 15.83 &rarr; 3.46</p>
-                <p class="stat-c">22 Jan to 4 Apr 2026, 169 points both times</p>
-              </div>
-            </div>
-            <a class="cs-go" href="case-studies/mamba-drainage.html"><span>Read the full study</span><span>&rarr;</span></a>
-          </div>
-        </li>
-        <li data-cat="mover">
-          <div class="cs-card">
-            <div class="cs-top">
-              <div class="cs-logo">
-                <img src="assets/logos/marquee/always-best-moving.png" alt="Always Best Moving logo" loading="lazy" decoding="async">
-              </div>
-              <span class="cs-tag">best movers vancouver</span>
-            </div>
-            <div class="cs-meta">
-              <h3 class="cs-name">Always Best Moving</h3>
-              <span class="cs-cat">Mover</span>
-            </div>
-            <p class="cs-area">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-              Vancouver, British Columbia
-            </p>
-            <div class="stats-row">
-              <div class="stat">
-                <span class="stat-v">4th &rarr; 3rd</span>
-                <p class="stat-l">Average rank 7.69 &rarr; 4.37</p>
-                <p class="stat-c">Google Maps, same 169 points, 10 Oct to 3 Nov 2026</p>
-              </div>
-            </div>
-            <a class="cs-go" href="case-studies/always-best-moving.html"><span>Read the full study</span><span>&rarr;</span></a>
-          </div>
-        </li>
-        <li data-cat="painter">
-          <div class="cs-card">
-            <div class="cs-top">
-              <div class="cs-logo">
-                <img src="assets/logos/marquee/picasshome-painting.png" alt="Picasshome Painting logo" data-shape="mark" loading="lazy" decoding="async">
-              </div>
-              <span class="cs-tag">painters vancouver</span>
-            </div>
-            <div class="cs-meta">
-              <h3 class="cs-name">Picasshome Painting</h3>
-              <span class="cs-cat">Painter</span>
-            </div>
-            <p class="cs-area">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-              Vancouver, British Columbia
-            </p>
-            <div class="stats-row">
-              <div class="stat">
-                <span class="stat-v">36th &rarr; 2nd</span>
-                <p class="stat-l">Average rank 19.41 &rarr; 4.91</p>
-                <p class="stat-c">Google Maps, 19 Nov 2025 to 2 Jul 2026. Different grids: 1,634.31 then 35.92 km&sup2;</p>
-              </div>
-            </div>
-            <a class="cs-go" href="case-studies/picasshome.html"><span>Read the full study</span><span>&rarr;</span></a>
-          </div>
-        </li>
-        <li data-cat="mover">
-          <div class="cs-card">
-            <div class="cs-top">
-              <div class="cs-logo">
-                <img src="assets/logos/marquee/ld-movers.png" alt="LD Movers logo" loading="lazy" decoding="async">
-              </div>
-              <span class="cs-tag">movers arlington heights</span>
-            </div>
-            <div class="cs-meta">
-              <h3 class="cs-name">LD Movers</h3>
-              <span class="cs-cat">Mover</span>
-            </div>
-            <p class="cs-area">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-              Arlington Heights, Illinois
-            </p>
-            <div class="stats-row">
-              <div class="stat">
-                <span class="stat-v">8th &rarr; 3rd</span>
-                <p class="stat-l">Average rank 8.34 &rarr; 3.21</p>
-                <p class="stat-c">Google Maps 6 Sep to Local Pack 28 Oct 2026</p>
-              </div>
-            </div>
-            <a class="cs-go" href="case-studies/ld-movers.html"><span>Read the full study</span><span>&rarr;</span></a>
-          </div>
-        </li>
-        <li data-cat="legal">
-          <div class="cs-card">
-            <div class="cs-top">
-              <div class="cs-logo">
-                <img src="assets/logos/marquee/serve-ninja.png" alt="Serve Ninja Legal Support logo" data-shape="mark" loading="lazy" decoding="async">
-              </div>
-              <span class="cs-tag">process server calgary</span>
-            </div>
-            <div class="cs-meta">
-              <h3 class="cs-name">Serve Ninja Legal Support</h3>
-              <span class="cs-cat">Legal support</span>
-            </div>
-            <p class="cs-area">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
-              Calgary, Alberta
-            </p>
-            <div class="stats-row">
-              <div class="stat">
-                <span class="stat-v">10th &rarr; 3rd</span>
-                <p class="stat-l">Average rank 9.87 &rarr; 3.94</p>
-                <p class="stat-c">process server calgary, Google Maps, 21 Apr to 2 Jul 2026</p>
-              </div>
-            </div>
-            <a class="cs-go" href="case-studies/serve-ninja.html"><span>Read the full study</span><span>&rarr;</span></a>
-          </div>
-        </li>
-
-        </ul>
-        <p class="tiny" id="empty" style="display:none">No case studies in that category yet.</p>
+      <ul class="rc-grid" id="grid">
+    <li data-cat="mover">
+      <a class="rc" href="case-studies/local-movers.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-12-14-1st.jpg" width="682" height="908" loading="lazy" decoding="async" alt="LeadSnap map for movers surrey on Monday 14 December 2026, Local Pack, mostly green, placed 1st">
+        </div>
+        <div class="rc-body">
+          <p class="mono">movers surrey &middot; Local Pack</p>
+          <p class="rc-big"><span class="was">11th</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
+          <h3 class="rc-name">Local Movers Surrey Ltd</h3>
+          <p class="rc-line">Mover in Surrey BC. Apr 7 to Dec 14, 2026.</p>
+          <dl class="rc-kpis">
+          <div><dt>Ads leads, Nov</dt><dd>68</dd></div>
+          <div><dt>Calls, Oct</dt><dd>73</dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+    <li data-cat="insurance">
+      <a class="rc" href="case-studies/sharon-babaeva.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/sharon/map-life-insurance-agent-richmond-hill-maps-2026-12-21-2nd.jpg" width="714" height="810" loading="lazy" decoding="async" alt="LeadSnap map for life insurance agent richmond hill on Monday 21 December 2026, Google Maps, pins between 1 and 7, placed 2nd">
+        </div>
+        <div class="rc-body">
+          <p class="mono">life insurance agent richmond hill &middot; Google Maps</p>
+          <p class="rc-big"><span class="was">53rd</span><span class="to">&rarr;</span><wbr><span class="now">2nd</span></p>
+          <h3 class="rc-name">Sharon Babaeva</h3>
+          <p class="rc-line">Life insurance agent in Richmond Hill ON. Nov 27 to Dec 21, 2026.</p>
+          <dl class="rc-kpis">
+          <div><dt>Top 3%</dt><dd><span class="was">0%</span><span class="to">&rarr;</span><span class="now">47.34%</span></dd></div>
+          <div><dt>Local Pack place, Dec 21</dt><dd>1st</dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+    <li data-cat="flooring">
+      <a class="rc" href="case-studies/toronto-restoration.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/trs/trs-gbp-calls-2026-jul-nov-best-nov-33.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile calls chart for Toronto Restoration Services, July to November 2026, November highlighted at 33">
+        </div>
+        <div class="rc-body">
+          <p class="mono">calls from Google, Nov 2026</p>
+          <p class="rc-big">33</p>
+          <h3 class="rc-name">Toronto Restoration Services</h3>
+          <p class="rc-line">Floor refinisher in Toronto ON. Best month in 18 months.</p>
+          <dl class="rc-kpis">
+          <div><dt>Calls, Jul to Nov (+85.1%)</dt><dd>87</dd></div>
+          <div><dt>hardwood floor refinishing near me</dt><dd>1st</dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+    <li data-cat="drainage">
+      <a class="rc" href="case-studies/mamba-drainage.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/mamba/map-drainage-vancouver-localpack-2026-04-04-1st.jpg" width="1000" height="789" loading="lazy" decoding="async" alt="LeadSnap map for drainage vancouver on Saturday 4 April 2026, yellow and green across Vancouver, placed 1st">
+        </div>
+        <div class="rc-body">
+          <p class="mono">drainage vancouver &middot; Google Maps</p>
+          <p class="rc-big"><span class="was">10th</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
+          <h3 class="rc-name">Mamba Drainage Services</h3>
+          <p class="rc-line">Drainage company in Vancouver BC. Jan 22 to Apr 4, 2026.</p>
+          <dl class="rc-kpis">
+          <div><dt>Search clicks, 3 months (129 a year before)</dt><dd>393</dd></div>
+          <div><dt>drainage services vancouver, Dec 18</dt><dd>1st</dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+    <li data-cat="painter">
+      <a class="rc" href="case-studies/picasshome.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/picasshome/map-painters-vancouver-maps-2026-07-02-2nd.jpg" width="1000" height="880" loading="lazy" decoding="async" alt="LeadSnap map for painters vancouver on Thursday 2 July 2026, Google Maps, green through the middle, placed 2nd">
+        </div>
+        <div class="rc-body">
+          <p class="mono">painters vancouver &middot; Google Maps</p>
+          <p class="rc-big"><span class="was">36th</span><span class="to">&rarr;</span><wbr><span class="now">2nd</span></p>
+          <h3 class="rc-name">Picasshome Painting</h3>
+          <p class="rc-line">Painter in Vancouver BC. Nov 19, 2025 to Jul 2, 2026.</p>
+          <dl class="rc-kpis">
+          <div><dt>Profile interactions, Jul to Nov (+105.2%)</dt><dd>398</dd></div>
+          <div><dt>painters near me, Dec 21</dt><dd>1st</dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+    <li data-cat="mover">
+      <a class="rc" href="case-studies/always-best-moving.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-12-19-3rd.jpg" width="1000" height="1215" loading="lazy" decoding="async" alt="LeadSnap map for best movers vancouver on Saturday 19 December 2026, Google Maps, mostly green and yellow, placed 3rd">
+        </div>
+        <div class="rc-body">
+          <p class="mono">best movers vancouver &middot; Google Maps</p>
+          <p class="rc-big"><span class="was">4th</span><span class="to">&rarr;</span><wbr><span class="now">3rd</span></p>
+          <h3 class="rc-name">Always Best Moving</h3>
+          <p class="rc-line">Mover in Vancouver BC. Nov 16 to Dec 19, 2026.</p>
+          <dl class="rc-kpis">
+          <div><dt>Top 3 spots of 169</dt><dd><span class="was">29</span><span class="to">&rarr;</span><span class="now">82</span></dd></div>
+          <div><dt>Search clicks, Nov (27 in June)</dt><dd>104</dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+    <li data-cat="mover">
+      <a class="rc" href="case-studies/ld-movers.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/ld/map-movers-palatine-localpack-2026-11-23-1st.jpg" width="1000" height="1215" loading="lazy" decoding="async" alt="LeadSnap map for movers palatine on Monday 23 November 2026, Local Pack, mostly green, placed 1st">
+        </div>
+        <div class="rc-body">
+          <p class="mono">movers palatine &middot; Local Pack</p>
+          <p class="rc-big"><span class="was">2nd</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
+          <h3 class="rc-name">LD Movers</h3>
+          <p class="rc-line">Mover in Illinois. Nov 10 to Nov 23, 2026.</p>
+          <dl class="rc-kpis">
+          <div><dt>Calls, Sep to Oct and Nov</dt><dd><span class="was">5</span><span class="to">&rarr;</span><span class="now">12</span></dd></div>
+          <div><dt>Maps place</dt><dd><span class="was">10th</span><span class="to">&rarr;</span><span class="now">3rd</span></dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+    <li data-cat="legal">
+      <a class="rc" href="case-studies/serve-ninja.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/serve-ninja/ls-serve-ninja-2026-07-02-maps-process-server-calgary-3rd.jpg" width="920" height="939" loading="lazy" decoding="async" alt="LeadSnap map for process server calgary on Thursday 2 July 2026, Google Maps, green and yellow across Calgary, placed 3rd">
+        </div>
+        <div class="rc-body">
+          <p class="mono">process server calgary &middot; Google Maps</p>
+          <p class="rc-big"><span class="was">10th</span><span class="to">&rarr;</span><wbr><span class="now">3rd</span></p>
+          <h3 class="rc-name">Serve Ninja Legal Support</h3>
+          <p class="rc-line">Process server in Calgary AB. Apr 21 to Jul 2, 2026.</p>
+          <dl class="rc-kpis">
+          <div><dt>Calls, Jul to Nov (+394.1%)</dt><dd>84</dd></div>
+          <div><dt>Best month, Nov</dt><dd>20</dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+    <li data-cat="painter">
+      <a class="rc" href="case-studies/co-painting.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/co-painting/map-painters-north-york-maps-2026-11-03-1st.jpg" width="648" height="557" loading="lazy" decoding="async" alt="LeadSnap map for painters north york on Tuesday 3 November 2026, Google Maps, mostly green, placed 1st">
+        </div>
+        <div class="rc-body">
+          <p class="mono">painters north york &middot; Google Maps</p>
+          <p class="rc-big"><span class="was">14th</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
+          <h3 class="rc-name">Co Painting</h3>
+          <p class="rc-line">Painter in North York ON. Jun 19 to Nov 3, 2026.</p>
+          <dl class="rc-kpis">
+          <div><dt>Top 3%</dt><dd><span class="was">1.78%</span><span class="to">&rarr;</span><span class="now">84.02%</span></dd></div>
+          <div><dt>Market share</dt><dd>100%</dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+    <li data-cat="refinishing">
+      <a class="rc" href="case-studies/everfinish.html">
+        <div class="rc-thumb">
+          <img src="assets/proof/2026-12/everfinish/map-kcr-vaughan-localpack-2026-11-03-1st.jpg" width="1000" height="834" loading="lazy" decoding="async" alt="LeadSnap map for kitchen cabinet refinishing vaughan on Tuesday 3 November 2026, Local Pack, mostly green, placed 1st">
+        </div>
+        <div class="rc-body">
+          <p class="mono">kitchen cabinet refinishing vaughan &middot; Local Pack</p>
+          <p class="rc-big"><span class="was">4th</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
+          <h3 class="rc-name">Everfinish</h3>
+          <p class="rc-line">Cabinet refinisher in Vaughan ON. Oct 15 to Nov 3, 2026.</p>
+          <dl class="rc-kpis">
+          <div><dt>Top 3%</dt><dd><span class="was">19.53%</span><span class="to">&rarr;</span><span class="now">76.92%</span></dd></div>
+          <div><dt>Maps, Nov 30</dt><dd>1st (2.22)</dd></div>
+          </dl>
+          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </li>
+      </ul>
+      <p class="tiny" id="empty" style="display:none">No case studies in that category yet.</p>
     </div>
   </section>
 
-  <!-- ============ CTA BAND ============ -->
+  <!-- ============ CTA BAND (shared) ============ -->
   <section>
     <div class="rail">
       <div class="band">
         <div class="band-in">
-          <img src="assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260" style="height:26px;width:auto">
+          <div class="band-logo" aria-hidden="true"><img src="assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
           <span class="pill">Free stuff</span>
           <h2 class="t56">Get your <em>free</em> 3 minute analysis.</h2>
-          <p class="muted">If this sounds like what your business needs, let's talk. Send your
-            business name and your service area and we'll walk you through exactly how we'd get
-            you ranking in the top 3.</p>
+          <p class="muted">If this sounds like what your business needs, let's talk. Send your business name and your service area and we'll walk you through exactly how we'd get you ranking in the top 3.</p>
           <div class="band-btns">
-            <a class="btn" href="free-analysis.html">Get my free analysis</a>
+            <a class="btn" href="free-analysis.html">Get my free analysis <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="btn btn-wa" href="https://wa.me/19022790345" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
@@ -477,9 +383,18 @@ a.cs-card:hover{transform:translateY(-2px)}
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="case-studies/co-painting.html">Co Painting</a></li>

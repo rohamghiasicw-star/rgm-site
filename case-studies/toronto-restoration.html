@@ -5,70 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../assets/logos/marquee/rg-favicon.png" sizes="any">
 <title>Toronto Restoration Services case study | RG Marketing</title>
-<meta name="description" content="Toronto Restoration Services on the Toronto map. Floor repair toronto: 3rd on Google Maps on 19 August 2026 at average rank 11.06, then 2nd on Google Maps at 6.55 and 1st in the local pack at 2.13 on 28 October 2026.">
+<meta name="description" content="Toronto Restoration Services, a Toronto floor refinisher: 33 calls from Google in November 2026, 87 from July to November, up 85.1%. 1st on Google Maps for hardwood floor refinishing near me on 14 December 2026.">
 <link rel="canonical" href="https://rgresults.ca/case-studies/toronto-restoration">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RG Marketing">
 <meta property="og:title" content="Toronto Restoration Services case study">
-<meta property="og:description" content="Floor repair toronto went from 3rd on Google Maps in August 2026 to 1st in the local pack on 28 October 2026, average rank 2.13. Profile calls up 85.1%, Jul to Nov 2026.">
+<meta property="og:description" content="33 calls from Google in November 2026, up 85.1% Jul to Nov. 1st on Google Maps for hardwood floor refinishing near me, 14 December 2026.">
 <meta property="og:url" content="https://rgresults.ca/case-studies/toronto-restoration">
-<meta property="og:image" content="https://rgresults.ca/assets/leadsnap/ls-trs-AFTER-2026-10-28.jpg">
+<meta property="og:image" content="https://rgresults.ca/assets/proof/2026-12/trs/trs-gbp-calls-2026-jul-nov-best-nov-33.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-24">
 
 <style>
-/* ---- page-local only. Everything else comes from ../assets/site.css ---- */
+/* ---- page-local only. Tokens and every shared component (.strip, .proof,
+   .gbp, .ba, .rc, .quote, .band, footer) come from ../assets/site.css ---- */
 
-/* ---- centred CMS detail hero (COMPONENTS 4d / 13b.1) ---- */
-/* The client's artwork is dark grey on transparent, so it sits on the light card tile
-   (same as the co-painting page) instead of the ink tile. */
-.logotile{display:inline-flex;align-items:center;justify-content:center;
-  background:var(--card);border:0;border-radius:16px;padding:22px 30px}
-.logotile img{height:56px;width:auto;display:block}
-.metaline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+/* hero: chips, name, one-line result, then the stat strip at full rail */
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cshero .strip{justify-self:stretch;width:100%;margin-top:12px}
 
-/* ---- 3-cell details strip (COMPONENTS 13b.2) ---- */
-.details{display:grid;grid-template-columns:repeat(3,1fr);
-  border:0;border-radius:12px;background:var(--card);overflow:hidden}
-.details>div{padding:22px 24px}
-.details>div+div{border-left:1px solid var(--ink-10)}
-.details dt{font-size:14px;color:var(--ink-48);margin:0 0 7px}
-.details dd{margin:0;font-size:16px;font-weight:500;line-height:1.45;letter-spacing:-.04em}
+/* proof sections read left */
+.proofs{display:grid;gap:var(--gutter)}
+.proofs>.head-l{margin-bottom:calc(var(--head-end) - var(--gutter))}
+.head-l .lede{margin:0}
 
-/* ---- labelled content block (COMPONENTS 13b.3) ---- */
-.prose{max-width:64ch;display:grid;gap:16px}
-.prose p{color:var(--ink-56);font-size:18px;letter-spacing:-.05em}
-.prose p strong{color:var(--ink);font-weight:500}
+/* before/after with both maps showing (.ba-both in site.css) */
+.ba-who{display:flex;align-items:center;gap:12px}
+.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:var(--ink);
+  display:grid;place-items:center;overflow:hidden}
+.ba-mk img{max-width:36px;max-height:30px;width:auto;height:auto;display:block}
+.ba-both .ba-body{gap:16px}
+.ba-both .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
+.ba-both .ba-stats{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.ba-both .ba-tag{margin-bottom:10px}
 
-/* ---- 3-up stats row, value + label + caption (COMPONENTS 8) ---- */
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);
-  margin-top:var(--head-end)}
-.stat{background:var(--card);border:0;border-radius:12px;padding:28px 24px;
-  display:grid;gap:8px;justify-items:center;align-content:start;text-align:center}
-.stat-v{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;
-  font-size:clamp(28px,3.2vw,40px);font-weight:500;line-height:1.1;letter-spacing:-.06em;
-  font-variant-numeric:tabular-nums}
-.stat-sfx{font-size:16px;font-weight:500;color:var(--ink-36);letter-spacing:-.04em}
-.stat-l{font-size:16px;font-weight:500;letter-spacing:-.04em}
-.stat-c{font-size:14px;color:var(--ink-48);line-height:1.4;max-width:28ch;text-wrap:balance}
+/* what we changed */
+.did{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.did .row{background:var(--card);display:flex;gap:14px;align-items:baseline;text-align:left}
+.did .row p{margin:0;color:var(--body)}
+.did .num{font-family:var(--mono);font-size:12px;color:var(--accent-ink);flex:none}
 
-.band-in img{height:30px;width:auto}
+.quote-wrap{padding-top:0}
+.quote-wrap .quote{--mi:auto;margin-inline:auto}
+.foot .btn-wa-sm{white-space:nowrap;padding:12px 18px}
+@media (max-width:700px){.ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio))}}
+.band-logo img[src*="white"]{filter:none}
+/* footer: six columns now that Services sits in it (site.css sizes five) */
+@media (min-width:1041px){
+  .foot{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.2fr);gap:48px 20px}
+}
+.foot-cs{padding-top:0}
+
+/* desktop: each map's column is sized by its own shape, so both wells end at the
+   same height with no grey band; phones stack them at their own ratio */
+@media (min-width:701px){
+  .ba-both .ba-maps{grid-template-columns:var(--cols,repeat(2,minmax(0,1fr)))}
+  .ba-both .ba-maps figure{display:flex;flex-direction:column}
+  .ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio));flex:1 1 auto}
+}
+/* four pills in a row: label on top, values under it, so nothing wraps */
+@media (min-width:701px){.ba-both .ba-stats:has(>.ps:nth-child(4)) .ps{flex-direction:column;align-items:flex-start;gap:10px}}
+.ps-v b.mid{background:var(--faint)}
+/* the small ads card sits on the left edge, under its left-aligned heading */
+.proofs>.proof.sm{margin-inline:0;width:100%}
+/* three "what we did" rows: one row of three on desktop, no orphan */
+@media (min-width:1041px){.did{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ba-both .ba-tag{align-self:flex-start}
+/* GBP head on phones: number on top, words under it */
+@media (max-width:700px){
+  .gbp-head{flex-direction:column;align-items:flex-start;gap:8px}
+}
 
 @media (max-width:880px){
-  .details,.stats-row{grid-template-columns:minmax(0,1fr)}
-  .details>div+div{border-left:0;border-top:1px solid var(--ink-10)}
-  .stats-row{margin-top:48px}
+  .did{grid-template-columns:minmax(0,1fr)}
+  .ba-both .ba-stats{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:460px){
-  .logotile{padding:16px 22px}
-  .logotile img{height:40px}
-}
+
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
 </head>
@@ -96,207 +114,235 @@
   </div>
 
   <!-- ============ 2. HERO ============ -->
+  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/trs.md (Wed 23 Dec 2026).
+       Ads: never the account total 34, never month over month. -->
   <section class="cshero">
     <div class="rail">
-      <div class="logotile">
-        <img src="../assets/logos/marquee/toronto-restoration-services.png"
-             alt="Toronto Restoration Services logo" width="647" height="140">
-      </div>
-      <h1 class="t56">Toronto Restoration Services</h1>
-      <div class="metaline">
+      <div class="tags">
         <span class="pill">Wood floor refinishing</span>
         <span class="pill">Toronto, Ontario</span>
         <span class="pill">Local SEO and Google Ads</span>
       </div>
-      <p class="lede">A North York floor refinisher that sat 3rd on Google Maps for floor repair toronto in August.</p>
+      <h1 class="t56">Toronto Restoration Services</h1>
+      <p class="lede">33 calls from Google in November 2026, the best month in 18 months.</p>
+      <div class="strip">
+        <a class="kpi" href="#calls">
+          <span class="kpi-top"><span class="kpi-t">Calls from Google</span><span class="mono">Nov 2026</span></span>
+          <span class="kpi-n">33</span>
+          <span class="kpi-s">Best in 18 months</span>
+        </a>
+        <a class="kpi" href="#calls">
+          <span class="kpi-top"><span class="kpi-t">Calls from Google</span><span class="mono">Jul to Nov 2026</span></span>
+          <span class="kpi-n">87</span>
+          <span class="kpi-s">Up 85.1% on the same months of 2025</span>
+        </a>
+        <a class="kpi" href="#maps">
+          <span class="kpi-top"><span class="kpi-t">Google Maps place</span><span class="mono">Nov to Dec 2026</span></span>
+          <span class="kpi-n"><span class="was">2nd</span><span class="to" aria-label="to">&rarr;</span><span class="now">1st</span></span>
+          <span class="kpi-s">hardwood floor refinishing near me</span>
+        </a>
+        <a class="kpi" href="#calls">
+          <span class="kpi-top"><span class="kpi-t">Profile interactions</span><span class="mono">Nov 2026</span></span>
+          <span class="kpi-n">140</span>
+          <span class="kpi-s">The best month on the profile</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 3. THE RESULT: first scan against the best one ============ -->
-  <!-- Source: seo-board/proof-refresh-2026-12-03/trs.md. LEADSNAP IMAGES ONLY, cropped, nothing redrawn.
-       BEFORE: #1325371, floor repair toronto, Google Maps, 19 Aug 2026, from the 20 Aug benchmark Loom
-       loom.com/share/7559acbfcfd94edca776486623d1a87f. Stats, date and keyword from the 0:09 frame,
-       map from the full screen frame at about 0:38 of the same video. 13x13, 284.72 km2.
-       AFTER: floor repair toronto, 28 Oct 2026, Google Maps (6.55, 2nd) and Local Pack (2.13, 1st),
-       13x13, 1602 m, 368.73 km2, real LeadSnap UI shots, no scan ID. Print time left off the cards:
-       the old account printed a 12 hour offset, so the run time is unconfirmed.
-       Not on the page on purpose: the hardwood floor refinishing toronto pack pair (Oct 9 4th, Nov 3 2nd),
-       because that pack reads 4th again on 3 Dec (#1631098, 4.66). -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">The result</span>
-        <h2 class="t40">3rd on Google Maps in August, <em>1st in the local pack</em> by October</h2>
-        <p class="muted">The grids differ: 284.72 square kilometres in August, 368.73 in October.
-          August has no local pack reading.</p>
+  <!-- ============ 3. GOOGLE BUSINESS PROFILE (calls first, TRS's best proof) ============ -->
+  <!-- GBP Performance captures, Thu 3 Dec 2026, full November, tooltip on November.
+       No money, no phone in frame. -->
+  <section id="calls">
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">Google Business Profile</p>
+        <h2 class="t40">87 calls from the profile, Jul to Nov</h2>
+        <p class="lede">Up 85.1% on the same months of 2025. November brought 33, the best month of the five.</p>
       </div>
-
-      <div class="block">
-        <p class="pill lbl">Before, Google Maps, 19 August 2026</p>
-        <h3 class="t26">Placed <em>3rd</em>, average rank 11.06</h3>
-        <div class="prose">
-          <p>Our first scan for the owner. Red across the east half.</p>
+      <div class="gbp-grid">
+      <article class="gbp" id="calls-trs">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+          <span class="proof-when mono">Jul to Nov 2026</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">33</p>
+          <div class="gbp-l">
+            <p class="gbp-what">calls in November 2026, the best month</p>
+            <p class="gbp-who">Toronto Restoration Services</p>
+          </div>
         </div>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-trs-BEFORE-2026-08-19.jpg"
-             alt="LeadSnap Google Maps heatmap for Toronto Restoration Services, keyword floor repair toronto, 19 August 2026. Average rank 11.06 placing 3rd, top 3 coverage 23.67%, market share 28.17%, on a 13 by 13 grid of 169 points covering 284.72 square kilometres."
-             width="1000" height="1044" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">After, Google Maps, 28 October 2026</p>
-        <h3 class="t26">Placed <em>2nd</em>, average rank 6.55</h3>
-        <div class="prose">
-          <p>Same layer as August. Only TipTop Flooring sits higher.</p>
+        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+          <img src="../assets/proof/2026-12/trs/trs-gbp-calls-2026-jul-nov-best-nov-33.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Toronto Restoration Services, calls made from the profile, July to November 2026: 87 calls, up 85.1% on the year before, November highlighted at 33">
         </div>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-trs-AFTER-2026-10-28-maps.jpg"
-             alt="LeadSnap Google Maps heatmap for Toronto Restoration Services, keyword floor repair toronto, 28 October 2026. Average rank 6.55 placing 2nd, top 3 coverage 27.22%, market share 37.10%, on a 13 by 13 grid of 169 points covering 368.73 square kilometres."
-             width="1000" height="1357" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">After, local pack, 28 October 2026</p>
-        <h3 class="t26">Placed <em>1st</em>, average rank 2.13</h3>
-        <div class="prose">
-          <p>Top 3 on 79.88% of the grid, with 100% market share.</p>
+      </article>
+      <article class="gbp" id="interactions-trs">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+          <span class="proof-when mono">Jul to Nov 2026</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">140</p>
+          <div class="gbp-l">
+            <p class="gbp-what">profile interactions in November 2026, the best month</p>
+            <p class="gbp-who">427 from July to November, up 50.9%</p>
+          </div>
         </div>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-trs-AFTER-2026-10-28.jpg"
-             alt="LeadSnap Local Pack heatmap for Toronto Restoration Services, keyword floor repair toronto, 28 October 2026. Average rank 2.13 placing 1st, top 3 coverage 79.88%, market share 100%, on a 13 by 13 grid of 169 points covering 368.73 square kilometres."
-             width="1000" height="1357" loading="lazy" decoding="async">
-      </div>
-
-      <div class="stats-row">
-        <div class="stat">
-          <p class="stat-v">1st</p>
-          <h3 class="stat-l">Local pack place</h3>
-          <p class="stat-c">Average rank 2.13 on 28 October.</p>
+        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+          <img src="../assets/cs/toronto-restoration/trs-gbp-interactions-jul-nov-2026-dec03.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Toronto Restoration Services, July to November 2026: 427 Business Profile interactions, up 50.9% on the year before, rising each month to 140 in November">
         </div>
-        <div class="stat">
-          <p class="stat-v">2nd</p>
-          <h3 class="stat-l">Google Maps place</h3>
-          <p class="stat-c">From 3rd on 19 August.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-v">6.55</p>
-          <h3 class="stat-l">Google Maps average rank</h3>
-          <p class="stat-c">Down from 11.06.</p>
-        </div>
+      </article>
       </div>
-
     </div>
   </section>
 
-  <!-- ============ 4. MORE FROM GOOGLE ============ -->
-  <!-- GBP, refreshed Thu 3 Dec 2026: seo-board/proof-refresh-2026-12-03/fresh/trs/gbp-calls-2026-jul-nov.jpg
-       and gbp-interactions-2026-jul-nov.jpg, real Performance UI, full November, uncropped beyond the panel.
-       Calls 87 Jul to Nov 2026, +85.1% vs Jul to Nov 2025, November tooltip 33 (the high).
-       Interactions 427, +50.9%, November tooltip 140 (the high). No money, no phone in frame.
-       Ads: fresh/toronto-restoration/ads-conversions-all-time-2026-jul28-dec03.jpg, all time Jul 28 to Dec 3 2026,
-       29.00 conversions, 17,628 impr, 2.42% conv rate. No money in frame. Replaces the Oct 17 to Nov 15 tile (14).
-       The last 30 days crop (Nov 3 to Dec 2, 11.00, up 2) is smaller than 14, so it stays off.
-       Left off: GBP website clicks (230, -2.5% YoY), GSC (data gap 7/26 to 10/18, compare down),
-       Fluent Forms leads 40 vs 33 (no screenshot), the Nov 3 ChatGPT run (one run, no screenshot). -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">More from Google</span>
-        <h2 class="t40">The profile and <em>the ads</em></h2>
+  <!-- ============ 4. MAPS ============ -->
+  <!-- Each map is ONE rectangle out of one raw LeadSnap capture (clients/trs/*.png):
+       #1558375 Tue 10 Nov 2026 and #1660227 Mon 14 Dec 2026 (near me), cut to the map
+       because the Nov 10 panel was zoomed out; #1622085 Tue 1 Dec 2026 and #1660224
+       Mon 14 Dec 2026 (no city), cut from the Style / Date / Keywords row down.
+       The mouse pointer in the raws sits beside the table, outside every crop.
+       Held: the floor repair toronto Aug 19 / Oct 28 pair. Both site files are two
+       pieces of a capture joined together (SPEC 0.4), and no raw was found. -->
+  <section id="maps">
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">LeadSnap &middot; Google Maps</p>
+        <h2 class="t40">1st on the map for hardwood floor refinishing</h2>
+        <p class="lede">Same 13 by 13 grid over Toronto each time. Both searches placed 1st on Dec 11 too, so it held across two scans.</p>
       </div>
-
-      <div class="block">
-        <h3 class="t26">87 calls from the profile, <em>Jul to Nov</em></h3>
-        <div class="prose">
-          <p>Up 85.1% on the same months of 2025. November brought 33, the best month of the five.</p>
+    <article class="ba ba-both" id="map-near-me">
+      <header class="ba-bar">
+        <div class="ba-who">
+          
+          <div>
+            <p class="ba-name">hardwood floor refinishing near me</p>
+            <p class="ba-meta mono">Google Maps &middot; Nov 10 to Dec 14, 2026 &middot; same grid</p>
+          </div>
         </div>
-      </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/toronto-restoration/trs-gbp-calls-jul-nov-2026-dec03.jpg"
-             alt="Google Business Profile Performance screen for Toronto Restoration Services, Calls tab, showing 87 calls made from the Business Profile from July to November 2026, up 85.1% on July to November 2025, with 33 calls in November 2026."
-             width="1235" height="636" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">427 profile interactions, <em>Jul to Nov</em></h3>
-        <div class="prose">
-          <p>Up 50.9% on 2025. Higher every month, with 140 in November.</p>
+      </header>
+      <div class="ba-body">
+        <div class="ba-maps" style="--cols:minmax(0,1.385fr) minmax(0,1.151fr)">
+        <figure>
+          <span class="ba-tag">Before &middot; Nov 10, 2026</span>
+          <div class="ba-map" style="--ba-ratio:656/570;--own:644/465">
+            <img src="../assets/proof/2026-12/trs/map-hardwood-floor-refinishing-near-me-maps-2026-11-10-2nd.jpg" width="644" height="465" loading="lazy" decoding="async" alt="LeadSnap Google Maps grid for hardwood floor refinishing near me, Tuesday 10 November 2026: red across the north rows, green and yellow in the middle, average rank 9.53, placed 2nd">
+          </div>
+        </figure>
+        <figure>
+          <span class="ba-tag good">After &middot; Dec 14, 2026</span>
+          <div class="ba-map" style="--ba-ratio:656/570;--own:656/570">
+            <img src="../assets/proof/2026-12/trs/map-hardwood-floor-refinishing-near-me-maps-2026-12-14-1st.jpg" width="656" height="570" loading="lazy" decoding="async" alt="LeadSnap Google Maps grid for hardwood floor refinishing near me, Monday 14 December 2026: green through the middle of Toronto, average rank 8.66, placed 1st">
+          </div>
+        </figure>
         </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">2nd</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">9.53</b><span class="to" aria-label="to">&rarr;</span><b class="good">8.66</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">21.30%</b><span class="to" aria-label="to">&rarr;</span><b class="good">24.26%</b></span></li>
+        </ul>
       </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/toronto-restoration/trs-gbp-interactions-jul-nov-2026-dec03.jpg"
-             alt="Google Business Profile Performance screen for Toronto Restoration Services showing 427 Business Profile interactions from July to November 2026, up 50.9% on July to November 2025, rising each month to 140 in November 2026."
-             width="1235" height="636" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">29 Google Ads conversions, <em>Jul 28 to Dec 3</em></h3>
-        <div class="prose">
-          <p>All time on the account, at a 2.42% conversion rate.</p>
+    </article>
+    <article class="ba ba-both" id="map-no-city">
+      <header class="ba-bar">
+        <div class="ba-who">
+          
+          <div>
+            <p class="ba-name">hardwood floor refinishing</p>
+            <p class="ba-meta mono">Google Maps &middot; Dec 1 to Dec 14, 2026 &middot; same grid</p>
+          </div>
         </div>
+      </header>
+      <div class="ba-body">
+        <div class="ba-maps" style="--cols:minmax(0,1.165fr) minmax(0,1.054fr)">
+        <figure>
+          <span class="ba-tag">Before &middot; Dec 1, 2026</span>
+          <div class="ba-map" style="--ba-ratio:666/632;--own:692/594">
+            <img src="../assets/proof/2026-12/trs/map-hardwood-floor-refinishing-maps-2026-12-01-3rd.jpg" width="692" height="594" loading="lazy" decoding="async" alt="LeadSnap Google Maps grid for hardwood floor refinishing, Tuesday 1 December 2026: red and orange across the south and north rows, average rank 12.75, placed 3rd">
+          </div>
+        </figure>
+        <figure>
+          <span class="ba-tag good">After &middot; Dec 14, 2026</span>
+          <div class="ba-map" style="--ba-ratio:666/632;--own:666/632">
+            <img src="../assets/proof/2026-12/trs/map-hardwood-floor-refinishing-maps-2026-12-14-1st.jpg" width="666" height="632" loading="lazy" decoding="async" alt="LeadSnap Google Maps grid for hardwood floor refinishing, Monday 14 December 2026: more yellow and green across the middle, average rank 10.32, placed 1st">
+          </div>
+        </figure>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">3rd</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">12.75</b><span class="to" aria-label="to">&rarr;</span><b class="good">10.32</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">11.83%</b><span class="to" aria-label="to">&rarr;</span><b class="good">13.61%</b></span></li>
+        </ul>
       </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/toronto-restoration/trs-ads-conversions-jul28-dec03-2026.jpg"
-             alt="Google Ads campaigns view for Toronto Restoration Services, all time July 28 to December 3, 2026, showing 29.00 conversions, 17,628 impressions and a 2.42% conversion rate, with the daily conversions chart."
-             width="1200" height="562" loading="lazy" decoding="async">
-      </div>
-
+    </article>
     </div>
   </section>
 
-  <!-- ============ 5. WHAT WE DID ============ -->
+  <!-- ============ 5. GOOGLE ADS ============ -->
+  <!-- Campaigns view tile, Oct 17 to Nov 15, 2026: 14.00 conversions. No money in frame.
+       Never the all-time 34 (the account ran before us), never month over month. -->
+  <section id="ads">
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">Google Ads</p>
+        <h2 class="t40">14 conversions from Google Ads in 30 days</h2>
+      </div>
+    <figure class="proof sm" id="ads-trs">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-ads" aria-hidden="true"></i>Google Ads</span>
+        <span class="proof-when mono">Oct 17 to Nov 15, 2026</span>
+      </header>
+      <div class="proof-kpis" style="grid-template-columns:repeat(1,minmax(0,1fr))">
+        <div class="pk"><span class="pk-n">14</span><span class="pk-l">conversions from Google Ads</span></div>
+      </div>
+      <div class="proof-shot">
+        <img src="../assets/proof/2026-12/trs/trs-ads-tile-conversions-14-oct17-nov15-2026.jpg" width="358" height="82" loading="lazy" decoding="async" alt="Google Ads summary tiles for Toronto Restoration Services, October 17 to November 15, 2026: 14.00 conversions and 6,554 impressions">
+      </div>
+      <div class="proof-foot">
+        <a class="proof-open" href="../assets/proof/2026-12/trs/trs-ads-tile-conversions-14-oct17-nov15-2026.jpg" target="_blank" rel="noopener">Open full size</a>
+      </div>
+    </figure>
+    </div>
+  </section>
+
+  <!-- ============ 6. WHAT WE DID ============ -->
   <!-- Sources: Clients/Toronto Restoration/GBP-CHANGELOG.md (2026-10-14) and CHANGE-LOG.md
-       (site fixes 10-16, review blocks 10-27, "Nothing changed on the GBP since Oct 14" on 11-03). -->
+       (site fixes 10-16, review blocks 10-27). -->
   <section>
-    <div class="rail">
-
-      <div class="block">
-        <p class="pill lbl">What we did</p>
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">What we did</p>
         <h2 class="t40">The profile, the site and <em>the ads</em></h2>
-        <div class="prose">
-          <p>On 14 October we gave the Google Business Profile a Concrete contractor category, a new
-            description and a written description on every service.</p>
-          <p>On the website we swapped a placeholder phone number for the real one, cleaned up the
-            local business schema and gave the key service and area pages their own Google reviews.</p>
-          <p>Google Ads ran alongside on hardwood refinishing and epoxy.</p>
-        </div>
       </div>
-
+      <ul class="did">
+        <li class="row"><span class="num">01</span><p>On 14 October we gave the Google Business Profile a Concrete contractor category, a new description and a written description on every service.</p></li>
+        <li class="row"><span class="num">02</span><p>On the website we swapped a placeholder phone number for the real one, cleaned up the local business schema and gave the key service and area pages their own Google reviews.</p></li>
+        <li class="row"><span class="num">03</span><p>Google Ads ran alongside on hardwood refinishing and epoxy.</p></li>
+      </ul>
     </div>
     <div class="rail csbar">
       <a href="../case-studies.html">&#8592; Back to all case studies</a>
     </div>
   </section>
 
-
-  <!-- ============ 7. CTA BAND (shared) ============ -->
+  <!-- ============ CTA BAND (shared) ============ -->
   <section>
     <div class="rail">
       <div class="band">
         <div class="band-in">
-          <img src="../assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
+          <div class="band-logo" aria-hidden="true"><img src="../assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
           <span class="pill">Get started</span>
           <h2 class="t56">Stop being invisible on <em>Google</em></h2>
           <p class="muted">Send us your business. You get back a free three minute video: where you sit on your own local map, and what is holding the position down.</p>
           <div class="band-btns">
-            <a class="btn" href="../free-analysis.html">Get my free analysis</a>
+            <a class="btn" href="../free-analysis.html">Get my free analysis <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="btn btn-wa" href="https://wa.me/19022790345" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
             </a>
           </div>
-          <p class="small muted">One business per category per service area. No long term contract.</p>
+          <p class="band-note">One business per category per service area. No long term contract.</p>
         </div>
       </div>
     </div>
@@ -330,9 +376,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="../google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="../case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
@@ -401,17 +456,15 @@
     {
       "@type": "Article",
       "headline": "Toronto Restoration Services case study",
-      "description": "LeadSnap scans for Toronto Restoration Services, keyword floor repair toronto. 19 August 2026, Google Maps over 284.72 square kilometres: 3rd on average rank 11.06. 28 October 2026, over 368.73 square kilometres: 2nd on Google Maps at average rank 6.55, and 1st in the local pack at average rank 2.13 with top 3 coverage 79.88%. Google Business Profile calls July to November 2026: 87, up 85.1%, with 33 in November. Profile interactions: 427, up 50.9%. Google Ads conversions July 28 to December 3, 2026: 29.",
+      "description": "Toronto Restoration Services, Google Business Profile calls July to November 2026: 87, up 85.1%, with 33 in November, the best month in 18 months. Profile interactions: 427, up 50.9%, with 140 in November. LeadSnap, Google Maps, same 13 by 13 grid: hardwood floor refinishing near me went from 2nd on average rank 9.53 on 10 November 2026 to 1st on average rank 8.66 on 14 December 2026. Hardwood floor refinishing went from 3rd on average rank 12.75 on 1 December 2026 to 1st on average rank 10.32 on 14 December 2026. Google Ads: 14 conversions from October 17 to November 15, 2026.",
       "image": [
-        "https://rgresults.ca/assets/leadsnap/ls-trs-BEFORE-2026-08-19.jpg",
-        "https://rgresults.ca/assets/leadsnap/ls-trs-AFTER-2026-10-28-maps.jpg",
-        "https://rgresults.ca/assets/leadsnap/ls-trs-AFTER-2026-10-28.jpg",
-        "https://rgresults.ca/assets/cs/toronto-restoration/trs-gbp-calls-jul-nov-2026-dec03.jpg",
+        "https://rgresults.ca/assets/proof/2026-12/trs/trs-gbp-calls-2026-jul-nov-best-nov-33.jpg",
         "https://rgresults.ca/assets/cs/toronto-restoration/trs-gbp-interactions-jul-nov-2026-dec03.jpg",
-        "https://rgresults.ca/assets/cs/toronto-restoration/trs-ads-conversions-jul28-dec03-2026.jpg"
+        "https://rgresults.ca/assets/proof/2026-12/trs/map-hardwood-floor-refinishing-near-me-maps-2026-12-14-1st.jpg",
+        "https://rgresults.ca/assets/proof/2026-12/trs/map-hardwood-floor-refinishing-maps-2026-12-14-1st.jpg"
       ],
       "datePublished": "2026-11-04",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/toronto-restoration",
       "author": {"@type":"Organization","name":"RG Marketing","url":"https://rgresults.ca"},
       "publisher": {"@type":"Organization","name":"RG Marketing","url":"https://rgresults.ca"},
@@ -430,6 +483,16 @@
   "use strict";
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
+  /* wide screenshots on a phone open on their right edge, where the
+     highlighted month and the numbers sit. No-op when the image fits. */
+  function panToEnd() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end]"), function (el) {
+      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = el.scrollWidth; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end] img"), function (img) {
+    if (img.complete) { panToEnd(); } else { img.addEventListener("load", panToEnd); }
+  });
 })();
 </script>
 

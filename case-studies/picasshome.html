@@ -5,91 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../assets/logos/marquee/rg-favicon.png" sizes="any">
 <title>Picasshome Painting case study | RG Marketing</title>
-<meta name="description" content="Picasshome Painting placed 2nd on painters vancouver in Google Maps on 2 July 2026, up from 36th in its first scan on 19 November 2025 on a wider 1,634.31 km2 grid. 1st for painters near me on 3 December 2026.">
+<meta name="description" content="Picasshome Painting placed 2nd on painters vancouver in Google Maps on 2 July 2026, up from 36th in its first scan on 19 November 2025 on a wider 1,634.31 km2 grid. 1st for painters near me on 21 December 2026.">
 <link rel="canonical" href="https://rgresults.ca/case-studies/picasshome">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RG Marketing">
 <meta property="og:title" content="Picasshome Painting case study">
-<meta property="og:description" content="36th to 2nd on painters vancouver, average rank 19.41 to 4.91, and 1st for painters near me on 3 December 2026.">
+<meta property="og:description" content="36th to 2nd on painters vancouver, average rank 19.41 to 4.91, and 1st for painters near me on 21 December 2026.">
 <meta property="og:url" content="https://rgresults.ca/case-studies/picasshome">
-<meta property="og:image" content="https://rgresults.ca/assets/leadsnap/ls-picasshome-AFTER-2026-07-02.jpg">
+<meta property="og:image" content="https://rgresults.ca/assets/proof/2026-12/picasshome/map-painters-vancouver-maps-2026-07-02-2nd.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-24">
 
 <style>
-/* ---- page-specific only. everything else comes from site.css ---- */
-
-/* centred CMS detail hero */
-.logotile{display:inline-flex;align-items:center;justify-content:center;
-  background:var(--card);border:0;border-radius:12px;
-  padding:18px 26px}
-.logotile img{max-height:64px;width:auto;display:block}
-.metaline{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-
-/* 3-cell details strip with dividers (COMPONENTS 13b.2) */
-.details{display:grid;grid-template-columns:repeat(3,1fr);
-  border:0;border-radius:12px;background:var(--card);overflow:hidden}
-.details div{padding:22px 24px}
-.details div+div{border-left:1px solid var(--ink-10)}
-.details dt{font-size:14px;color:var(--ink-48);margin:0 0 7px}
-.details dd{margin:0;font-size:16px;line-height:1.45}
-.details dd a{color:var(--ink)}
-
-/* labelled content blocks */
-.prose{max-width:64ch;display:grid;gap:16px}
-.prose p{color:var(--ink-56);font-size:18px;letter-spacing:-.05em}
-.prose p strong{color:var(--ink);font-weight:500}
-
-/* ---- Before and after sit on different grids (1,634.31 vs 35.92 km2),
-   so both are shown as static images with each grid size stated above them.
-   Every figure on the page is legible inside its own image.
-
-   The stack holds the export's own aspect ratio and the image fits inside
-   it with object-fit:contain. contain never crops, at any width, which is
-   the whole point: the reader has to be able to read the board and the map
-   or the screenshot is not evidence.
-   Do not put a fixed height, a cover fit or an overflow crop on this.
-   Do not reintroduce a toggle unless a second scan matches this one on
-   keyword, listing, ranking source AND grid area. ---- */
-.shotstack{position:relative;width:100%;aspect-ratio:1400/916}
-.shotstack .shot{position:absolute;inset:0;width:100%;height:100%;
-  object-fit:contain;object-position:center}
-
-/* 3-up stats row, value + label + caption (COMPONENTS 8). Every figure here
-   belongs to the one scan on screen and is legible inside it. Order is
-   content/PUBLISH-STATS.md: position in market, market share, top 3
-   coverage. Average rank is supporting detail and stays in the body copy
-   under the shot. It never leads. */
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);
-  margin-top:var(--gutter)}
-.stat{background:var(--card);border:0;border-radius:12px;padding:28px 24px;
-  display:grid;gap:8px;justify-items:center;align-content:start;text-align:center}
-.stat-v{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;
-  font-size:clamp(28px,3.2vw,40px);font-weight:500;line-height:1.1;letter-spacing:-.06em;
-  font-variant-numeric:tabular-nums}
-.stat-sfx{font-size:16px;font-weight:500;color:var(--ink-36);letter-spacing:-.04em}
-.stat-l{font-size:16px;font-weight:500;letter-spacing:-.04em}
-.stat-c{font-size:14px;color:var(--ink-48);line-height:1.4;max-width:28ch;text-wrap:balance}
-
-/* the one line that dates the scan on screen, directly above the shot */
-.scanline{font-size:14px;color:var(--ink-56);margin-bottom:var(--stack)}
-
-.band-in img{height:30px;width:auto}
-
+/* ---- page-only. Every shared component (.strip .kpi .proof .gbp .ba .quote
+   .band footer) lives in assets/site.css, SPEC.md section 2. ---- */
+.cshero .metaline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cshero .rail>.strip{justify-self:stretch;width:100%;margin-top:calc(var(--head-end) - var(--hero-gap))}
+.head-l .lede{margin:0;max-width:62ch}
+.head-l h2{margin:0}
+/* business row inside a map card (same look as the homepage cards) */
+.ba-who{display:flex;align-items:center;gap:12px;background:var(--inset);border-radius:12px;padding:12px 14px}
+.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden}
+.ba-mk img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}
+.ba-when{margin:2px 0 0;color:var(--faint)}
+.ba-note{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ba-side>.seg{align-self:flex-start;margin-bottom:6px}
+.ba-both .ba-bar{display:block}
+.ba-both .ba-body{gap:16px}
+.ba-both .ba-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ba-both .ba-tag{font-weight:500}
+.ba-both .ba-tag.neutral{background:var(--chip);color:var(--ink)}
+.proof-kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proof-kpis.k1{grid-template-columns:minmax(0,1fr)}
+.stackg{display:grid;gap:var(--gutter)}
+.stackg>*{min-width:0}
+/* text beside a small screenshot card */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start;text-align:left;--jc:normal;--mi:0}
+.split .head-l{margin-bottom:0}
+.split .proof.sm{max-width:none;margin:0}
+.split-copy{display:grid;gap:14px}
+.split-copy p{margin:0;color:var(--body);font-size:16px;line-height:1.6}
+.gbp.full{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.gbp.full>.proof-bar{grid-column:1/-1}
+.gbp.full>.gbp-head{flex-direction:column;align-items:flex-start;justify-content:center;align-self:center;gap:12px;padding:24px}
+.gbp.full>.proof-shot{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--line);margin-top:0}
+#quote .quote{margin-inline:auto}
+@media (min-width:881px){.foot{grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr))}}
+.gbp-note{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:52ch}
+.wd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tile-gap);text-align:left;--jc:normal;--mi:0}
+.wd .row p{margin:0;color:var(--body);font-size:16px;line-height:1.55}
+.prose-l{display:grid;gap:12px;max-width:64ch;text-align:left;--jc:normal;--mi:0}
+.prose-l p{margin:0;color:var(--body);font-size:17px;line-height:1.6}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tile-gap);margin:0;text-align:left;--jc:normal;--mi:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);padding:16px 18px}
+.facts dt{font-size:13px;color:var(--muted);margin:0 0 4px}
+.facts dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.band-logo img[src*="white"]{filter:none}
 @media (max-width:880px){
-  .details,.stats-row{grid-template-columns:minmax(0,1fr)}
-  .details div+div{border-left:0;border-top:1px solid var(--ink-10)}
+  .strip.s3>.kpi:nth-child(3){grid-column:1/-1}
+  .gbp.full{display:flex}
+  .gbp.full>.gbp-head{flex-direction:row;align-items:flex-end;padding:20px 20px 18px}
+  .gbp.full>.proof-shot{border-left:0;border-top:1px solid var(--line)}
+  .split{grid-template-columns:minmax(0,1fr);gap:24px}
+  .wd,.facts{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:460px){
-  .csbar{gap:12px}
-  .logotile{padding:14px 18px}
-  .logotile img{max-height:44px}
+@media (max-width:880px){.proof-kpis.k2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .ba-both .ba-stats{grid-template-columns:minmax(0,1fr)}
+}
+/* review fixes 2026-12-24 */
+.foot .btn-wa{white-space:nowrap;padding-inline:16px}
+@media (min-width:881px){.foot{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr)) minmax(max-content,1fr)}}
+.split-copy .head-l p.mono{font-size:12px;line-height:18px;color:var(--muted)}
+@media (min-width:881px){.wd:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:880px){.gbp.full>.gbp-head:has(.gbp-note){flex-direction:column;align-items:flex-start;gap:10px}}
+@media (min-width:701px){
+  #maps-pair .ba-maps{grid-template-columns:minmax(0,1.731fr) minmax(0,1.2fr);align-items:end}
+  #maps-pair .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
 }
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
@@ -110,151 +109,246 @@
 
 <main id="main">
 
-  <!-- 1. back link -->
   <div class="rail csbar">
     <a href="../case-studies.html">&#8592; All case studies</a>
     <a href="../book-a-call.html">Book a call &#8594;</a>
   </div>
 
-  <!-- 2. centred CMS detail hero -->
+  <!-- Rebuilt 2026-12-24 to seo-board/site-visual-2026-12-24/SPEC.md 3.3 (picasshome).
+       Numbers: site-rebuild-2026-12-23/clients/picasshome.md.
+       MAP PAIR: each map is ONE rectangle (the map only) cut from one capture, no stats strip:
+       before = the 19 Nov 2025 LeadSnap PDF export (layer not printed), 1,634.31 km2, avg 19.41,
+       36th, top 3 1.18%, share 1.49%; after = LeadSnap Google Maps 2 Jul 2026, 35.92 km2,
+       avg 4.91, 2nd, top 3 50.3%, share 64.89% (77.36% is 9 Jun, never used).
+       NEAR ME: LeadSnap capture Mon 21 Dec 2026 4:24 pm, avg 8.51, 1st, share 100%; header with
+       address, phone and CPC cut off. 1st on 5 same-points scans (15 Nov to 21 Dec).
+       GBP: Performance captures 3 Dec 2026, Jul to Nov 2026 vs 2025, year-on-year totals lead
+       (the line peaks Sep, so never a month-to-month trend).
+       CHATGPT: logged out, 10 prompts x 3 runs; 5 of 30 on 21 Dec, 1 of 30 on 23 Nov.
+       Search Console line removed (no screenshot, trend down). Quote: Thomas, iMessage 14 Dec 2026. -->
   <section class="cshero">
     <div class="rail">
-      <div class="logotile">
-        <img src="../assets/logos/marquee/picasshome-painting.png"
-             alt="Picasshome Painting Vancouver BC painting company logo">
-      </div>
-      <h1 class="t56">Picasshome Painting</h1>
       <div class="metaline">
         <span class="pill">Painter</span>
         <span class="pill">Vancouver, British Columbia</span>
         <span class="pill">Local SEO</span>
       </div>
+      <h1 class="t56">Picasshome Painting</h1>
       <p class="lede">A Vancouver painting company that went from 36th to 2nd on painters vancouver.</p>
+      <div class="strip">
+      <a class="kpi" href="#map">
+        <span class="kpi-top"><span class="kpi-t">painters vancouver</span><span class="mono">Jul 2, 2026</span></span>
+        <span class="kpi-n"><span class="was">36th</span><span class="to">&rarr;</span><span class="now">2nd</span></span>
+        <span class="kpi-s">Avg Ranking place. First scan Nov 19, 2025.</span>
+      </a>
+      <a class="kpi" href="#near-me">
+        <span class="kpi-top"><span class="kpi-t">painters near me</span><span class="mono">Dec 21, 2026</span></span>
+        <span class="kpi-n"><span class="now">1st</span></span>
+        <span class="kpi-s">Google Maps, average rank 8.51</span>
+      </a>
+      <a class="kpi" href="#gbp">
+        <span class="kpi-top"><span class="kpi-t">Profile interactions</span><span class="mono">Jul to Nov</span></span>
+        <span class="kpi-n">398</span>
+        <span class="kpi-s">Up 105.2% on Jul to Nov 2025</span>
+      </a>
+      <a class="kpi" href="#ai">
+        <span class="kpi-top"><span class="kpi-t">ChatGPT</span><span class="mono">Dec 21, 2026</span></span>
+        <span class="kpi-n"><span class="now">1st</span></span>
+        <span class="kpi-s">Named 1st for interior painting in Vancouver</span>
+      </a>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 3. THE RESULT: true first scan against the best scan, different grids ============ -->
-  <!-- Rebuilt 2026-12-03 per seo-board/proof-refresh-2026-12-03/picasshome.md.
-       BEFORE: the very first LeadSnap scan, 19 Nov 2025 (the account opened that day),
-       painters vancouver, avg 19.41, 36th, 1,634.31 km2. Cropped from the native image
-       inside the LeadSnap PDF export (~/Downloads/heatmap_details-Nov 19th 2025-...pdf).
-       The export prints no date and no ranking source. The date comes from the
-       export file name and its PDF creation stamp, and the layer is not claimed. Cost per click cell cut out.
-       AFTER: LeadSnap UI, Google Maps, 2 Jul 2026, avg 4.91, 2nd, 35.92 km2. Still the
-       best painters vancouver scan. Stat cards read off that image.
-       NEAR ME: LeadSnap share page, scan 1631007, search_type google_maps,
-       2026-12-03T19:02:45Z (11:02 am PST), avg 8.32, 1st, MS 100%. Address, phone and
-       cost per click cropped off. The time row is cut because the capture shows ET.
-       Search Console line removed: no GSC screenshot behind it. -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">The result</span>
-        <h2 class="t40">From 36th to 2nd on <em>painters vancouver</em></h2>
-        <p class="muted">Two different grids: 1,634.31 km&sup2; in November 2025, 35.92 km&sup2; in July 2026.
-          The November export doesn't name its search layer.</p>
-      </div>
-
-      <div class="block">
-        <p class="pill lbl">Before</p>
-        <h3 class="t26">Placed <em>36th</em>, average rank 19.41</h3>
-        <div class="prose">
-          <p>19 November 2025, our first scan. Nearly every point reads 20.</p>
-        </div>
-      </div>
-
-      <div class="shot-box panx narrow" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-picasshome-BEFORE-2025-11-19.jpg"
-             alt="LeadSnap heatmap export for Picasshome Painting, keyword painters vancouver, 19 November 2025. Average rank 19.41 placing 36th, top 3 coverage 1.18%, market share 1.49%, on a 13 by 13 grid of 169 points covering 1,634.31 square kilometres over Burnaby and New Westminster. Nearly every point reads 20."
-             width="1000" height="1247" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">After</p>
-        <h3 class="t26">Placed <em>2nd</em>, average rank 4.91</h3>
-        <div class="prose">
-          <p>2 July 2026, Google Maps.</p>
-        </div>
-      </div>
-
-      <div class="shot-box panx narrow" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-picasshome-AFTER-2026-07-02.jpg"
-             alt="LeadSnap Google Maps heatmap for Picasshome Painting, keyword painters vancouver, 2 July 2026. Average rank 4.91 placing 2nd, market share 64.89%, top 3 coverage 50.3%, on a 13 by 13 grid of 169 points covering 35.92 square kilometres."
-             width="1000" height="1252" decoding="async">
-      </div>
-
-      <div class="stats-row">
-        <div class="stat">
-          <p class="stat-v">2nd</p>
-          <h3 class="stat-l">Average rank place</h3>
-          <p class="stat-c">From 36th on the 1,634.31 km&sup2; grid.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-v">64.89<span class="stat-sfx">%</span></p>
-          <h3 class="stat-l">Market share</h3>
-          <p class="stat-c">From 1.49% on the 1,634.31 km&sup2; grid.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-v">50.3<span class="stat-sfx">%</span></p>
-          <h3 class="stat-l">Top 3 coverage</h3>
-          <p class="stat-c">From 1.18% on the 1,634.31 km&sup2; grid.</p>
-        </div>
-      </div>
-
-      <!-- GBP Jul to Nov 2026 left off on purpose (3 Dec 2026 captures): interactions 398,
-           +105.2% YoY, but the line falls Sep 98 to Nov 63; calls 20 flat; website clicks 99
-           falling since Sep. Search Console clicks down 14% quarter on quarter. Ads paused
-           since 1 Nov. AI search no win yet. Per proof-refresh-2026-12-03/picasshome.md. -->
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">Placed <em>1st</em> for painters near me, average rank 8.32</h3>
-        <div class="prose">
-          <p>3 December 2026, Google Maps, 35.92 km&sup2; of East Vancouver. Market share 100%.</p>
-        </div>
-      </div>
-
-      <div class="shot-box panx narrow" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-picasshome-near-me-2026-12-03.jpg"
-             alt="LeadSnap Google Maps heatmap for Picasshome Painting, keyword painters near me, 3 December 2026. Average rank 8.32 placing 1st, top 3 coverage 30.18%, market share 100%, on a 13 by 13 grid of 169 points covering 35.92 square kilometres of East Vancouver."
-             width="1000" height="1353" loading="lazy" decoding="async">
-      </div>
-
+  <section id="map">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">LeadSnap &middot; painters vancouver</p>
+      <h2 class="t40">From 36th to 2nd on painters vancouver</h2>
+      <p class="lede">Two different grids: 1,634.31 km&sup2; in November 2025, 35.92 km&sup2; in July 2026.</p>
     </div>
+    <article class="ba ba-both" id="map-pair" style="--ba-ratio:1000/907;--ba-h:470px">
+      <header class="ba-bar">
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="../assets/logos/marquee/picasshome-painting.png" alt="" width="140" height="140"></span>
+          <div>
+            <p class="ba-name">Picasshome Painting</p>
+            <p class="ba-meta mono">painters vancouver &middot; Nov 19, 2025 to Jul 2, 2026 &middot; grids differ: 1,634.31 km&sup2; then 35.92 km&sup2;</p>
+          </div>
+        </div>
+      </header>
+      <div class="ba-body">
+        <div class="ba-maps">
+          <figure>
+            <span class="ba-tag">Before &middot; Nov 19, 2025</span>
+            <div class="ba-map" style="--ba-ratio:1000/907"><img src="../assets/proof/2026-12/picasshome/map-painters-vancouver-2025-11-19-36th.jpg" width="1000" height="907" loading="lazy" decoding="async" alt="LeadSnap map export for painters vancouver, 19 November 2025, our first scan, on a 13 by 13 grid of 169 points covering 1,634.31 square kilometres over Burnaby and New Westminster: nearly every pin red at 20, average rank 19.41, placed 36th"></div>
+          </figure>
+          <figure>
+            <span class="ba-tag good">After &middot; Jul 2, 2026 &middot; Google Maps</span>
+            <div class="ba-map" style="--ba-ratio:1000/880"><img src="../assets/proof/2026-12/picasshome/map-painters-vancouver-maps-2026-07-02-2nd.jpg" width="1000" height="880" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for painters vancouver, 2 July 2026, on a 13 by 13 grid of 169 points covering 35.92 square kilometres: a block of green 1s through the middle of the grid, average rank 4.91, placed 2nd"></div>
+          </figure>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad hot">36th</b><span class="to" aria-label="to">&rarr;</span><b class="good">2nd</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">19.41</b><span class="to" aria-label="to">&rarr;</span><b class="good">4.91</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">1.18%</b><span class="to" aria-label="to">&rarr;</span><b class="good">50.3%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">1.49%</b><span class="to" aria-label="to">&rarr;</span><b class="good">64.89%</b></span></li>
+        </ul>
+        <p class="ba-note">The November export doesn't name its search layer.</p>
+      </div>
+    </article>
+  </div>
   </section>
-
-  <!-- 5-6. what we did -->
-  <section>
-    <div class="rail">
-
-      <div class="block">
-        <p class="pill lbl">What we did</p>
-        <h2 class="t40">The profile and the <em>website</em></h2>
-        <div class="prose">
-          <p>We rewrote the profile description in October 2026 with verified facts only.</p>
-          <p>A Google post went up most weeks from June 2026.</p>
-          <p>All 21 area pages got a sourced section on the neighbourhood and links to the areas next door.</p>
-          <p>In October 2026 we pushed the new business name to 40 directories through LeadSnap.</p>
+  <section id="near-me">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">LeadSnap &middot; Google Maps</p>
+      <h2 class="t40">1st on Google Maps for painters near me</h2>
+      <p class="lede">21 December 2026, 35.92 km&sup2; of East Vancouver around the shop. It came up 1st on 5 scans between 15 November and 21 December. There's no before for this one: our first near me scan ran on a much bigger grid.</p>
+    </div>
+    <figure class="proof" id="near-me-proof">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-ls" aria-hidden="true"></i>LeadSnap<span class="proof-who">Google Maps</span></span>
+        <span class="proof-when mono">Mon 21 Dec 2026, 4:24 pm</span>
+      </header>
+      <div class="proof-kpis">
+        <div class="pk"><span class="pk-n">1st</span><span class="pk-l">Avg Ranking place for painters near me</span></div>
+        <div class="pk"><span class="pk-n">8.51</span><span class="pk-l">average rank, ahead of the 2nd place painter at 8.88</span></div>
+        <div class="pk"><span class="pk-n">100%</span><span class="pk-l">market share on 169 points</span></div>
+      </div>
+      <div class="proof-shot panx pan-1100" tabindex="0" role="region" aria-label="Screenshot, scroll sideways">
+        <img src="../assets/proof/2026-12/picasshome/picasshome-maps-painters-near-me-1st-8.51-2026-12-21.jpg" width="1440" height="804" loading="lazy" decoding="async" alt="LeadSnap Google Maps results for painters near me, 21 December 2026 at 4:24 pm. Picasshome Painting heads the table with average rank 8.51, placed 1st, ahead of Neighbourhood Painters at 8.88 and Hemlock Painting at 10.11. The map over East Vancouver shows a block of green 1s through the middle of the grid.">
+      </div>
+      <div class="proof-foot">
+        <span class="proof-swipe mono">Swipe sideways</span>
+        <a class="proof-open" href="../assets/proof/2026-12/picasshome/picasshome-maps-painters-near-me-1st-8.51-2026-12-21.jpg" target="_blank" rel="noopener">Open full size</a>
+      </div>
+    </figure>
+  </div>
+  </section>
+  <section id="gbp">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">Google Business Profile</p>
+      <h2 class="t40">398 profile interactions, up 105.2%</h2>
+      <p class="lede">Jul to Nov 2026 against the same 5 months of 2025, read off the profile's own Performance page.</p>
+    </div>
+    <div class="stackg">
+    <div class="gbp-grid">
+    <article class="gbp" id="gbp-interactions">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+        <span class="proof-when mono">Jul to Nov 2026</span>
+      </header>
+      <div class="gbp-head">
+        <p class="gbp-n">398</p>
+        <div class="gbp-l">
+          <p class="gbp-what">profile interactions Jul to Nov 2026, up 105.2%</p>
+          <p class="gbp-who">Best month September, 98</p>
         </div>
       </div>
-
+      <div class="proof-shot panx pan-720" data-pan-at=".5" tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+        <img src="../assets/proof/2026-12/picasshome/picasshome-gbp-interactions-jul-nov-2026-398.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Picasshome Painting, Overview tab: 398 Business Profile interactions from July to November 2026, up 105.2% on July to November 2025, September 2026 highlighted at 98">
+      </div>
+    </article>
+    <article class="gbp" id="gbp-website">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+        <span class="proof-when mono">Jul to Nov 2026</span>
+      </header>
+      <div class="gbp-head">
+        <p class="gbp-n">99</p>
+        <div class="gbp-l">
+          <p class="gbp-what">website clicks Jul to Nov 2026, up 115.2%</p>
+          <p class="gbp-who">Best month September, 27</p>
+        </div>
+      </div>
+      <div class="proof-shot panx pan-720" data-pan-at=".5" tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+        <img src="../assets/proof/2026-12/picasshome/picasshome-gbp-website-clicks-jul-nov-2026-99.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Picasshome Painting, Website clicks tab: 99 website clicks from July to November 2026, up 115.2% on July to November 2025, September 2026 highlighted at 27">
+      </div>
+    </article>
     </div>
-    <!-- back to the index. One markup for one job on all seven case studies.
-         It lives INSIDE the last content section, not between two sections:
-         as a bare top-level rail it made that one boundary 176px against the
-         page's 112 (VISUAL-QA root cause 6). Attached, it reads --stack under
-         its own section and the section's own --sect still pays half of the
-         112 into the CTA band. -->
-    <div class="rail csbar">
-      <a href="../case-studies.html">&#8592; Back to all case studies</a>
+    <article class="gbp full" id="gbp-calls">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+        <span class="proof-when mono">Jul to Nov 2026</span>
+      </header>
+      <div class="gbp-head">
+        <p class="gbp-n">20</p>
+        <div class="gbp-l">
+          <p class="gbp-what">calls Jul to Nov 2026, up 100%</p>
+          <p class="gbp-who">Best month August, 5</p>
+        </div>
+      </div>
+      <div class="proof-shot panx pan-720" data-pan-at=".2" tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+        <img src="../assets/proof/2026-12/picasshome/picasshome-gbp-calls-jul-nov-2026-20.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Picasshome Painting, Calls tab: 20 calls from July to November 2026, up 100% on July to November 2025, August 2026 highlighted at 5">
+      </div>
+    </article>
     </div>
+  </div>
   </section>
+  <section id="ai">
+  <div class="rail">
+    <div class="split">
+      <div class="split-copy">
+    <div class="head-l">
+      <p class="mono">AI search</p>
+      <h2 class="t40">Named 1st by ChatGPT</h2>
+    </div>
+        <p>On 21 December 2026 ChatGPT listed Picasshome 1st of 5 painting companies on our interior painting prompt, and tagged it as its first company to contact.</p>
+        <p>We run 10 prompts 3 times each, logged out. 30 answers is a small sample, so we read it as direction only.</p>
+      </div>
+    <figure class="proof sm" id="ai-proof">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-ai" aria-hidden="true"></i>ChatGPT<span class="proof-who">logged out</span></span>
+        <span class="proof-when mono">Mon 21 Dec 2026</span>
+      </header>
+      <div class="proof-kpis k2">
+        <div class="pk"><span class="pk-n">1st</span><span class="pk-l">of 5 painting companies on the interior painting prompt</span></div>
+        <div class="pk"><span class="pk-n">5 of 30</span><span class="pk-l">answers named Picasshome, up from 1 of 30 on Nov 23</span></div>
+      </div>
+      <div class="proof-shot">
+        <img src="../assets/proof/2026-12/picasshome/picasshome-chatgpt-named-1st-interior-painting-2026-12-21.jpg" width="860" height="770" loading="lazy" decoding="async" alt="ChatGPT answer from 21 December 2026 titled My five recommended painting companies. Number 1 is Picasshome Painting, Painters Vancouver, tagged My first company to contact, East Vancouver, 5.0 out of 5 from 64 reviews.">
+      </div>
+      <div class="proof-foot">
+        <a class="proof-open" href="../assets/proof/2026-12/picasshome/picasshome-chatgpt-named-1st-interior-painting-2026-12-21.jpg" target="_blank" rel="noopener">Open full size</a>
+      </div>
+    </figure>
+    </div>
+  </div>
+  </section>
+  <section id="work">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">What we did</p>
+      <h2 class="t40">The profile and the <em>website</em></h2>
+    </div>
+    <ul class="wd">
+      <li class="row"><p>We rewrote the profile description in October 2026 with verified facts only.</p></li>
+      <li class="row"><p>A Google post went up most weeks from June 2026.</p></li>
+      <li class="row"><p>All 21 area pages got a sourced section on the neighbourhood and links to the areas next door.</p></li>
+      <li class="row"><p>In October 2026 we pushed the new business name to 40 directories through LeadSnap.</p></li>
+    </ul>
+  </div>
+  </section>
+  <section id="quote">
+  <div class="rail">
+    <figure class="quote">
+      <blockquote><p>I think east van we've accomplished now</p></blockquote>
+      <figcaption><span class="quote-who">Thomas</span><span class="quote-role">Owner, Picasshome Painting</span></figcaption>
+    </figure>
+  </div>
+  </section>
+  <div class="rail csbar">
+    <a href="../case-studies.html">&#8592; Back to all case studies</a>
+  </div>
 
-  <!-- 7. CTA band -->
+  <!-- CTA band -->
   <section>
     <div class="rail">
       <div class="band">
+        <div class="band-logo" aria-hidden="true"><img src="../assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
         <div class="band-in">
-          <img src="../assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
           <span class="pill">Get started</span>
           <h2 class="t56">Stop being invisible on <em>Google</em></h2>
           <p class="muted">Send us your business. You get back a free three minute video: where you
@@ -266,7 +360,7 @@
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
             </a>
           </div>
-          <p class="small muted">One business per category per service area. No long term contract.</p>
+          <p class="band-note">One business per category per service area. No long term contract.</p>
         </div>
       </div>
     </div>
@@ -300,9 +394,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="../google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="../case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
@@ -363,18 +466,32 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://rgresults.ca/"},
-        {"@type":"ListItem","position":2,"name":"Case studies","item":"https://rgresults.ca/case-studies"},
-        {"@type":"ListItem","position":3,"name":"Picasshome Painting"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rgresults.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case studies",
+          "item": "https://rgresults.ca/case-studies"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Picasshome Painting"
+        }
       ]
     },
     {
       "@type": "Article",
       "headline": "Picasshome Painting, 36th to 2nd on painters vancouver",
-      "description": "Picasshome Painting went from 36th on average rank 19.41 (19 November 2025, 1,634.31 square kilometre grid) to 2nd on average rank 4.91 (2 July 2026, Google Maps, 35.92 square kilometre grid) on painters vancouver, and 1st for painters near me on 3 December 2026.",
+      "description": "Picasshome Painting went from 36th on average rank 19.41 (19 November 2025, 1,634.31 square kilometre grid) to 2nd on average rank 4.91 (2 July 2026, Google Maps, 35.92 square kilometre grid) on painters vancouver, was 1st for painters near me on 21 December 2026, and had 398 Business Profile interactions from July to November 2026, up 105.2%.",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-03",
-      "image": "https://rgresults.ca/assets/leadsnap/ls-picasshome-AFTER-2026-07-02.jpg",
+      "dateModified": "2026-12-24",
+      "image": "https://rgresults.ca/assets/proof/2026-12/picasshome/map-painters-vancouver-maps-2026-07-02-2nd.jpg",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/picasshome",
       "author": {
         "@type": "Organization",
@@ -400,13 +517,34 @@
 <script>
 (function () {
   "use strict";
-
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
 
-  /* ---- No Before / After toggle on this page. The before and after sit
-     on different grids, so both are shown as static images with the grid
-     sizes stated above them. There is nothing to repaint. ---- */
+  /* GBP charts on a phone open on the highlighted best month (data-pan-at, 0 = left edge, 1 = right edge).
+     Above 700px the chart fits and this is a no-op. */
+  function panTo() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-at]"), function (el) {
+      var f = parseFloat(el.getAttribute("data-pan-at")) || 0;
+      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = (el.scrollWidth - el.clientWidth) * f; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-at] img"), function (img) {
+    if (img.complete) { panTo(); } else { img.addEventListener("load", panTo); }
+  });
+
+  /* before/after map cards: the toggle swaps only the map (same as the homepage) */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ba]"), function (card) {
+    var tabs = card.querySelectorAll("[data-ba-show]");
+    Array.prototype.forEach.call(tabs, function (t) {
+      t.addEventListener("click", function () {
+        var want = t.getAttribute("data-ba-show");
+        Array.prototype.forEach.call(tabs, function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+        Array.prototype.forEach.call(card.querySelectorAll("[data-ba-state]"), function (img) {
+          img.hidden = img.getAttribute("data-ba-state") !== want;
+        });
+      });
+    });
+  });
 })();
 </script>
 

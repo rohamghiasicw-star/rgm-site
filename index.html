@@ -16,100 +16,70 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Source+Serif+4:ital,wght@1,500&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-24">
+<link rel="stylesheet" href="assets/proof-dash.css?v=2026-12-24b">
 <style>
 /* ---------------------------------------------------------------
-   PAGE-SPECIFIC ONLY. The shared system lives in assets/site.css.
-   Nothing below restates a token, a type step or a component there.
+   PAGE-SPECIFIC ONLY. Tokens and every shared component (.strip,
+   .proof, .gbp, .ba, .card, .band, footer) live in assets/site.css.
    --------------------------------------------------------------- */
 
-/* flush band: the marquee carries its own padding-block */
-
-/* hero: two columns, text left, VSL slot right */
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center}
-.hero-copy{display:grid;justify-items:start;--jc:normal;--mi:0}
-.hero-copy h1{max-width:13ch}
+/* hero: two columns, text left, VSL right */
+#signup{padding-bottom:var(--head-end)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center}
+.hero-copy{display:grid;justify-items:start;text-align:left;--jc:normal;--mi:0}
+.hero-copy h1{letter-spacing:-.055em}
 .hero-sub{max-width:46ch}
-.signup-line{font-weight:500;font-size:16px;max-width:42ch}
+.signup-line{font-weight:500;font-size:16px;color:var(--ink);max-width:42ch;letter-spacing:-.02em}
 .hero-form{width:100%;max-width:440px}
-.form-note{font-size:14px;color:var(--ink-48);margin-top:10px}
+.form-note{font-size:13px;color:var(--faint);margin-top:10px}
 
-/* hero figure: the grid the analysis hands over. Replaced the player shell,
-   which had no video behind it. */
+/* results strip: hugs the hero so it lands in the first screen */
+#results{padding-block:0 8px}
+.results-eyebrow{text-align:center;margin:0 0 14px}
+section[aria-label="Clients we work with"]{padding-block:36px 28px}
 
-/* REMOVED BY THE CLIENT, do not re-add: the credibility strip that sat under
-   the hero form, and the "who does the work" / team card that sat between
-   section 3 and section 4. Both were added by an earlier pass and both were
-   deleted. No .cred markup exists on any page and no .cred rule exists in
-   assets/site.css; the orphan @media block that styled it is gone too. */
+/* google ads */
+#ads .proof{margin-top:4px}
+.ads-more{text-align:center;margin-top:20px}
 
-/* section headers */
-/* .card h3 lives in site.css now - one rule for the whole site */
-.card p{color:var(--ink-56);font-size:16px}
-@media (max-width:880px){.card p{font-size:17px;line-height:1.55}}
-.ico svg{width:18px;height:18px;display:block}
+/* the two raised sections share one band */
+.raised>section+section{padding-top:0}
+.grid-note{text-align:center}
 
-/* comparison */
+/* before/after map cards: business row in the left column */
+.ba-who{display:flex;align-items:center;gap:12px;background:var(--inset);border-radius:12px;padding:12px 14px}
+.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden;font:500 14px/1 var(--sans);color:var(--muted);letter-spacing:-.02em}
+.ba-mk img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}
+.ba-when{margin:2px 0 0;color:var(--faint)}
+.ba-side>.seg{align-self:flex-start;margin-bottom:6px}
+
+/* The Difference: generic example panel (profresults demo) */
 .biz{display:flex;align-items:center;gap:11px;padding-bottom:16px}
-.biz-mk{width:36px;height:36px;border-radius:8px;flex:none;
-  border:1px solid var(--ink-12);display:grid;place-items:center;
-  font-size:14px;color:var(--ink-36)}
+.biz-mk{width:36px;height:36px;border-radius:10px;flex:none;
+  border:1px solid var(--line);display:grid;place-items:center;
+  font-size:14px;color:var(--faint)}
 .biz-mk img{max-width:26px;max-height:26px;width:auto;height:auto;display:block}
-.biz-n{font-size:16px;font-weight:500;line-height:1.25}
-
-/* real heatmap panel.
-   The box used to be a full-width 718x430 rectangle holding a 398x398 map, which
-   left a band of dead white either side and made the map look cropped inside its
-   own card. The scans are square, so the box is square now: it hugs the map, and
-   the map grows to whatever the column allows instead of being pinned to the
-   short side. Both states are the same 500-unit grid, so the height still does
-   not move when the toggle flips.
-   No fill of its own any more. .heat used to be cream and this box white, which
-   stacked a second surface inside the card for no reason. The card is one white
-   sheet now, so the map sits straight on it. */
+.biz-n{font-size:16px;font-weight:500;line-height:1.25;color:var(--ink)}
+#difference .toggle{margin-bottom:var(--stack)}
 .heat-fig{margin:0;width:100%;justify-self:stretch;display:grid;gap:14px;justify-items:center}
-.heat-box{position:relative;aspect-ratio:1;height:auto;max-width:560px;
-  /* justify-self:center, NOT margin-inline:auto. assets/site.css gives this
-     box justify-self:stretch so it can fill its column; a stretch that cannot
-     apply because of max-width falls back to START, not to centre, and auto
-     margins never run on a stretched grid item. The map therefore painted
-     30px left of the card's axis while the legend under it sat on the axis,
-     which is the off-centre the eye reads before it reads anything else.
-     Centring the item puts map, legend and card on one vertical centreline. */
-  justify-self:center;
-  background:transparent;border-radius:12px;overflow:hidden}
-/* the scans carry a viewBox but no intrinsic pixel size, so the box has to give them
-   one. Square box, square viewBox, so this inset is exact and nothing letterboxes.
-   object-fit does nothing on an inline <svg> (it is not a replaced element) - the
-   fitting is preserveAspectRatio's job, and the viewBox below is what has to be
-   right for it. */
-.heat-img{position:absolute;top:16px;left:16px;width:calc(100% - 32px);height:calc(100% - 32px);
-  display:block}
+.heat-box{position:relative;aspect-ratio:1;height:auto;max-width:440px;justify-self:center;
+  background:var(--inset);border-radius:14px;overflow:hidden}
+.heat-img{position:absolute;top:16px;left:16px;width:calc(100% - 32px);height:calc(100% - 32px);display:block}
 .heat-img[hidden]{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;
-  font-size:14px;color:var(--ink-48)}
+  font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .legend i{width:11px;height:11px;border-radius:50%;flex:none}
 
-/* process */
-.step-d{color:var(--ink-56)}
-
-/* faq + band spacing */
+/* faq + band */
 .faq-list{display:grid;gap:var(--list-gap)}
-.band-note{font-size:14px;color:var(--ink-56)}
-/* the .band mark height override is gone: it duplicated the shared .mark img
-   rule and would have held the CTA band at the old 22px box while the nav and
-   footer moved to 24px. One source of truth in assets/site.css. */
+.band-logo img[src*="white"]{filter:none}
 
 @media (max-width:980px){
-  /* minmax(0,1fr), NOT 1fr. A bare 1fr track has an automatic minimum of
-     min-content, and the VSL wrapper's min-content is 355.55px: the aspect-ratio
-     box resolves its height first and 16/9 of that is wider than the rail. So at
-     375px the single track computed 355.555 inside a 327px content box and the
-     whole document scrolled horizontally by 4px. minmax(0,...) lets the track
-     shrink to the column it is actually in. */
+  /* minmax(0,1fr), not 1fr: the VSL's min-content would push the rail sideways */
   .hero-in{grid-template-columns:minmax(0,1fr);gap:32px}
-  .hero-copy{justify-items:start}
   .hero-copy h1{max-width:none}
 }
 @media (max-width:430px){
@@ -117,58 +87,17 @@
   .hero-form .btn{width:100%}
 }
 
-/* ---- Real calls: the Google Business Profile dashboards, unretouched -----
-   Dark Google chrome on a cream page, so each chart sits in a white card that
-   frames it rather than fighting it. The number under the chart repeats what
-   the chart already says, which is the point: the figure and its source are
-   in the same object. Cards stretch like every other card on the site. */
-/* ---- homepage rank-map pairs -----------------------------------------
-   Same component as /top3/thanks. Scoped here so the two cannot drift: if
-   the pair treatment changes there, change it here in the same commit. */
-.rmap{margin-top:var(--head-end)}
-.rmap + .rmap{margin-top:44px}
-.rmap-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
-  gap:6px 18px;margin-bottom:14px;text-align:left}
-.rmap-who{margin:0;font-size:clamp(18px,2.2vw,22px);font-weight:500;letter-spacing:-.05em}
-.rmap-when{margin:0;font-size:13px;color:var(--ink-56)}
-.rmap-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.rmap-ba figure{margin:0;background:var(--card);border-radius:14px;padding:9px;
-  box-shadow:0 22px 44px -30px rgba(0,0,0,.42), 0 0 0 1px var(--ink-04)}
-.rmap-ba img{display:block;width:100%;height:auto;border-radius:9px}
-.rmap-ba figcaption{padding:12px 10px 4px;text-align:left}
-.rmap-tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;
-  text-transform:uppercase;padding:5px 11px;border-radius:50px;
-  background:var(--ink-08);color:var(--ink-56)}
-.rmap-tag.is-after{background:var(--stat-good);color:#fff}
-@media (max-width:760px){ .rmap-ba{grid-template-columns:minmax(0,1fr)} }
-
-.gbp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);align-items:stretch}
-.gbp-card{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.gbp-shot{display:block;width:100%;height:auto;background:#202124;border-bottom:1px solid var(--ink-10)}
-.gbp-body{padding:20px 22px 22px}
-.gbp-n{font-size:34px;font-weight:500;letter-spacing:-.06em;line-height:1.05;color:var(--stat-good)}
-.gbp-n span{color:var(--ink);font-size:22px}
-.gbp-l{margin-top:6px;font-size:15px;color:var(--ink-56)}
-.gbp-w{margin-top:2px;font-size:14px;color:var(--ink-36)}
-@media (max-width:880px){.gbp-grid{grid-template-columns:minmax(0,1fr)}}
-
-/* The VSL. The poster carries the "Click To Watch" treatment baked in, the same
-   geometry ProfResults uses, so the shell no longer draws its own label, fake
-   scrub bar or slot chip. What is left is the red play affordance over the
-   poster; one click hands over to the native player and the overlay retires. */
-.vsl{position:relative;aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;
-  background:#141210;box-shadow:0 18px 44px rgba(0,0,0,.14)}
-/* the scrim sits under the play button and above the poster, and goes as soon as
-   playback starts so it never dims the video itself */
+/* The VSL. The poster carries the "Click To Watch" treatment baked in. */
+.vsl{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#141210}
 .vsl::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 34%,rgba(247,242,234,.06),rgba(0,0,0,.30))}
 .vsl.playing::after{display:none}
 .vsl video{position:absolute;inset:0;width:100%;height:100%;z-index:1;
-  display:block;object-fit:cover;background:#141210;border-radius:12px}
+  display:block;object-fit:cover;background:#141210}
 .vsl-mid{position:absolute;inset:0;z-index:3;display:grid;place-items:center;align-content:center;
   gap:14px;justify-items:center;background:transparent;border:0;cursor:pointer;width:100%;
   padding:0 20px;font-family:var(--sans)}
-.vsl-play{width:68px;height:68px;border-radius:50%;background:var(--stat-bad);
+.vsl-play{width:68px;height:68px;border-radius:50%;background:#c0392b;
   display:grid;place-items:center;box-shadow:0 8px 26px rgba(0,0,0,.42);transition:transform .2s}
 .vsl-mid:hover .vsl-play{transform:scale(1.06)}
 .vsl-play i{display:block;width:0;height:0;margin-left:5px;
@@ -239,6 +168,7 @@
   </div>
 </section>
 
+
 <!-- ============ 3. LOGO MARQUEE ============ -->
 <section aria-label="Clients we work with">
   <div class="rail">
@@ -288,6 +218,60 @@
   </div>
 </section>
 
+<!-- ============ PROOF DASHBOARD: real numbers drawn as widgets ============ -->
+<!-- Every number below is real. Ads: Local Movers Surrey Ltd campaign table by
+     month (assets/proof/2026-12/local-movers/lm-ads-monthly-conversions-2026-nov68.jpg).
+     Calls: GBP Performance API CALL_CLICKS by month, pulled 2026-12-24, and they
+     match the GBP screenshots (LM Jul-Nov 289, TRS Jul-Nov 87). Map: LeadSnap
+     Local Pack "movers surrey", Apr 7 #999660 vs Dec 14. -->
+<section id="results" class="pd-sect">
+  <div class="rail">
+    <div class="pd-head">
+      <h2 class="t40">One Lead In April.<br><em>68 In November.</em></h2>
+      <p class="lede">That's the Google Ads account we run for a mover in Surrey. Next to it, the calls and map rankings from the same months, straight out of Google and LeadSnap.</p>
+    </div>
+    <div class="pd">
+      <article class="w w-ads" id="ads">
+        <header class="w-top"><span class="w-src"><i class="dot dot-ads" aria-hidden="true"></i>Google Ads</span><span class="w-meta">Local Movers Surrey Ltd</span></header>
+        <div class="w-big">
+          <div><span class="w-n">68</span><span class="w-l">leads in November 2026</span></div>
+          <span class="chip up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 8.5 8.5 3M4.2 3h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>up from 13 in May</span>
+        </div>
+        <div class="bars" role="img" aria-label="leads by month, Apr to Nov"><span title="April 2026: 1 leads" style="--h:3%"><b>1</b><i></i><em>Apr</em></span><span title="May 2026: 13 leads" style="--h:19.1%"><b>13</b><i></i><em>May</em></span><span title="June 2026: 11 leads" style="--h:16.2%"><b>11</b><i></i><em>Jun</em></span><span title="July 2026: 19 leads" style="--h:27.9%"><b>19</b><i></i><em>Jul</em></span><span title="August 2026: 12 leads" style="--h:17.6%"><b>12</b><i></i><em>Aug</em></span><span title="September 2026: 17 leads" style="--h:25.0%"><b>17</b><i></i><em>Sep</em></span><span title="October 2026: 40 leads" style="--h:58.8%"><b>40</b><i></i><em>Oct</em></span><span class="hi" title="November 2026: 68 leads" style="--h:100.0%"><b>68</b><i></i><em>Nov</em></span></div>
+        <footer class="w-foot"><a href="assets/proof/2026-12/local-movers/lm-ads-monthly-conversions-2026-nov68.jpg" target="_blank" rel="noopener">See the real Google Ads table</a></footer>
+      </article>
+      <article class="w">
+        <header class="w-top"><span class="w-t">Conversion rate</span><span class="w-meta">Google Ads</span></header>
+        <div class="w-mid"><span class="w-n s">18.13%</span><span class="chip up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 8.5 8.5 3M4.2 3h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>from 2.44%</span></div>
+        <svg class="spark" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="conversion rate by month, Apr to Nov"><path class="a" d="M6.0,96 L6.0,79.8 L47.1,50.4 L88.3,58.6 L129.4,36.1 L170.6,61.4 L211.7,40.1 L252.9,31.2 L294.0,13.9 L294.0,96 Z"/><polyline class="l" points="6.0,79.8 47.1,50.4 88.3,58.6 129.4,36.1 170.6,61.4 211.7,40.1 252.9,31.2 294.0,13.9"/><circle cx="6.0" cy="79.8" r="0"><title>April 2026: 2.44% conversion rate</title></circle><circle cx="47.1" cy="50.4" r="0"><title>May 2026: 9.42% conversion rate</title></circle><circle cx="88.3" cy="58.6" r="0"><title>June 2026: 7.48% conversion rate</title></circle><circle cx="129.4" cy="36.1" r="0"><title>July 2026: 12.84% conversion rate</title></circle><circle cx="170.6" cy="61.4" r="0"><title>August 2026: 6.82% conversion rate</title></circle><circle cx="211.7" cy="40.1" r="0"><title>September 2026: 11.89% conversion rate</title></circle><circle cx="252.9" cy="31.2" r="0"><title>October 2026: 13.99% conversion rate</title></circle><circle cx="294.0" cy="13.9" r="4"><title>November 2026: 18.13% conversion rate</title></circle><rect x="-12.8" y="0" width="37.5" height="96" fill="transparent"><title>April 2026: 2.44% conversion rate</title></rect><rect x="28.4" y="0" width="37.5" height="96" fill="transparent"><title>May 2026: 9.42% conversion rate</title></rect><rect x="69.5" y="0" width="37.5" height="96" fill="transparent"><title>June 2026: 7.48% conversion rate</title></rect><rect x="110.7" y="0" width="37.5" height="96" fill="transparent"><title>July 2026: 12.84% conversion rate</title></rect><rect x="151.8" y="0" width="37.5" height="96" fill="transparent"><title>August 2026: 6.82% conversion rate</title></rect><rect x="193.0" y="0" width="37.5" height="96" fill="transparent"><title>September 2026: 11.89% conversion rate</title></rect><rect x="234.1" y="0" width="37.5" height="96" fill="transparent"><title>October 2026: 13.99% conversion rate</title></rect><rect x="275.2" y="0" width="37.5" height="96" fill="transparent"><title>November 2026: 18.13% conversion rate</title></rect></svg><div class="axis"><span>Apr</span><span>Nov</span></div>
+      </article>
+      <article class="w">
+        <header class="w-top"><span class="w-t">Calls from Google</span><span class="w-meta">Oct 2026</span></header>
+        <div class="w-mid"><span class="w-n s">73</span><span class="chip up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 8.5 8.5 3M4.2 3h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>from 5 a month</span></div>
+        <svg class="spark" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="calls by month, Dec to Nov"><path class="a" d="M6.0,96 L6.0,84.8 L32.2,85.8 L58.4,86.8 L84.5,73.2 L110.7,69.0 L136.9,61.6 L163.1,50.1 L189.3,47.0 L215.5,20.7 L241.6,51.1 L267.8,13.4 L294.0,14.4 L294.0,96 Z"/><polyline class="l" points="6.0,84.8 32.2,85.8 58.4,86.8 84.5,73.2 110.7,69.0 136.9,61.6 163.1,50.1 189.3,47.0 215.5,20.7 241.6,51.1 267.8,13.4 294.0,14.4"/><circle cx="6.0" cy="84.8" r="0"><title>December 2025: 5 calls</title></circle><circle cx="32.2" cy="85.8" r="0"><title>January 2026: 4 calls</title></circle><circle cx="58.4" cy="86.8" r="0"><title>February 2026: 3 calls</title></circle><circle cx="84.5" cy="73.2" r="0"><title>March 2026: 16 calls</title></circle><circle cx="110.7" cy="69.0" r="0"><title>April 2026: 20 calls</title></circle><circle cx="136.9" cy="61.6" r="0"><title>May 2026: 27 calls</title></circle><circle cx="163.1" cy="50.1" r="0"><title>June 2026: 38 calls</title></circle><circle cx="189.3" cy="47.0" r="0"><title>July 2026: 41 calls</title></circle><circle cx="215.5" cy="20.7" r="0"><title>August 2026: 66 calls</title></circle><circle cx="241.6" cy="51.1" r="0"><title>September 2026: 37 calls</title></circle><circle cx="267.8" cy="13.4" r="4"><title>October 2026: 73 calls</title></circle><circle cx="294.0" cy="14.4" r="0"><title>November 2026: 72 calls</title></circle><rect x="-6.5" y="0" width="25.0" height="96" fill="transparent"><title>December 2025: 5 calls</title></rect><rect x="19.7" y="0" width="25.0" height="96" fill="transparent"><title>January 2026: 4 calls</title></rect><rect x="45.9" y="0" width="25.0" height="96" fill="transparent"><title>February 2026: 3 calls</title></rect><rect x="72.0" y="0" width="25.0" height="96" fill="transparent"><title>March 2026: 16 calls</title></rect><rect x="98.2" y="0" width="25.0" height="96" fill="transparent"><title>April 2026: 20 calls</title></rect><rect x="124.4" y="0" width="25.0" height="96" fill="transparent"><title>May 2026: 27 calls</title></rect><rect x="150.6" y="0" width="25.0" height="96" fill="transparent"><title>June 2026: 38 calls</title></rect><rect x="176.8" y="0" width="25.0" height="96" fill="transparent"><title>July 2026: 41 calls</title></rect><rect x="203.0" y="0" width="25.0" height="96" fill="transparent"><title>August 2026: 66 calls</title></rect><rect x="229.1" y="0" width="25.0" height="96" fill="transparent"><title>September 2026: 37 calls</title></rect><rect x="255.3" y="0" width="25.0" height="96" fill="transparent"><title>October 2026: 73 calls</title></rect><rect x="281.5" y="0" width="25.0" height="96" fill="transparent"><title>November 2026: 72 calls</title></rect></svg><div class="axis"><span>Dec</span><span>Nov</span></div>
+        <p class="w-who">Local Movers Surrey Ltd</p>
+      </article>
+      <article class="w">
+        <header class="w-top"><span class="w-t">Google Maps, movers surrey</span><span class="w-meta">LeadSnap</span></header>
+        <div class="w-mid"><span class="w-n s"><span class="was">11th</span><span class="to" aria-label="to">&rarr;</span>1st</span></div>
+        <div class="meter">
+          <div class="m-row"><span>Apr 7</span><span class="m-track"><i style="--w:1.18%"></i></span><b>1%</b></div>
+          <div class="m-row on"><span>Dec 14</span><span class="m-track"><i style="--w:84.02%"></i></span><b>84%</b></div>
+        </div>
+        <p class="w-who">Top 3 spots on the map, Local Movers Surrey Ltd</p>
+      </article>
+      <article class="w">
+        <header class="w-top"><span class="w-t">Calls from Google</span><span class="w-meta">Nov 2026</span></header>
+        <div class="w-mid"><span class="w-n s">33</span><span class="chip up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 8.5 8.5 3M4.2 3h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>best in 18 months</span></div>
+        <div class="bars mini" role="img" aria-label="calls by month, Dec to Nov"><span title="December 2025: 6 calls" style="--h:18.2%"><i></i><em>Dec</em></span><span title="January 2026: 5 calls" style="--h:15.2%"><i></i><em>Jan</em></span><span title="February 2026: 7 calls" style="--h:21.2%"><i></i><em>Feb</em></span><span title="March 2026: 10 calls" style="--h:30.3%"><i></i><em>Mar</em></span><span title="April 2026: 14 calls" style="--h:42.4%"><i></i><em>Apr</em></span><span title="May 2026: 10 calls" style="--h:30.3%"><i></i><em>May</em></span><span title="June 2026: 15 calls" style="--h:45.5%"><i></i><em>Jun</em></span><span title="July 2026: 14 calls" style="--h:42.4%"><i></i><em>Jul</em></span><span title="August 2026: 12 calls" style="--h:36.4%"><i></i><em>Aug</em></span><span title="September 2026: 11 calls" style="--h:33.3%"><i></i><em>Sep</em></span><span title="October 2026: 17 calls" style="--h:51.5%"><i></i><em>Oct</em></span><span class="hi" title="November 2026: 33 calls" style="--h:100.0%"><i></i><em>Nov</em></span></div>
+        <p class="w-who">Toronto Restoration Services</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<div class="raised">
 <!-- ============ 4. THE ADVANTAGE (3 cards) ============ -->
 <section id="services">
   <div class="rail">
@@ -390,6 +374,7 @@
     </div>
   </div>
 </section>
+</div>
 
 
 <!-- ============ REAL CALLS: GBP dashboards ============ -->
@@ -411,111 +396,145 @@
     </div>
 
     <div class="gbp-grid">
-
-      <article class="gbp-card">
-        <img class="gbp-shot" src="assets/gbp/local-movers-calls-2026-jul-nov.jpg" width="1235" height="636"
-             alt="Google Business Profile Calls tab for Local Movers Surrey Ltd showing 289 calls made from the profile from July to November 2026, up 2,308.3% on July to November 2025, highlighting October, the best month, at 73 calls" loading="lazy" decoding="async">
-        <div class="gbp-body">
-          <p class="gbp-n">289</p>
-          <p class="gbp-l">Calls made from the profile</p>
-          <p class="gbp-w">Surrey mover &middot; Jul to Nov 2026 &middot; up 2,308.3% on 2025</p>
+      <article class="gbp" id="calls-local-movers">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+          <span class="proof-when mono">Jul to Nov 2026</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">73</p>
+          <div class="gbp-l">
+            <p class="gbp-what">calls in October 2026, the best month</p>
+            <p class="gbp-who">Local Movers Surrey Ltd</p>
+          </div>
+        </div>
+        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile calls chart, scroll sideways">
+          <img src="assets/gbp/local-movers-calls-2026-jul-nov.jpg" width="1235" height="636" loading="lazy" decoding="async"
+               alt="Google Business Profile Performance for Local Movers Surrey Ltd, calls made from the profile, July to November 2026: 289 calls, up 2,308.3% on the year before, October highlighted at 73">
         </div>
       </article>
-
-      <article class="gbp-card">
-        <img class="gbp-shot" src="assets/gbp/local-movers-interactions-2026-jul-nov.jpg" width="1235" height="636"
-             alt="Google Business Profile performance screen for Local Movers Surrey Ltd showing 1,008 Business Profile interactions from July to November 2026, up 8,300.0% on July to November 2025, climbing to 267 in November" loading="lazy" decoding="async">
-        <div class="gbp-body">
-          <p class="gbp-n">1,008</p>
-          <p class="gbp-l">Business Profile interactions</p>
-          <p class="gbp-w">Same Surrey mover &middot; Jul to Nov 2026 &middot; up 8,300.0% on 2025</p>
+      <article class="gbp" id="calls-trs">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+          <span class="proof-when mono">Jul to Nov 2026</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">33</p>
+          <div class="gbp-l">
+            <p class="gbp-what">calls in November 2026, the best month</p>
+            <p class="gbp-who">Toronto Restoration Services</p>
+          </div>
+        </div>
+        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile calls chart, scroll sideways">
+          <img src="assets/proof/2026-12/trs/trs-gbp-calls-2026-jul-nov-best-nov-33.jpg" width="1235" height="636" loading="lazy" decoding="async"
+               alt="Google Business Profile Performance for Toronto Restoration Services, calls made from the profile, July to November 2026: 87 calls, up 85.1% on the year before, November highlighted at 33">
         </div>
       </article>
-
-      <article class="gbp-card">
-        <img class="gbp-shot" src="assets/gbp/trs-interactions-2026-jul-nov.jpg" width="1235" height="636"
-             alt="Google Business Profile performance screen for Toronto Restoration Services showing 427 Business Profile interactions from July to November 2026, up 50.9% on July to November 2025, climbing to 140 in November" loading="lazy" decoding="async">
-        <div class="gbp-body">
-          <p class="gbp-n">427</p>
-          <p class="gbp-l">Business Profile interactions</p>
-          <p class="gbp-w">Toronto floor refinisher &middot; Jul to Nov 2026 &middot; up 50.9% on 2025</p>
-        </div>
-      </article>
-
     </div>
   </div>
 </section>
-<!-- RANK MAPS. His strongest proof. Before and After are the only words
-     under a map: he banned captions outright. The head line carries the dates
-     and whether the grid is the same points; any pair on different ground has
-     to say so there (Mamba does). Every image is a real LeadSnap capture,
-     cropped, never redrawn. Position is market share, never a bare ordinal. -->
+<!-- RANK MAPS. One card per client, profresults Amsterdam style: toggle,
+     business row, four pills with both values, map in a grey well. No caption
+     under a map. Each map is ONE rectangle of LeadSnap's map panel (Style /
+     Date / Keywords row down to the map), cut from a single raw capture, so no
+     phone, no CPC and no spliced stats strip. Position = Avg Ranking place.
+     Pills are copied from the client files, never read off a blurry image. -->
 <section id="maps">
   <div class="rail">
     <div class="head mid">
       <span class="pill">The map</span>
       <h2 class="t40">Same search, <em>then and now</em></h2>
-      <p class="lede">Every dot is one real search from one spot in the service area.
-        Green means top 3.</p>
+      <p class="lede">Green pins mean top 3 on Google. Every dot is one real search run
+        from one real spot in the service area.</p>
     </div>
 
-      <div class="rmap">
-        <div class="rmap-head">
-          <p class="rmap-who">Local Movers Surrey Ltd, Surrey BC</p>
-          <p class="rmap-when">Apr 7 to Dec 3, grid widened from 99 to 466 km&sup2;</p>
+      <article class="ba" data-ba id="map-local-movers" style="--ba-ratio:682/908;--ba-h:580px">
+      <div class="ba-body">
+      <div class="ba-side">
+        <div class="seg" role="tablist" aria-label="Show the map before or after">
+          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
+          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
         </div>
-        <div class="rmap-ba">
-          <figure class="panx" tabindex="0">
-            <img src="assets/leadsnap/ls-local-movers-BEFORE-2026-04-07.jpg" width="1000" height="978" loading="lazy" decoding="async"
-                 alt="LeadSnap Local Pack heatmap for Local Movers Surrey Ltd, then listed as Local Movers Ltd, keyword movers surrey, 7 April 2026, from the benchmark Loom. Average rank 12.76 placing 11th, market share 1.18%, top 3 coverage 1.18%, on a 13 by 13 grid of 169 points covering 98.59 square kilometres.">
-            <figcaption><span class="rmap-tag">Before</span></figcaption>
-          </figure>
-          <figure class="panx" tabindex="0">
-            <img src="assets/leadsnap/ls-local-movers-AFTER-2026-12-03.jpg" width="1000" height="1151" loading="lazy" decoding="async"
-                 alt="LeadSnap Local Pack heatmap for Local Movers Surrey Ltd, keyword movers surrey, 3 December 2026. Average rank 2.37 placing 1st, market share 100%, top 3 coverage 87.57%, on a 13 by 13 grid of 169 points covering 465.68 square kilometres, all of Surrey to White Rock.">
-            <figcaption><span class="rmap-tag is-after">After</span></figcaption>
-          </figure>
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="assets/logos/marquee/local-movers.png" alt="" width="287" height="140"></span>
+          <div>
+            <p class="ba-name">Local Movers Surrey Ltd</p>
+            <p class="ba-meta mono">movers surrey &middot; Local Pack</p>
+          </div>
         </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">11th</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">12.76</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.08</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">1.18%</b><span class="to" aria-label="to">&rarr;</span><b class="good">84.02%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">1.18%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
+        </ul>
+        <p class="ba-when mono">Apr 7 to Dec 14, 2026 &middot; grid 99 to 466 km&sup2;</p>
+        <a class="ba-go" href="case-studies/local-movers.html">Read the Local Movers case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-
-      <div class="rmap">
-        <div class="rmap-head">
-          <p class="rmap-who">Mamba Drainage Services, Vancouver</p>
-          <p class="rmap-when">Jan 22 to Apr 4, 169 points both times</p>
-        </div>
-        <div class="rmap-ba">
-          <figure class="panx" tabindex="0">
-            <img src="assets/leadsnap/ls-mamba-BEFORE-2026-01-22.jpg" width="1000" height="1143" loading="lazy" decoding="async"
-                 alt="LeadSnap heatmap for Mamba Drainage Services, keyword drainage vancouver, 22 January 2026. Average rank 15.83 placing 10th, market share 18.05%, top 3 coverage 7.69%, on a 13 by 13 grid of 169 points covering 121.28 square kilometres.">
-            <figcaption><span class="rmap-tag">Before</span></figcaption>
-          </figure>
-          <figure class="panx" tabindex="0">
-            <img src="assets/leadsnap/ls-mamba-AFTER-2026-04-04.jpg" width="1000" height="1051" loading="lazy" decoding="async"
-                 alt="LeadSnap Local Pack heatmap for Mamba Drainage Services, same keyword, 4 April 2026, on a 13 by 13 grid of 169 points covering 105.76 square kilometres. Average rank 3.46 placing 1st, market share 100%, top 3 coverage 57.4%.">
-            <figcaption><span class="rmap-tag is-after">After</span></figcaption>
-          </figure>
-        </div>
+      <div class="ba-map">
+        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-04-07-11th.jpg" width="1000" height="756" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers surrey, Tuesday 7 April 2026: mostly red and orange pins, average rank 12.76, placed 11th">
+        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-12-14-1st.jpg" width="682" height="908" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers surrey, Monday 14 December 2026, on a wider grid from Burnaby to White Rock: mostly green pins, average rank 2.08, placed 1st">
       </div>
-
-      <div class="rmap">
-        <div class="rmap-head">
-          <p class="rmap-who">Co Painting, North York</p>
-          <p class="rmap-when">Jun 19 to Nov 3, 169 points both times</p>
-        </div>
-        <div class="rmap-ba">
-          <figure class="panx" tabindex="0">
-            <img src="assets/leadsnap/ls-co-painting-BEFORE-2026-06-19.jpg" width="1000" height="963" loading="lazy" decoding="async"
-                 alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters north york, 19 June 2026. Average rank 15.68 placing 14th, market share 2.39%, top 3 coverage 1.78%, on a 13 by 13 grid of 169 points covering 80.82 square kilometres.">
-            <figcaption><span class="rmap-tag">Before</span></figcaption>
-          </figure>
-          <figure class="panx" tabindex="0">
-            <img src="assets/leadsnap/ls-co-painting-AFTER-2026-11-03.jpg" width="648" height="669" loading="lazy" decoding="async"
-                 alt="LeadSnap Google Maps heatmap for Co Painting, same keyword, 3 November 2026, on a 13 by 13 grid of 169 points covering 132.53 square kilometres. Average rank 2.14 placing 1st, market share 100%, top 3 coverage 84.02%.">
-            <figcaption><span class="rmap-tag is-after">After</span></figcaption>
-          </figure>
-        </div>
       </div>
-
+    </article>
+    <article class="ba" data-ba id="map-sharon" style="--ba-ratio:714/810">
+      <div class="ba-body">
+      <div class="ba-side">
+        <div class="seg" role="tablist" aria-label="Show the map before or after">
+          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
+          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
+        </div>
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true">SB</span>
+          <div>
+            <p class="ba-name">Sharon Babaeva</p>
+            <p class="ba-meta mono">life insurance agent richmond hill &middot; Google Maps</p>
+          </div>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad hot">53rd</b><span class="to" aria-label="to">&rarr;</span><b class="good">2nd</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">20.00</b><span class="to" aria-label="to">&rarr;</span><b class="good">3.43</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">0%</b><span class="to" aria-label="to">&rarr;</span><b class="good">47.34%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">0.00%</b><span class="to" aria-label="to">&rarr;</span><b class="good">52.98%</b></span></li>
+        </ul>
+        <p class="ba-when mono">Nov 27 to Dec 21, 2026 &middot; same 169 points</p>
+        <a class="ba-go" href="case-studies/sharon-babaeva.html">Read the Sharon Babaeva case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="ba-map">
+        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/sharon/map-life-insurance-agent-richmond-hill-maps-2026-11-27-53rd.jpg" width="692" height="584" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for life insurance agent richmond hill, Friday 27 November 2026: every pin red at 20, average rank 20.00, placed 53rd">
+        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/sharon/map-life-insurance-agent-richmond-hill-maps-2026-12-21-2nd.jpg" width="714" height="810" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for life insurance agent richmond hill, Monday 21 December 2026, same 169 points: pins between 1 and 7, average rank 3.43, placed 2nd">
+      </div>
+      </div>
+    </article>
+    <article class="ba" data-ba id="map-co-painting" style="--ba-ratio:648/557">
+      <div class="ba-body">
+      <div class="ba-side">
+        <div class="seg" role="tablist" aria-label="Show the map before or after">
+          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
+          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
+        </div>
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="assets/logos/marquee/co-painting.png" alt="" width="126" height="140"></span>
+          <div>
+            <p class="ba-name">Co Painting</p>
+            <p class="ba-meta mono">painters north york &middot; Google Maps</p>
+          </div>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">14th</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">15.68</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.14</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">1.78%</b><span class="to" aria-label="to">&rarr;</span><b class="good">84.02%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">2.39%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
+        </ul>
+        <p class="ba-when mono">Jun 19 to Nov 3, 2026 &middot; 169 points both times</p>
+        <a class="ba-go" href="case-studies/co-painting.html">Read the Co Painting case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="ba-map">
+        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/co-painting/map-painters-north-york-maps-2026-06-19-14th.jpg" width="1000" height="733" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for painters north york, Friday 19 June 2026: mostly red and orange pins, average rank 15.68, placed 14th">
+        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/co-painting/map-painters-north-york-maps-2026-11-03-1st.jpg" width="648" height="557" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for painters north york, Tuesday 3 November 2026, on a wider grid: mostly green pins, average rank 2.14, placed 1st">
+      </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -662,10 +681,7 @@
   <div class="rail">
     <div class="band">
       <div class="band-in">
-        <span class="mark" aria-hidden="true">
-          <img src="assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
-          <span>Marketing</span>
-        </span>
+        <div class="band-logo" aria-hidden="true"><img src="assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
         <span class="pill">Free stuff</span>
         <h2 class="t56">3 Minutes to See Where You <em>Rank</em></h2>
         <p class="muted">Fill out the form and we'll record your personal analysis with the
@@ -713,9 +729,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="case-studies/co-painting.html">Co Painting</a></li>
@@ -840,6 +865,31 @@
       });
     });
   }
+
+  /* ---- GBP charts on a phone open on the highlighted month, which sits at
+     the right edge of the chart. Above 700px the chart fits and this is a no-op. */
+  function panToEnd() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end]"), function (el) {
+      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = el.scrollWidth; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end] img"), function (img) {
+    if (img.complete) { panToEnd(); } else { img.addEventListener("load", panToEnd); }
+  });
+
+  /* ---- before/after map cards: the toggle swaps only the map ---- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ba]"), function (card) {
+    var tabs = card.querySelectorAll("[data-ba-show]");
+    Array.prototype.forEach.call(tabs, function (t) {
+      t.addEventListener("click", function () {
+        var want = t.getAttribute("data-ba-show");
+        Array.prototype.forEach.call(tabs, function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+        Array.prototype.forEach.call(card.querySelectorAll("[data-ba-state]"), function (img) {
+          img.hidden = img.getAttribute("data-ba-state") !== want;
+        });
+      });
+    });
+  });
 
   /* ---- VSL ------------------------------------------------------
      One click hands over to the native player: show its controls, drop the

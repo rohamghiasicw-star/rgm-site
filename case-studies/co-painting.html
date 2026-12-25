@@ -20,68 +20,75 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-24">
 
 <style>
-/* ---- page-specific only. everything else comes from site.css ---- */
-
-/* centred CMS detail hero */
-.logotile{display:inline-flex;align-items:center;justify-content:center;
-  background:var(--card);border:0;border-radius:12px;
-  padding:18px 26px}
-.logotile img{max-height:64px;width:auto;display:block}
-.metaline{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.arealine{display:inline-flex;align-items:center;gap:7px;font-size:16px;color:var(--ink-56)}
-
-/* 3-cell details strip with dividers (COMPONENTS 13b.2) */
-.details{display:grid;grid-template-columns:repeat(3,1fr);
-  border:0;border-radius:12px;background:var(--card);overflow:hidden}
-.details div{padding:22px 24px}
-.details div+div{border-left:1px solid var(--ink-10)}
-.details dt{font-size:14px;color:var(--ink-48);margin:0 0 7px}
-.details dd{margin:0;font-size:16px;line-height:1.45}
-
-/* labelled content blocks */
-.prose{max-width:64ch;display:grid;gap:16px}
-.prose p{color:var(--ink-56);font-size:18px}
-.prose p strong{color:var(--ink);font-weight:500}
-
-/* 3-up stats row, value / suffix / label / caption (COMPONENTS 8) */
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.stat{background:var(--card);border:0;border-radius:12px;
-  padding:26px 22px;display:grid;gap:8px;justify-items:center;align-content:start;text-align:center}
-/* every value on this page carries BOTH readings of the day, "100.00% / 27.11%",
-   so the type steps down from the 34px single-figure size and is allowed to wrap
-   rather than overflow its card. Nothing else about the card changes. */
-.stat-val{display:flex;align-items:baseline;justify-content:center;gap:2px;flex-wrap:wrap;
-  font-size:clamp(22px,2.4vw,28px);font-weight:500;line-height:45px;letter-spacing:-.06em}
-.stat-suf{font-size:18px;font-weight:500;letter-spacing:-.06em;color:var(--ink-24)}
-.stat h3{font-size:18px}
-.stat .cap{font-size:14px;color:var(--ink-48);max-width:28ch}
-
-/* ONE DAY, TWO SCREENSHOTS. LeadSnap ran the same keyword, the same ranking
-   source and the same 13x13 / 169 point grid twice on 14 Aug 2026, once over
-   121.11 km2 and once over 191.93 km2, and the two areas answer differently.
-   Both are published, both areas are named in the body copy, and every figure in
-   the stats row carries both readings. Neither shot is a before or an after:
-   there is no pair here. No toggle, no radius table, no leaderboard, no caption
-   strip under a shot.
-
-   The scan stack reads as one unit: screenshot, screenshot, scan metadata,
-   figures. Held at 12px so the pieces sit together instead of floating apart. */
-.shot-box+.shot-box{margin-top:12px}
-.shot-box+.details{margin-top:12px}
-
-.band-in img{height:30px;width:auto}
-
+/* ---- page-only. Every shared component (.strip .kpi .proof .gbp .ba .quote
+   .band footer) lives in assets/site.css, SPEC.md section 2. ---- */
+.cshero .metaline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cshero .rail>.strip{justify-self:stretch;width:100%;margin-top:calc(var(--head-end) - var(--hero-gap))}
+.head-l .lede{margin:0;max-width:62ch}
+.head-l h2{margin:0}
+/* business row inside a map card (same look as the homepage cards) */
+.ba-who{display:flex;align-items:center;gap:12px;background:var(--inset);border-radius:12px;padding:12px 14px}
+.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden}
+.ba-mk img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}
+.ba-when{margin:2px 0 0;color:var(--faint)}
+.ba-note{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ba-side>.seg{align-self:flex-start;margin-bottom:6px}
+.ba-both .ba-bar{display:block}
+.ba-both .ba-body{gap:16px}
+.ba-both .ba-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ba-both .ba-tag{font-weight:500}
+.ba-both .ba-tag.neutral{background:var(--chip);color:var(--ink)}
+.proof-kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proof-kpis.k1{grid-template-columns:minmax(0,1fr)}
+.stackg{display:grid;gap:var(--gutter)}
+.stackg>*{min-width:0}
+/* text beside a small screenshot card */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start;text-align:left;--jc:normal;--mi:0}
+.split .head-l{margin-bottom:0}
+.split .proof.sm{max-width:none;margin:0}
+.split-copy{display:grid;gap:14px}
+.split-copy p{margin:0;color:var(--body);font-size:16px;line-height:1.6}
+.gbp.full{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.gbp.full>.proof-bar{grid-column:1/-1}
+.gbp.full>.gbp-head{flex-direction:column;align-items:flex-start;justify-content:center;align-self:center;gap:12px;padding:24px}
+.gbp.full>.proof-shot{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--line);margin-top:0}
+#quote .quote{margin-inline:auto}
+@media (min-width:881px){.foot{grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr))}}
+.gbp-note{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:52ch}
+.wd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tile-gap);text-align:left;--jc:normal;--mi:0}
+.wd .row p{margin:0;color:var(--body);font-size:16px;line-height:1.55}
+.prose-l{display:grid;gap:12px;max-width:64ch;text-align:left;--jc:normal;--mi:0}
+.prose-l p{margin:0;color:var(--body);font-size:17px;line-height:1.6}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tile-gap);margin:0;text-align:left;--jc:normal;--mi:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);padding:16px 18px}
+.facts dt{font-size:13px;color:var(--muted);margin:0 0 4px}
+.facts dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.band-logo img[src*="white"]{filter:none}
 @media (max-width:880px){
-  .details,.stats-row{grid-template-columns:minmax(0,1fr)}
-  .details div+div{border-left:0;border-top:1px solid var(--ink-10)}
+  .strip.s3>.kpi:nth-child(3){grid-column:1/-1}
+  .gbp.full{display:flex}
+  .gbp.full>.gbp-head{flex-direction:row;align-items:flex-end;padding:20px 20px 18px}
+  .gbp.full>.proof-shot{border-left:0;border-top:1px solid var(--line)}
+  .split{grid-template-columns:minmax(0,1fr);gap:24px}
+  .wd,.facts{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:460px){
-  .csbar{gap:12px}
-  .logotile{padding:14px 18px}
-  .logotile img{max-height:44px}
+@media (max-width:880px){.proof-kpis.k2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .ba-both .ba-stats{grid-template-columns:minmax(0,1fr)}
+}
+/* review fixes 2026-12-24 */
+.foot .btn-wa{white-space:nowrap;padding-inline:16px}
+@media (min-width:881px){.foot{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr)) minmax(max-content,1fr)}}
+.split-copy .head-l p.mono{font-size:12px;line-height:18px;color:var(--muted)}
+@media (min-width:881px){.wd:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:880px){.gbp.full>.gbp-head:has(.gbp-note){flex-direction:column;align-items:flex-start;gap:10px}}
+@media (min-width:701px){
+  #maps-pair .ba-maps{grid-template-columns:minmax(0,1.731fr) minmax(0,1.2fr);align-items:end}
+  #maps-pair .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
 }
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
@@ -92,7 +99,7 @@
 
 <header class="nav">
   <div class="nav-in">
-    <a class="mark" href="../index.html" aria-label="RG Marketing home">
+    <a class="mark" href="../index.html">
       <img src="../assets/logos/marquee/rg-mark-dark.png" alt="RG" width="404" height="260">
       <span>Marketing</span>
     </a>
@@ -102,185 +109,189 @@
 
 <main id="main">
 
-  <!-- 1. back link to the listing -->
   <div class="rail csbar">
     <a href="../case-studies.html">&#8592; All case studies</a>
     <a href="../book-a-call.html">Book a call &#8594;</a>
   </div>
 
-  <!-- 2. hero: exact GBP name, keyword, place, from X to Y -->
+  <!-- Rebuilt 2026-12-24 to seo-board/site-visual-2026-12-24/SPEC.md 3.3 (co-painting). Former
+       client, results stay, no new claims. Numbers: site-rebuild-2026-12-23/clients/co-painting.md.
+       PAIR: LeadSnap #1167627, 19 Jun 2026 (onboarding Loom frame, soft, shown no wider than its
+       natural 1000 px), Google Maps, 169 points, 80.82 km2, avg 15.68, 14th, share 2.39%, top 3 1.78%;
+       LeadSnap #1535676, 3 Nov 2026 09:02 ET, Google Maps, 169 points, 132.53 km2, avg 2.14, 1st,
+       share 100%, top 3 84.02%. Same keyword and layer, different ground. Map panel crops only.
+       WHERE IT STARTED: LeadSnap #1149539, 11 Jun 2026, painters toronto, 253.81 km2, avg 16.80,
+       15th. Map panel only, cut from the Loom frame. Never the before half of a pair.
+       GBP: Performance captures 3 Dec 2026, best month highlighted on each. The Sep 2026 views
+       tile (cut digits) stays off. Calls left off (6 in Jul down to 4 in Nov). No Ads ever ran. -->
   <section class="cshero">
     <div class="rail">
-      <div class="logotile">
-        <img src="../assets/logos/marquee/co-painting.png"
-             alt="Co Painting logo, a painting company in North York, Ontario"
-             width="126" height="140">
-      </div>
-      <h1 class="t56">Co Painting</h1>
       <div class="metaline">
         <span class="pill">Painter</span>
         <span class="pill">North York, Ontario</span>
         <span class="pill">Local SEO</span>
       </div>
+      <h1 class="t56">Co Painting</h1>
       <p class="lede">From 14th to 1st on Google Maps for painters north york, 19 June to 3 November 2026.</p>
-    </div>
-  </section>
-
-  <!-- 2b. WHERE IT STARTED. seo-board/proof-refresh-2026-12-03/co-painting.md.
-       LeadSnap #1149539, 11 Jun 2026, pre-sale Loom 3958083f frame 0:57, Google Maps,
-       painters toronto, 13x13, 253.81 km2, avg 16.80, 15th. Cropped to the LeadSnap
-       panel: phone, address, webcam and cost per click cut out. Different keyword and
-       grid from the pair below, so it is never the before half of a pair. -->
-  <section>
-    <div class="rail">
-
-      <div class="block">
-        <p class="pill lbl">Where it started</p>
-        <h3 class="t26">Placed <em>15th</em>, average rank 16.80</h3>
-        <div class="prose">
-          <p>11 June 2026, before we signed, on painters toronto. A different keyword and grid from the pair below.</p>
-        </div>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-co-painting-BEFORE-2026-06-11.jpg"
-             alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters toronto, 11 June 2026. Average rank 16.80 placing 15th, top 3 coverage 4.73%, market share 11.10%, on a 13 by 13 grid of 169 points covering 253.81 square kilometres. Most of the grid reads 20, with a small green pocket in the south east."
-             width="1000" height="1055" loading="lazy" decoding="async">
+      <div class="strip">
+      <a class="kpi" href="#map">
+        <span class="kpi-top"><span class="kpi-t">painters north york</span><span class="mono">Nov 3, 2026</span></span>
+        <span class="kpi-n"><span class="was">14th</span><span class="to">&rarr;</span><span class="now">1st</span></span>
+        <span class="kpi-s">Avg Ranking place on Google Maps, from Jun 19</span>
+      </a>
+      <a class="kpi" href="#map">
+        <span class="kpi-top"><span class="kpi-t">Points in the top 3</span><span class="mono">Nov 3, 2026</span></span>
+        <span class="kpi-n">84.02%</span>
+        <span class="kpi-s">Up from 1.78% in June</span>
+      </a>
+      <a class="kpi" href="#map">
+        <span class="kpi-top"><span class="kpi-t">Market share</span><span class="mono">Nov 3, 2026</span></span>
+        <span class="kpi-n">100%</span>
+        <span class="kpi-s">Up from 2.39% in June</span>
+      </a>
+      <a class="kpi" href="#gbp">
+        <span class="kpi-top"><span class="kpi-t">Profile interactions</span><span class="mono">Jul to Nov</span></span>
+        <span class="kpi-n">388</span>
+        <span class="kpi-s">Up 113.2% on Jul to Nov 2025</span>
+      </a>
       </div>
     </div>
   </section>
 
-  <!-- 3. THE RESULT. seo-board/proof-refresh-2026-12-03/co-painting.md.
-       BEFORE: LeadSnap #1167627, 19 Jun 2026, onboarding Loom 6e53d8c5, Google Maps,
-       painters north york, 169 points, 80.82 km2, avg 15.68, 14th, 2.39% share, 1.78% top 3.
-       AFTER: LeadSnap #1535676, 3 Nov 2026 09:02 ET (open hours), Google Maps, 169 points,
-       132.53 km2, avg 2.14, 1st, 100.00% share, 84.02% top 3. Same keyword and layer,
-       different points. No caption under either map. -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">The result</span>
-        <h2 class="t40">From 14th to 1st on <em>painters north york</em></h2>
-        <p class="muted">Google Maps, 19 June and 3 November 2026, 169 points both times. The grids cover different ground, 80.82 km&sup2; in June against 132.53.</p>
-      </div>
-
-      <div class="block">
-        <p class="pill lbl">Before</p>
-        <h3 class="t26">Placed <em>14th</em>, average rank 15.68</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-co-painting-BEFORE-2026-06-19.jpg"
-             alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters north york, 19 June 2026, from the onboarding Loom. Average rank 15.68 placing 14th, market share 2.39%, top 3 coverage 1.78%, on a 13 by 13 grid of 169 points covering 80.82 square kilometres. Most of the grid reads 20, off the map."
-             width="1000" height="963" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">After</p>
-        <h3 class="t26">Placed <em>1st</em>, average rank 2.14</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-co-painting-AFTER-2026-11-03.jpg"
-             alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters north york, 3 November 2026, on a 13 by 13 grid of 169 points covering 132.53 square kilometres, a wider area than the June grid. Average rank 2.14 placing 1st, market share 100%, top 3 coverage 84.02%."
-             width="648" height="669" decoding="async">
-      </div>
-
-      <div class="stats-row">
-        <div class="stat">
-          <p class="stat-val">1st</p>
-          <h3>Average rank place</h3>
-          <p class="cap">From 14th in June.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-val">100<span class="stat-suf">%</span></p>
-          <h3>Market share</h3>
-          <p class="cap">Up from 2.39%.</p>
-        </div>
-        <div class="stat">
-          <p class="stat-val">84.02<span class="stat-suf">%</span></p>
-          <h3>Points in the top 3</h3>
-          <p class="cap">Up from 1.78%.</p>
-        </div>
-      </div>
+  <section id="map">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">LeadSnap &middot; Google Maps</p>
+      <h2 class="t40">From 14th to 1st on painters north york</h2>
+      <p class="lede">Google Maps, 19 June and 3 November 2026, 169 points both times. The grids cover different ground, 80.82 km&sup2; in June against 132.53.</p>
     </div>
+    <article class="ba ba-both" id="map-pair" style="--ba-ratio:1000/733;--ba-h:420px">
+      <header class="ba-bar">
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="../assets/logos/marquee/co-painting.png" alt="" width="126" height="140"></span>
+          <div>
+            <p class="ba-name">Co Painting</p>
+            <p class="ba-meta mono">painters north york &middot; Google Maps &middot; Jun 19 to Nov 3, 2026 &middot; 169 points, 80.82 then 132.53 km&sup2;</p>
+          </div>
+        </div>
+      </header>
+      <div class="ba-body">
+        <div class="ba-maps">
+          <figure>
+            <span class="ba-tag">Before &middot; Jun 19, 2026</span>
+            <div class="ba-map" style="--ba-ratio:1000/733"><img src="../assets/proof/2026-12/co-painting/map-painters-north-york-maps-2026-06-19-14th.jpg" width="1000" height="733" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for painters north york, 19 June 2026, from the onboarding Loom, 169 points over 80.82 square kilometres: most of the grid reads 20, average rank 15.68, placed 14th"></div>
+          </figure>
+          <figure>
+            <span class="ba-tag good">After &middot; Nov 3, 2026</span>
+            <div class="ba-map" style="--ba-ratio:648/557"><img src="../assets/proof/2026-12/co-painting/map-painters-north-york-maps-2026-11-03-1st.jpg" width="648" height="557" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for painters north york, 3 November 2026 at 9:02 am, 169 points over a wider 132.53 square kilometres: mostly green 1s, average rank 2.14, placed 1st"></div>
+          </figure>
+        </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">14th</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">15.68</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.14</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">1.78%</b><span class="to" aria-label="to">&rarr;</span><b class="good">84.02%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">2.39%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
   </section>
-
-  <!-- 4. MORE FROM GOOGLE. Real GBP Performance panel screenshots captured
-       Thu 3 Dec 2026, Jul 2026 to Nov 2026 against Jul 2025 to Nov 2025, cropped to
-       the panel: no money, phone or email in frame. Calls left off (6 in Jul down to
-       4 in Nov, 0 in Sep). Sep 2026 views shot dropped: Nov 2026 views 626 is an API
-       pull with no screenshot yet. Search Console left off until a
-       mobile only, clicks only capture exists: impressions and position need a
-       device split, and the weekly clicks line ends on a partial week.
-       Co Painting has never run Google Ads. No AI search or blue link screenshot
-       on disk, so neither is shown. -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">More from Google</span>
-        <h2 class="t40">The profile, year on <em>year</em></h2>
-        <p class="muted">Co Painting has never run Google Ads.</p>
-      </div>
-
-      <div class="block">
-        <h3 class="t26">Profile interactions, <em>up 113.2%</em></h3>
-        <div class="prose">
-          <p>388 from July to November 2026, up 113.2% on the same months of 2025. August was the best month at 92.</p>
-        </div>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/cs/co-painting/co-painting-gbp-interactions-2026-jul-nov.jpg"
-             alt="Google Business Profile Performance panel for Co Painting, July to November 2026. 388 Business Profile interactions, up 113.2 percent on July to November 2025, with August 2026 the best month at 92."
-             width="1235" height="636" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">Website clicks, <em>up 144.0%</em></h3>
-        <div class="prose">
-          <p>122 clicks from the profile to copainting.ca, July to November 2026. October was the best month with 31.</p>
-        </div>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/cs/co-painting/co-painting-gbp-website-clicks-2026-jul-nov.jpg"
-             alt="Google Business Profile Performance panel for Co Painting, July to November 2026. 122 website clicks made from the Business Profile, up 144.0 percent on July to November 2025, climbing from July to a high of 31 in October 2026."
-             width="1235" height="636" loading="lazy" decoding="async">
-      </div>
-
+  <section id="start">
+  <div class="rail">
+    <div class="split">
+      <div class="split-copy">
+    <div class="head-l">
+      <p class="mono">Where it started</p>
+      <h2 class="t40">Placed 15th, average rank 16.80</h2>
     </div>
+        <p>11 June 2026, before we signed, on painters toronto. A different keyword and grid from the pair above.</p>
+      </div>
+    <figure class="proof sm" id="start-proof">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-ls" aria-hidden="true"></i>LeadSnap<span class="proof-who">Google Maps</span></span>
+        <span class="proof-when mono">Thu 11 Jun 2026</span>
+      </header>
+      <div class="proof-kpis k2">
+        <div class="pk"><span class="pk-n">15th</span><span class="pk-l">Avg Ranking place for painters toronto</span></div>
+        <div class="pk"><span class="pk-n">16.80</span><span class="pk-l">average rank on 253.81 km&sup2;</span></div>
+      </div>
+      <div class="proof-shot">
+        <img src="../assets/proof/2026-12/co-painting/map-painters-toronto-maps-2026-06-11-15th.jpg" width="1000" height="829" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for painters toronto, 11 June 2026, 169 points over 253.81 square kilometres: most of the grid reads 20 with a small green pocket in the south east, average rank 16.80, placed 15th">
+      </div>
+      <div class="proof-foot">
+        <a class="proof-open" href="../assets/proof/2026-12/co-painting/map-painters-toronto-maps-2026-06-11-15th.jpg" target="_blank" rel="noopener">Open full size</a>
+      </div>
+    </figure>
+    </div>
+  </div>
   </section>
-
-  <!-- 5. what we did -->
-  <section>
-    <div class="rail">
-
-      <div class="block">
-        <p class="pill lbl">What we did</p>
-        <h2 class="t40">Profile first, then the <em>site</em></h2>
-        <div class="prose">
-          <p>Rewrote the profile's services, then put posts and photos on it from July.</p>
-          <p>Wrote service and neighbourhood pages for the site.</p>
-          <p>Wired those pages into one silo, and Google has indexed every one.</p>
-          <p>Built directory listings from the profile's name, address and phone.</p>
+  <section id="gbp">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">Google Business Profile</p>
+      <h2 class="t40">The profile, year on <em>year</em></h2>
+      <p class="lede">Co Painting has never run Google Ads.</p>
+    </div>
+    <div class="gbp-grid">
+    <article class="gbp" id="gbp-interactions">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+        <span class="proof-when mono">Jul to Nov 2026</span>
+      </header>
+      <div class="gbp-head">
+        <p class="gbp-n">388</p>
+        <div class="gbp-l">
+          <p class="gbp-what">profile interactions Jul to Nov 2026, up 113.2%</p>
+          <p class="gbp-who">Best month August, 92</p>
         </div>
       </div>
-
+      <div class="proof-shot panx pan-720" data-pan-at=".25" tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+        <img src="../assets/cs/co-painting/co-painting-gbp-interactions-2026-jul-nov.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Co Painting, July to November 2026: 388 Business Profile interactions, up 113.2% on July to November 2025, August 2026 highlighted at 92">
+      </div>
+    </article>
+    <article class="gbp" id="gbp-website">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+        <span class="proof-when mono">Jul to Nov 2026</span>
+      </header>
+      <div class="gbp-head">
+        <p class="gbp-n">122</p>
+        <div class="gbp-l">
+          <p class="gbp-what">website clicks Jul to Nov 2026, up 144.0%</p>
+          <p class="gbp-who">Best month October, 31</p>
+        </div>
+      </div>
+      <div class="proof-shot panx pan-720" data-pan-at=".75" tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+        <img src="../assets/cs/co-painting/co-painting-gbp-website-clicks-2026-jul-nov.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Co Painting, July to November 2026: 122 website clicks from the profile, up 144.0% on July to November 2025, October 2026 highlighted at 31">
+      </div>
+    </article>
     </div>
-    <div class="rail csbar">
-      <a href="../case-studies.html">&#8592; Back to all case studies</a>
-    </div>
+  </div>
   </section>
+  <section id="work">
+  <div class="rail">
+    <div class="head-l">
+      <p class="mono">What we did</p>
+      <h2 class="t40">Profile first, then the <em>site</em></h2>
+    </div>
+    <ul class="wd">
+      <li class="row"><p>Rewrote the profile's services, then put posts and photos on it from July.</p></li>
+      <li class="row"><p>Wrote service and neighbourhood pages for the site.</p></li>
+      <li class="row"><p>Wired those pages into one silo, and Google has indexed every one.</p></li>
+      <li class="row"><p>Built directory listings from the profile's name, address and phone.</p></li>
+    </ul>
+  </div>
+  </section>
+  <div class="rail csbar">
+    <a href="../case-studies.html">&#8592; Back to all case studies</a>
+  </div>
 
-  <!-- 7. shared CTA band -->
+  <!-- CTA band -->
   <section>
     <div class="rail">
       <div class="band">
+        <div class="band-logo" aria-hidden="true"><img src="../assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
         <div class="band-in">
-          <img src="../assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
           <span class="pill">Get started</span>
           <h2 class="t56">Stop being invisible on <em>Google</em></h2>
           <p class="muted">Send us your business. You get back a free three minute video: where you
@@ -292,8 +303,7 @@
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
             </a>
           </div>
-          <p class="small muted">One business per category per service area. No long term
-            contract.</p>
+          <p class="band-note">One business per category per service area. No long term contract.</p>
         </div>
       </div>
     </div>
@@ -327,9 +337,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="../google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="../case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
@@ -390,9 +409,23 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://rgresults.ca/"},
-        {"@type":"ListItem","position":2,"name":"Case studies","item":"https://rgresults.ca/case-studies"},
-        {"@type":"ListItem","position":3,"name":"Co Painting"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rgresults.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case studies",
+          "item": "https://rgresults.ca/case-studies"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Co Painting"
+        }
       ]
     },
     {
@@ -400,7 +433,8 @@
       "headline": "Co Painting: 14th to 1st on painters north york",
       "description": "Co Painting went from 14th to 1st on painters north york on Google Maps, 19 June to 3 November 2026. Business Profile interactions up 113.2% and website clicks up 144.0%, July to November 2026 against the same months of 2025.",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-24",
+      "image": "https://rgresults.ca/assets/proof/2026-12/co-painting/map-painters-north-york-maps-2026-11-03-1st.jpg",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/co-painting",
       "author": {
         "@type": "Organization",
@@ -422,12 +456,37 @@
 }
 </script>
 
-
 <script>
 (function () {
   "use strict";
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
+
+  /* GBP charts on a phone open on the highlighted best month (data-pan-at, 0 = left edge, 1 = right edge).
+     Above 700px the chart fits and this is a no-op. */
+  function panTo() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-at]"), function (el) {
+      var f = parseFloat(el.getAttribute("data-pan-at")) || 0;
+      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = (el.scrollWidth - el.clientWidth) * f; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-at] img"), function (img) {
+    if (img.complete) { panTo(); } else { img.addEventListener("load", panTo); }
+  });
+
+  /* before/after map cards: the toggle swaps only the map (same as the homepage) */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ba]"), function (card) {
+    var tabs = card.querySelectorAll("[data-ba-show]");
+    Array.prototype.forEach.call(tabs, function (t) {
+      t.addEventListener("click", function () {
+        var want = t.getAttribute("data-ba-show");
+        Array.prototype.forEach.call(tabs, function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+        Array.prototype.forEach.call(card.querySelectorAll("[data-ba-state]"), function (img) {
+          img.hidden = img.getAttribute("data-ba-state") !== want;
+        });
+      });
+    });
+  });
 })();
 </script>
 

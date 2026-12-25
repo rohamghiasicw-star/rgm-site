@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-24">
 
 <style>
 /* free-analysis only. Everything else comes from assets/site.css. */
@@ -95,43 +95,6 @@
 .recap dt{color:var(--ink-56)}
 .recap dd{margin:0;text-align:right;word-break:break-word}
 
-/* ---- the real before/after LeadSnap pair (section 4) ----------------
-   Replaced the drawn SVG grid on 2026-09-16, so .heat-img went with it.
-
-   These were two panes side by side, which sounds right - before against
-   after in one move - and was the one page where the evidence could not be
-   read. Half a 1072px rail is 484px, so a 1400px export rendered at a 34.6%
-   linear scale on desktop and 22.3% at 400px, with no pan and no zoom on
-   either. The figures this section publishes (1st, 100.00%, 42.6%) were
-   physically unreadable in the screenshot that is supposed to source them,
-   which is the whole point of publishing the screenshot.
-
-   One pane per row now. Each export gets the full rail, 1024px, a 73.1%
-   linear scale - the same read every case study gives - and .panx hands it
-   its own scroll under 700px so the phone reads it at 100%. Before and
-   after still read in one move, down the page instead of across it, and
-   each pane still carries its own dated header.
-
-   No aspect-ratio on the shot. The pair is 1400x1079 and 1400x869, and one
-   shared ratio box meant the shorter July export painted 484x300 inside a
-   484x373 box: 72.6px of dead card under it, 19.5% of the box. Each export
-   is now its own height, which is also the only honest way to show two
-   scans that genuinely are different shapes. */
-.scans{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gutter)}
-.scan-pane{display:grid;grid-template-rows:auto auto auto auto 1fr;
-  padding:20px;min-width:0}
-/* The header and the three rows used to size themselves to half a rail. Now
-   that a pane is the full rail they would be 1032px wide holding a 108px
-   label and a 50.8px badge, i.e. 873px of nothing between them - the exact
-   shape of the space-between void this build already fixed on booked.html.
-   They keep their own measure and centre on the pane, the same 336px column
-   .cmp-wide gives the case-study panels, so the whole site reads one way. */
-.scan-hd,.scan-pane .mrow{max-width:336px;margin-inline:auto;width:100%}
-.scan-hd{display:flex;align-items:baseline;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;margin-bottom:5px}
-.scan-tag{font-size:16px;font-weight:500;letter-spacing:-.05em}
-.scan-shot{display:grid;align-content:start;min-width:0;margin-top:16px}
-.scan-shot .shot{border-radius:6px}
 
 @media (max-width:980px){
   .hero-2{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -141,13 +104,30 @@
   .choices{grid-template-columns:minmax(0,1fr)}
 }
 .done-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.skip{margin-top:28px;padding-top:24px;border-top:1px solid var(--ink-10);
+.dfy{margin-top:28px;padding-top:24px;border-top:1px solid var(--ink-10);
   display:grid;gap:10px;justify-items:start}
-.skip h3{margin:0}
-.skip-list{list-style:none;margin:2px 0;padding:0;display:grid;gap:7px}
-.skip-list li{font-size:15px;padding-left:24px;position:relative}
-.skip-list li::before{content:"\2713";position:absolute;left:0;top:0;font-size:13px}
-.skip .btn{margin-top:6px}
+.dfy h3{margin:0}
+.dfy-list{list-style:none;margin:2px 0;padding:0;display:grid;gap:7px}
+.dfy-list li{font-size:15px;padding-left:24px;position:relative}
+.dfy-list li::before{content:"\2713";position:absolute;left:0;top:0;font-size:13px}
+.dfy .btn{margin-top:6px}
+
+/* 2026-12-24 visual pass: footer gets a sixth column (Services) */
+@media (min-width:1041px){.foot{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) minmax(0,1.2fr)}}
+.band-logo img[src*="white"]{filter:none}
+/* before/after map card: business row in the left column (homepage pattern) */
+.ba-who{display:flex;align-items:center;gap:12px;background:var(--inset);border-radius:12px;padding:12px 14px}
+.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.ba-mk img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}
+.ba-when{margin:2px 0 0;color:var(--faint)}
+.ba-side>.seg{align-self:flex-start;margin-bottom:6px}
+/* 2026-12-24 review: the left hero column reads left like its pill and ticks
+   (the shared centring rule was centring the H1, lede and note under a
+   left-aligned pill); the form card gets the site's card edge; step titles
+   get room so "The video lands in your inbox" stays on one line. */
+.hero-l,.hero-l *{text-align:left}
+.fcard{border:1px solid var(--line);border-radius:var(--r-card)}
+@media (min-width:881px){.rows .step{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
 </style>
 <script src="assets/track.js?v=2026-09-17b"></script>
 <script src="assets/ui.js?v=2026-10-06" defer></script>
@@ -328,12 +308,12 @@
         <dl class="recap" id="recap"></dl>
 
         <!-- their /main-ty "Skip The Work" block -->
-        <div class="skip">
+        <div class="dfy">
           <span class="pill">Skip the work</span>
           <h3 class="t26">Want Us To Do This For <em>you</em>?</h3>
           <p class="small muted">The analysis gets you started. Ranking in the top 3 takes the
             full build.</p>
-          <ul class="skip-list">
+          <ul class="dfy-list">
             <li>Google Business Profile optimization</li>
             <li>Website and area pages</li>
             <li>Citations and local authority</li>
@@ -441,43 +421,44 @@
       <span class="pill">A real scan</span>
       <h2 class="t40">The same keyword, <em>ten weeks</em> apart.</h2>
       <p class="lede">Every dot is one search from one spot. Green is top 3, yellow is further
-        down page one, red is nowhere. Mamba Drainage Services on "drainage vancouver", Local
+        down page one, red is nowhere. Mamba Drainage Services on "drainage vancouver",
         Jan 22 to Apr 4, 169 points both times. Tenth to first. The full read
         is on the <a href="case-studies/mamba-drainage.html">Mamba Drainage Services case
         study</a>, and yours comes back in this format.</p>
     </div>
 
-    <div class="scans">
-      <div class="card scan-pane">
-        <div class="scan-hd">
-          <span class="scan-tag">Before</span>
-          <span class="tiny muted">22 January 2026</span>
+    <!-- 2026-12-24: one before/after card (homepage pattern). Each map is one
+         rectangle (Date / Keywords row down) cut from the single old capture;
+         the stats that sat above it are now the pills. -->
+    <article class="ba" data-ba id="map-mamba" style="--ba-ratio:1000/881;--ba-h:520px">
+      <div class="ba-body">
+      <div class="ba-side">
+        <div class="seg" role="tablist" aria-label="Show the map before or after">
+          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
+          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
         </div>
-        <div class="mrow"><span class="mrow-l">Position in market</span><span class="badge">10th</span></div>
-        <div class="mrow"><span class="mrow-l">Market share</span><span class="badge">18.05%</span></div>
-        <div class="mrow"><span class="mrow-l">Top 3 coverage</span><span class="badge">7.69%</span></div>
-        <div class="scan-shot panx" tabindex="0">
-          <img class="shot" src="assets/leadsnap/ls-mamba-BEFORE-2026-01-22.jpg"
-               width="1000" height="1143" loading="lazy" decoding="async"
-               alt="LeadSnap heatmap for Mamba Drainage Services, keyword drainage vancouver, 22 January 2026. Average rank 15.83 placing 10th, market share 18.05%, top 3 coverage 7.69%, on a 13 by 13 grid of 169 points covering 121.28 square kilometres.">
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="assets/logos/marquee/mamba-drainage.png" alt="" width="121" height="140"></span>
+          <div>
+            <p class="ba-name">Mamba Drainage Services</p>
+            <p class="ba-meta mono">drainage vancouver &middot; 169 points</p>
+          </div>
         </div>
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">10th</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">15.83</b><span class="to" aria-label="to">&rarr;</span><b class="good">3.46</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">7.69%</b><span class="to" aria-label="to">&rarr;</span><b class="good">57.4%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">18.05%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
+        </ul>
+        <p class="ba-when mono">Jan 22 to Apr 4, 2026 &middot; grid 121 then 106 km&sup2;</p>
+        <a class="ba-go" href="case-studies/mamba-drainage.html">Read the Mamba case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-
-      <div class="card scan-pane">
-        <div class="scan-hd">
-          <span class="scan-tag">After</span>
-          <span class="tiny muted">4 April 2026</span>
-        </div>
-        <div class="mrow"><span class="mrow-l">Position in market</span><span class="badge good">1st</span></div>
-        <div class="mrow"><span class="mrow-l">Market share</span><span class="badge good">100.00%</span></div>
-        <div class="mrow"><span class="mrow-l">Top 3 coverage</span><span class="badge good">57.4%</span></div>
-        <div class="scan-shot panx" tabindex="0">
-          <img class="shot" src="assets/leadsnap/ls-mamba-AFTER-2026-04-04.jpg"
-               width="1000" height="1051" loading="lazy" decoding="async"
-               alt="LeadSnap Local Pack heatmap for Mamba Drainage Services, keyword drainage vancouver, 4 April 2026, on a 13 by 13 grid of 169 points covering 105.76 square kilometres. Average rank 3.46 placing 1st, market share 100%, top 3 coverage 57.4%.">
-        </div>
+      <div class="ba-map">
+        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/mamba/map-drainage-vancouver-2026-01-22-10th.jpg" width="1000" height="881" loading="lazy" decoding="async" alt="LeadSnap map for drainage vancouver, Thursday 22 January 2026: most pins over Vancouver red at 20, average rank 15.83, placed 10th">
+        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/mamba/map-drainage-vancouver-localpack-2026-04-04-1st.jpg" width="1000" height="789" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for drainage vancouver, Saturday 4 April 2026: green and yellow pins, average rank 3.46, placed 1st">
       </div>
-    </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -492,17 +473,17 @@
     <div class="rows">
       <div class="row step">
         <div class="step-t"><span class="num">01.</span>You fill out the form</div>
-        <p class="small muted">Name, email, phone, website, company and your Google Maps link.
+        <p class="step-d">Name, email, phone, website, company and your Google Maps link.
           That's the whole form.</p>
       </div>
       <div class="row step">
         <div class="step-t"><span class="num">02.</span>We run the scan</div>
-        <p class="small muted">We run the ranking grid, then check your profile, website and
+        <p class="step-d">We run the ranking grid, then check your profile, website and
           citations against the businesses beating you.</p>
       </div>
       <div class="row step">
         <div class="step-t"><span class="num">03.</span>The video lands in your inbox</div>
-        <p class="small muted">About 3 minutes. Watch it, act on it, or ignore us.</p>
+        <p class="step-d">About 3 minutes. Watch it, act on it, or ignore us.</p>
       </div>
     </div>
   </div>
@@ -527,7 +508,7 @@
       </details>
       <details open>
         <summary>How do I know you can actually get me into the top 3?</summary>
-        <p>We audit your market first and only take it on if we're confident. Local Movers Surrey Ltd went from 10th to 1st on "movers surrey". The maps are on their <a href="case-studies/local-movers.html">case study</a>.</p>
+        <p>We audit your market first and only take it on if we're confident. Local Movers Surrey Ltd went from 11th to 1st on "movers surrey". The maps are on their <a href="case-studies/local-movers.html">case study</a>.</p>
       </details>
       <details open>
         <summary>What do you actually work on?</summary>
@@ -539,7 +520,7 @@
       </details>
       <details open>
         <summary>How long until I actually see results?</summary>
-        <p>Local Movers Surrey Ltd went from 4.44% to 100% market share between Jun 30 and Nov 3 2026. You see the map climb first. Once you're in the top 3 the phone rings, and that's where the return is.</p>
+        <p>Local Movers Surrey Ltd went from 1.18% to 100% market share between Apr 7 and Dec 14 2026. You see the map climb first. Once you're in the top 3 the phone rings, and that's where the return is.</p>
       </details>
       <details open>
         <summary>How much of my time does this require?</summary>
@@ -558,7 +539,7 @@
   <div class="rail">
     <div class="band">
       <div class="band-in">
-        <img src="assets/logos/marquee/rg-mark-dark.png" alt="" style="height:26px;width:auto" width="404" height="260">
+        <div class="band-logo" aria-hidden="true"><img src="assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
         <span class="pill">Get started</span>
         <h2 class="t56">Start getting calls from <em>Google</em>.</h2>
         <p class="muted">Fill out the form and we will record your personalized analysis with the
@@ -603,9 +584,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="case-studies/co-painting.html">Co Painting</a></li>
@@ -666,10 +656,10 @@
   "mainEntity":[
     {"@type":"Question","name":"Is this actually free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No cost, no obligation, no sales pitch. You keep the video and the fix list, and you can run it yourself."}},
     {"@type":"Question","name":"Do I have to get on a call?","acceptedAnswer":{"@type":"Answer","text":"No. The video goes to your inbox. Want to talk after? Book a call. If not, we leave you alone."}},
-    {"@type":"Question","name":"How do I know you can actually get me into the top 3?","acceptedAnswer":{"@type":"Answer","text":"We audit your market first and only take it on if we're confident. Local Movers Surrey Ltd went from 10th to 1st on movers surrey on the same 169 points. The maps are on their case study."}},
+    {"@type":"Question","name":"How do I know you can actually get me into the top 3?","acceptedAnswer":{"@type":"Answer","text":"We audit your market first and only take it on if we're confident. Local Movers Surrey Ltd went from 11th to 1st on \"movers surrey\". The maps are on their case study."}},
     {"@type":"Question","name":"What do you actually work on?","acceptedAnswer":{"@type":"Answer","text":"Three things. Your Google Business Profile gets optimized and posted to. Your website gets the service and area pages it's missing, written off real local research. Your citations get matched across the directories Google reads. Month to month, all on your own accounts."}},
     {"@type":"Question","name":"Will this work for my specific type of business?","acceptedAnswer":{"@type":"Answer","text":"If you're a Canadian local business with a real service area, yes. We've ranked movers, painters, drainage companies and cabinet refinishers. If your market's too competitive, the video says so."}},
-    {"@type":"Question","name":"How long until I actually see results?","acceptedAnswer":{"@type":"Answer","text":"Local Movers Surrey Ltd went from 4.44% to 100% market share between Jun 30 and Nov 3 2026. You see the map climb first. Once you're in the top 3 the phone rings, and that's where the return is."}},
+    {"@type":"Question","name":"How long until I actually see results?","acceptedAnswer":{"@type":"Answer","text":"Local Movers Surrey Ltd went from 1.18% to 100% market share between Apr 7 and Dec 14 2026. You see the map climb first. Once you're in the top 3 the phone rings, and that's where the return is."}},
     {"@type":"Question","name":"How much of my time does this require?","acceptedAnswer":{"@type":"Answer","text":"One onboarding call and access to your Google Business Profile. After that we handle optimization, reviews, posts and citations. You keep running your business."}},
     {"@type":"Question","name":"Who records the video?","acceptedAnswer":{"@type":"Answer","text":"Roham, one business at a time. It's a screen recording of your real profile and grid, not a template with your name dropped in."}}
   ]
@@ -979,5 +969,20 @@
 })();
 </script>
 
+<script>
+/* before/after map toggle (same as the homepage) */
+Array.prototype.forEach.call(document.querySelectorAll("[data-ba]"), function (card) {
+  var tabs = card.querySelectorAll("[data-ba-show]");
+  Array.prototype.forEach.call(tabs, function (t) {
+    t.addEventListener("click", function () {
+      var want = t.getAttribute("data-ba-show");
+      Array.prototype.forEach.call(tabs, function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+      Array.prototype.forEach.call(card.querySelectorAll("[data-ba-state]"), function (img) {
+        img.hidden = img.getAttribute("data-ba-state") !== want;
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

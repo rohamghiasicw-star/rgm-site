@@ -5,72 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../assets/logos/marquee/rg-favicon.png" sizes="any">
 <title>Local Movers Surrey Ltd case study | RG Marketing</title>
-<meta name="description" content="Local Movers Surrey Ltd went from 11th to 1st on movers surrey in the local pack, April to December 2026, on a grid almost five times bigger. Plus 72 calls from Google in November and 73 Google Ads conversions in 30 days.">
+<meta name="description" content="Local Movers Surrey Ltd went from 11th to 1st on movers surrey in the local pack, April to December 2026, on a grid almost five times bigger. Plus 68 Google Ads leads in November and 73 calls from Google in October.">
 <link rel="canonical" href="https://rgresults.ca/case-studies/local-movers">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RG Marketing">
 <meta property="og:title" content="Local Movers Surrey Ltd case study">
-<meta property="og:description" content="Movers surrey in the local pack: 11th in April, 1st in December 2026. 72 calls from Google in November.">
+<meta property="og:description" content="Movers surrey in the local pack: 11th in April, 1st in December 2026. 68 Google Ads leads in November, 73 calls from Google in October.">
 <meta property="og:url" content="https://rgresults.ca/case-studies/local-movers">
-<meta property="og:image" content="https://rgresults.ca/assets/leadsnap/ls-local-movers-AFTER-2026-12-03.jpg">
+<meta property="og:image" content="https://rgresults.ca/assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-12-14-1st.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="../assets/site.css?v=2026-12-24">
 
 <style>
-/* ---- page-local only. Everything else comes from ../assets/site.css ---- */
+/* ---- page-local only. Tokens and every shared component (.strip, .proof,
+   .gbp, .ba, .rc, .quote, .band, footer) come from ../assets/site.css ---- */
 
-/* ---- centred CMS detail hero (COMPONENTS 4d / 13b.1) ---- */
-/* The client's artwork is pale gold on transparent (mean ink luminance 189/255),
-   so it disappears on the white card surface the rest of the site uses for tiles.
-   It gets the ink tile instead, which is also how the client's own brand runs it.
-   Black is already a system surface here: it is the fill of every button. */
-.logotile{display:inline-flex;align-items:center;justify-content:center;
-  background:var(--ink);border:0;border-radius:16px;padding:22px 30px}
-.logotile img{height:56px;width:auto;display:block}
-.metaline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+/* hero: chips, name, one-line result, then the stat strip at full rail */
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cshero .strip{justify-self:stretch;width:100%;margin-top:12px}
 
-/* ---- 3-cell details strip (COMPONENTS 13b.2) ---- */
-.details{display:grid;grid-template-columns:repeat(3,1fr);
-  border:0;border-radius:12px;background:var(--card);overflow:hidden}
-.details>div{padding:22px 24px}
-.details>div+div{border-left:1px solid var(--ink-10)}
-.details dt{font-size:14px;color:var(--ink-48);margin:0 0 7px}
-.details dd{margin:0;font-size:16px;font-weight:500;line-height:1.45;letter-spacing:-.04em}
+/* proof sections read left */
+.proofs{display:grid;gap:var(--gutter)}
+.proofs>.head-l{margin-bottom:calc(var(--head-end) - var(--gutter))}
+.head-l .lede{margin:0}
 
-/* ---- labelled content block (COMPONENTS 13b.3) ---- */
-.prose{max-width:64ch;display:grid;gap:16px}
-.prose p{color:var(--ink-56);font-size:18px;letter-spacing:-.05em}
-.prose p strong{color:var(--ink);font-weight:500}
+/* before/after with both maps showing (.ba-both in site.css) */
+.ba-who{display:flex;align-items:center;gap:12px}
+.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:var(--ink);
+  display:grid;place-items:center;overflow:hidden}
+.ba-mk img{max-width:36px;max-height:30px;width:auto;height:auto;display:block}
+.ba-both .ba-body{gap:16px}
+.ba-both .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
+.ba-both .ba-stats{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.ba-both .ba-tag{margin-bottom:10px}
 
-/* ---- 3-up stats row, value + label + caption (COMPONENTS 8) ---- */
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);
-  margin-top:var(--head-end)}
-.stat{background:var(--card);border:0;border-radius:12px;padding:28px 24px;
-  display:grid;gap:8px;justify-items:center;align-content:start;text-align:center}
-.stat-v{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;
-  font-size:clamp(28px,3.2vw,40px);font-weight:500;line-height:1.1;letter-spacing:-.06em;
-  font-variant-numeric:tabular-nums}
-.stat-sfx{font-size:16px;font-weight:500;color:var(--ink-36);letter-spacing:-.04em}
-.stat-l{font-size:16px;font-weight:500;letter-spacing:-.04em}
-.stat-c{font-size:14px;color:var(--ink-48);line-height:1.4;max-width:28ch;text-wrap:balance}
+/* what we changed */
+.did{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.did .row{background:var(--card);display:flex;gap:14px;align-items:baseline;text-align:left}
+.did .row p{margin:0;color:var(--body)}
+.did .num{font-family:var(--mono);font-size:12px;color:var(--accent-ink);flex:none}
 
-.band-in img{height:30px;width:auto}
+.quote-wrap{padding-top:0}
+.quote-wrap .quote{--mi:auto;margin-inline:auto}
+.foot .btn-wa-sm{white-space:nowrap;padding:12px 18px}
+@media (max-width:700px){.ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio))}}
+.band-logo img[src*="white"]{filter:none}
+/* footer: six columns now that Services sits in it (site.css sizes five) */
+@media (min-width:1041px){
+  .foot{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.2fr);gap:48px 20px}
+}
+.foot-cs{padding-top:0}
+
+/* desktop: each map's column is sized by its own shape, so both wells end at the
+   same height with no grey band; phones stack them at their own ratio */
+@media (min-width:701px){
+  .ba-both .ba-maps{grid-template-columns:var(--cols,repeat(2,minmax(0,1fr)))}
+  .ba-both .ba-maps figure{display:flex;flex-direction:column}
+  .ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio));flex:1 1 auto}
+}
+/* four pills in a row: label on top, values under it, so nothing wraps */
+@media (min-width:701px){.ba-both .ba-stats:has(>.ps:nth-child(4)) .ps{flex-direction:column;align-items:flex-start;gap:10px}}
+.ps-v b.mid{background:var(--faint)}
+/* movers surrey pair: the wide April map and the pills share the left column,
+   the tall December map takes the right, so neither well carries a grey band */
+.ba-split .ba-body{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;grid-template-areas:"b a" "s a";align-items:start;column-gap:16px;row-gap:16px}
+.ba-split .ba-fig-b{grid-area:b;margin:0}
+.ba-split .ba-fig-a{grid-area:a;margin:0}
+.ba-split .ba-stats{grid-area:s;grid-template-columns:repeat(2,minmax(0,1fr));align-self:start}
+.ba-split .ba-map{aspect-ratio:var(--own);height:auto}
+.ba-split .ba-stats .ps{flex-direction:column;align-items:flex-start;gap:10px}
+@media (max-width:700px){
+  .ba-split .ba-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"b" "a" "s"}
+  .ba-split .ba-stats{grid-template-columns:minmax(0,1fr)}
+  .ba-split .ba-stats .ps{flex-direction:row;align-items:center}
+}
+.ba-both .ba-tag{align-self:flex-start}
+/* one map, Amsterdam layout: who + pills left, the map right */
+.ba-single .ba-body{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:32px;align-items:center}
+.ba-single .ba-side{display:grid;gap:16px;align-content:center}
+.ba-single .ba-bar{margin:0}
+.ba-single .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
+.ba-single .proof-open{justify-self:start}
+/* GBP head on phones: number on top, words under it */
+@media (max-width:700px){
+  .gbp-head{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (max-width:880px){
+  .ba-single .ba-body{grid-template-columns:minmax(0,1fr);gap:16px}
+}
 
 @media (max-width:880px){
-  .details,.stats-row{grid-template-columns:minmax(0,1fr)}
-  .details>div+div{border-left:0;border-top:1px solid var(--ink-10)}
-  .stats-row{margin-top:48px}
+  .did{grid-template-columns:minmax(0,1fr)}
+  .ba-both .ba-stats{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:460px){
-  .logotile{padding:16px 22px}
-  .logotile img{height:40px}
-}
+
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
 </head>
@@ -98,241 +132,273 @@
   </div>
 
   <!-- ============ 2. HERO ============ -->
+  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/local-movers.md (Wed 23 Dec 2026).
+       No December number, no "still climbing", no person named. -->
   <section class="cshero">
     <div class="rail">
-      <div class="logotile">
-        <img src="../assets/logos/marquee/local-movers.png"
-             alt="Local Movers Surrey Ltd logo" width="287" height="140">
-      </div>
-      <h1 class="t56">Local Movers Surrey Ltd</h1>
-      <div class="metaline">
+      <div class="tags">
         <span class="pill">Mover</span>
         <span class="pill">Surrey, British Columbia</span>
         <span class="pill">Local SEO and Google Ads</span>
       </div>
+      <h1 class="t56">Local Movers Surrey Ltd</h1>
       <p class="lede">Movers surrey in the local pack: 11th in April 2026, 1st by December.</p>
+      <div class="strip">
+        <a class="kpi" href="#ads">
+          <span class="kpi-top"><span class="kpi-t">Google Ads leads</span><span class="mono">Nov 2026</span></span>
+          <span class="kpi-n">68</span>
+          <span class="kpi-s">Up from 13 in May</span>
+        </a>
+        <a class="kpi" href="#calls">
+          <span class="kpi-top"><span class="kpi-t">Calls from Google</span><span class="mono">Oct 2026</span></span>
+          <span class="kpi-n">73</span>
+          <span class="kpi-s">The best month on the profile</span>
+        </a>
+        <a class="kpi" href="#map">
+          <span class="kpi-top"><span class="kpi-t">Local Pack place</span><span class="mono">Apr to Dec 2026</span></span>
+          <span class="kpi-n"><span class="was">11th</span><span class="to" aria-label="to">&rarr;</span><span class="now">1st</span></span>
+          <span class="kpi-s">movers surrey</span>
+        </a>
+        <a class="kpi" href="#calls">
+          <span class="kpi-top"><span class="kpi-t">Profile interactions</span><span class="mono">Nov 2026</span></span>
+          <span class="kpi-n">267</span>
+          <span class="kpi-s">The best month on the profile</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 3. THE RESULT: first scan against newest scan ============ -->
-  <!-- Rewritten 2026-12-03 per seo-board/proof-refresh-2026-12-03/local-movers.md.
-       BEFORE: Loom 3330a24c "Initial Benchmark and Strategy for Improving Search Rankings",
-       frame 0m15s, LeadSnap heatmap #999660, 7 Apr 2026, Local Pack, movers surrey,
-       12.76 / 11th, Top 3% 1.18%, Market Share 1.18%, 98.59 km2, 13x13, 814 m.
-       Cropped to stats, grid, date/keyword row and map: phone, CPC and face cam cut.
-       AFTER: LeadSnap #1631114, 3 Dec 2026 2:33 pm, Local Pack, movers surrey,
-       2.37 / 1st, Top 3% 87.57%, Market Share 100%, 465.68 km2, 13x13, 1000 m.
-       Phone and CPC cut. Different grid sizes, said above the pair.
-       Calls Apr 20 / Nov 72 and website clicks Apr 25 / Nov 124: GBP Performance API,
-       read only, pulled 2026-12-03. Nov 72 and Nov 124 also on screen in the GBP
-       Performance crops captured 2026-12-03 (Jul to Nov 2026). April 20 calls on screen
-       in Loom 2a2c2e2b frame 0m48s (Dec 2025 to May 2026 Calls tab).
-       Section 4 refreshed 2026-12-03 from seo-board/proof-refresh-2026-12-03/fresh/local-movers/:
-       GBP calls 289 / interactions 1,008 / website clicks 394, Jul to Nov 2026.
-       Ads account 935-967-8835: 73 conversions Nov 3 to Dec 2 (up 31), 197 all time
-       Feb 17 to Dec 3. GSC localmoversbc.ca 638 vs 398 clicks, last 3 months vs previous.
-       No money, phone or email in any crop. Broad keyword card:
-       LeadSnap #1631116, 3 Dec 2026, keyword movers, CPC cut. -->
-  <section>
-    <div class="rail">
-
-      <div class="head mid">
-        <span class="pill">The result</span>
-        <h2 class="t40">From 11th to 1st on <em>movers surrey</em></h2>
-        <p class="muted">Local pack both times. April scanned 98.59 km², December scanned 465.68 km², almost five times the area.</p>
+  <!-- ============ 3. MAP ============ -->
+  <!-- Each map is ONE rectangle of LeadSnap's map panel (Style / Date / Keywords row
+       down to the map), cut from one raw capture: #999660 (Tue 7 Apr 2026, Loom frame)
+       and #1662586 (Mon 14 Dec 2026, scans-2026-12-14-all/ls-img/35-...png).
+       "movers" card: #1662588, same box out of 37-...png. Pills from the client file. -->
+  <section id="map">
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">LeadSnap &middot; Local Pack</p>
+        <h2 class="t40">From 11th to 1st on movers surrey</h2>
+        <p class="lede">Local pack both times. April scanned 98.59 km², December scanned 465.68 km², almost five times the area.</p>
       </div>
-
-      <div class="block">
-        <p class="pill lbl">Before</p>
-        <h3 class="t26">Placed <em>11th</em>, average rank 12.76</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-local-movers-BEFORE-2026-04-07.jpg"
-             alt="LeadSnap Local Pack heatmap for Local Movers Ltd, keyword movers surrey, 7 April 2026. Average rank 12.76 placing 11th, top 3 at 1.18%, market share 1.18%, on a 13 by 13 grid over 98.59 km². The west half of the grid runs red."
-             width="1000" height="978" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <p class="pill lbl">After</p>
-        <h3 class="t26">Placed <em>1st</em>, average rank 2.37</h3>
-      </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/leadsnap/ls-local-movers-AFTER-2026-12-03.jpg"
-             alt="LeadSnap Local Pack heatmap for Local Movers Surrey Ltd, keyword movers surrey, 3 December 2026. Average rank 2.37 placing 1st, top 3 at 87.57%, market share 100%, on a 13 by 13 grid over 465.68 km². Green across most of Surrey."
-             width="1000" height="1151" decoding="async">
-      </div>
-
-      <div class="stats-row">
-        <div class="stat">
-          <p class="stat-v">100<span class="stat-sfx">%</span></p>
-          <h3 class="stat-l">Market share in December</h3>
-          <p class="stat-c">Up from 1.18% in April.</p>
+    <article class="ba ba-both ba-split" id="map-movers-surrey">
+      <header class="ba-bar">
+        <div class="ba-who">
+          <span class="ba-mk" aria-hidden="true"><img src="../assets/logos/marquee/local-movers.png" alt="" width="287" height="140"></span>
+          <div>
+            <p class="ba-name">Local Movers Surrey Ltd</p>
+            <p class="ba-meta mono">movers surrey &middot; Local Pack &middot; Apr 7 to Dec 14, 2026 &middot; grid 99 to 466 km&sup2;</p>
+          </div>
         </div>
-        <div class="stat">
-          <p class="stat-v">72</p>
-          <h3 class="stat-l">Calls from Google in November</h3>
-          <p class="stat-c">Up from 20 in April.</p>
+      </header>
+      <div class="ba-body">
+                <figure class="ba-fig-b">
+          <span class="ba-tag">Before &middot; Apr 7, 2026</span>
+          <div class="ba-map" style="--ba-ratio:682/908;--own:1000/756">
+            <img src="../assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-04-07-11th.jpg" width="1000" height="756" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers surrey, Tuesday 7 April 2026: mostly red and orange pins, average rank 12.76, placed 11th">
+          </div>
+        </figure>
+        <figure class="ba-fig-a">
+          <span class="ba-tag good">After &middot; Dec 14, 2026</span>
+          <div class="ba-map" style="--ba-ratio:682/908;--own:682/908">
+            <img src="../assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-12-14-1st.jpg" width="682" height="908" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers surrey, Monday 14 December 2026, on a wider grid from Burnaby to White Rock: mostly green pins, average rank 2.08, placed 1st">
+          </div>
+        </figure>
+        
+        <ul class="ba-stats">
+          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">11th</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
+          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">12.76</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.08</b></span></li>
+          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">1.18%</b><span class="to" aria-label="to">&rarr;</span><b class="good">84.02%</b></span></li>
+          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">1.18%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="ba ba-single" id="map-movers">
+      <div class="ba-body">
+        <div class="ba-side">
+          <header class="ba-bar">
+            <div class="ba-who">
+              <span class="ba-mk" aria-hidden="true"><img src="../assets/logos/marquee/local-movers.png" alt="" width="287" height="140"></span>
+              <div>
+                <p class="ba-name">Local Movers Surrey Ltd</p>
+                <p class="ba-meta mono">movers &middot; Local Pack &middot; Mon 14 Dec 2026 &middot; same grid</p>
+              </div>
+            </div>
+          </header>
+          <ul class="ba-stats">
+            <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="good">1st</b></span></li>
+            <li class="ps"><span class="ps-l">Average rank, Dec 3 to Dec 14</span><span class="ps-v"><b class="mid">6.24</b><span class="to" aria-label="to">&rarr;</span><b class="good">5.96</b></span></li>
+            <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="good">44.38%</b></span></li>
+            <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="good">100%</b></span></li>
+          </ul>
+          <a class="proof-open" href="../assets/proof/2026-12/local-movers/map-movers-localpack-2026-12-14-1st.jpg" target="_blank" rel="noopener">Open the map full size</a>
         </div>
-        <div class="stat">
-          <p class="stat-v">124</p>
-          <h3 class="stat-l">Website clicks from Google</h3>
-          <p class="stat-c">November, up from 25 in April.</p>
+        <div class="ba-map" style="--ba-ratio:682/908">
+          <img src="../assets/proof/2026-12/local-movers/map-movers-localpack-2026-12-14-1st.jpg" width="682" height="908" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for the keyword movers, Monday 14 December 2026, 13 by 13 grid over 465.68 km²: mostly green and yellow across Surrey, average rank 5.96, placed 1st">
         </div>
       </div>
-
+    </article>
     </div>
   </section>
 
-  <!-- ============ 4. MORE FROM GOOGLE ============ -->
-  <section>
-    <div class="rail">
+  <!-- ============ 4. GOOGLE ADS ============ -->
+  <!-- Ads account campaign table split by month, Mar to Nov 2026 (ends at November,
+       so no December number). No money in frame; the Budget column is empty. -->
+  <section id="ads">
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">Google Ads</p>
+        <h2 class="t40">68 leads in one month</h2>
+        <p class="lede">The ads went live at the end of April. November was the best month so far.</p>
+      </div>
+    <figure class="proof" id="ads-proof">
+      <header class="proof-bar">
+        <span class="proof-src"><i class="dot dot-ads" aria-hidden="true"></i>Google Ads<span class="proof-who">Local Movers Surrey Ltd</span></span>
+        <span class="proof-when mono">Mar to Nov 2026, by month</span>
+      </header>
+      <div class="proof-kpis">
+        <div class="pk"><span class="pk-n">68</span><span class="pk-l">leads in November 2026</span></div>
+        <div class="pk"><span class="pk-n">18.13%</span><span class="pk-l">conversion rate in November, from 2.44% in April</span></div>
+        <div class="pk"><span class="pk-n">13<span class="to">&rarr;</span><span class="now">68</span></span><span class="pk-l">leads a month, May to November</span></div>
+      </div>
+      <div class="proof-shot panx pan-1100" data-pan-end tabindex="0" role="region" aria-label="Google Ads campaign table, scroll sideways">
+        <img src="../assets/proof/2026-12/local-movers/lm-ads-monthly-conversions-2026-nov68.jpg" width="1568" height="622" loading="lazy" decoding="async" alt="Google Ads campaign table for Local Movers Surrey Ltd split by month, March to November 2026, with 68 conversions in November at an 18.13% conversion rate">
+      </div>
+      <div class="proof-foot">
+      <span class="proof-swipe mono">Swipe to see it all</span>
+        <a class="proof-open" href="../assets/proof/2026-12/local-movers/lm-ads-monthly-conversions-2026-nov68.jpg" target="_blank" rel="noopener">Open full size</a>
+      </div>
+    </figure>
+    </div>
+  </section>
 
-      <div class="head mid">
-        <span class="pill">More from Google</span>
+  <!-- ============ 5. GOOGLE BUSINESS PROFILE + SEARCH CONSOLE ============ -->
+  <!-- GBP Performance captures, Jul to Nov 2026, each with the tooltip on the month
+       the headline names. GSC capture Dec 3, 2026. No phone, money or email in frame. -->
+  <section id="calls">
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">Google Business Profile</p>
         <h2 class="t40">What Google sent <em>back</em></h2>
+        <p class="lede">289 calls from Google, Jul to Nov. Up 2,308.3% on the same months of 2025.</p>
       </div>
-
-      <div class="block">
-        <h3 class="t26">289 calls from Google, <em>Jul to Nov</em></h3>
-        <div class="prose">
-          <p>Up 2,308.3% on the same months of 2025. October was the best month at 73.</p>
+      <div class="gbp-grid">
+      <article class="gbp" id="calls-local-movers">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+          <span class="proof-when mono">Jul to Nov 2026</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">73</p>
+          <div class="gbp-l">
+            <p class="gbp-what">calls in October 2026, the best month</p>
+            <p class="gbp-who">Local Movers Surrey Ltd</p>
+          </div>
         </div>
-      </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/local-movers/local-movers-gbp-calls-jul-nov-2026-289.jpg"
-             alt="Google Business Profile Calls tab for Local Movers Surrey Ltd, July to November 2026: 289 calls made from the profile, up 2,308.3% on July to November 2025, with October the best month at 73."
-             width="1235" height="636" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">1,008 profile interactions, <em>Jul to Nov</em></h3>
-        <div class="prose">
-          <p>Up 8,300.0% on the same months of 2025. November was the high at 267.</p>
+        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+          <img src="../assets/gbp/local-movers-calls-2026-jul-nov.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Local Movers Surrey Ltd, calls made from the profile, July to November 2026: 289 calls, up 2,308.3% on the year before, October highlighted at 73">
         </div>
-      </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/local-movers/local-movers-gbp-interactions-jul-nov-2026-1008.jpg"
-             alt="Google Business Profile Performance for Local Movers Surrey Ltd, July to November 2026: 1,008 Business Profile interactions, up 8,300.0% on July to November 2025, climbing to 267 in November."
-             width="1235" height="636" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">394 website clicks from Google, <em>Jul to Nov</em></h3>
-        <div class="prose">
-          <p>124 in November, up from 48 in July.</p>
+      </article>
+      <article class="gbp" id="interactions-local-movers">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+          <span class="proof-when mono">Jul to Nov 2026</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">267</p>
+          <div class="gbp-l">
+            <p class="gbp-what">profile interactions in November 2026, the best month</p>
+            <p class="gbp-who">1,008 from July to November, up 8,300.0%</p>
+          </div>
         </div>
-      </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/local-movers/local-movers-gbp-website-clicks-jul-nov-2026-394.jpg"
-             alt="Google Business Profile Website clicks tab for Local Movers Surrey Ltd, July to November 2026: 394 website clicks made from the profile, rising every month to 124 in November."
-             width="1235" height="636" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">73 Google Ads conversions in <em>30 days</em></h3>
-        <div class="prose">
-          <p>Nov 3 to Dec 2, up 31 on the 30 days before.</p>
+        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+          <img src="../assets/gbp/local-movers-interactions-2026-jul-nov.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Local Movers Surrey Ltd, July to November 2026: 1,008 Business Profile interactions, up 8,300.0% on the year before, November highlighted at 267">
         </div>
-      </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/local-movers/local-movers-ads-73-conversions-nov3-dec2-2026.jpg"
-             alt="Google Ads campaigns view for Local Movers Surrey Ltd, last 30 days, Nov 3 to Dec 2, 2026: 6,804 impressions, up 2,540, 73 conversions, up 31, and a 19.31% conversion rate, mostly quote form submits plus calls from ads."
-             width="1200" height="439" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">197 Google Ads conversions, <em>Feb 17 to Dec 3</em></h3>
-        <div class="prose">
-          <p>Calls from ads all year, then quote forms took off in late October.</p>
+      </article>
+      <article class="gbp" id="clicks-local-movers">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
+          <span class="proof-when mono">Jul to Nov 2026</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">124</p>
+          <div class="gbp-l">
+            <p class="gbp-what">website clicks in November 2026, up from 25 in April</p>
+            <p class="gbp-who">394 from July to November</p>
+          </div>
         </div>
-      </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/local-movers/local-movers-ads-197-conversions-feb17-dec3-2026.jpg"
-             alt="Google Ads campaigns view for Local Movers Surrey Ltd, all time, Feb 17 to Dec 3, 2026: 29,262 impressions and 197 conversions, split into calls from ads through the year and quote form submits from late October."
-             width="1200" height="439" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">638 clicks from Google search, <em>last 3 months</em></h3>
-        <div class="prose">
-          <p>Up from 398 the 3 months before. Average position 25.7, from 28.4.</p>
+        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
+          <img src="../assets/cs/local-movers/local-movers-gbp-website-clicks-jul-nov-2026-394.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Website clicks tab for Local Movers Surrey Ltd, July to November 2026: 394 website clicks made from the profile, November highlighted at 124">
         </div>
-      </div>
-
-      <div class="shot-box">
-        <img class="shot" src="../assets/cs/local-movers/local-movers-gsc-638-clicks-3mo-vs-398-2026-12-03.jpg"
-             alt="Google Search Console for localmoversbc.ca, web search, last 3 months against the previous 3 months: 638 clicks against 398, 125K impressions against 89K, average position 25.7 against 28.4."
-             width="1200" height="623" loading="lazy" decoding="async">
-      </div>
-
-      <div class="block" style="margin-top:var(--boundary)">
-        <h3 class="t26">Placed <em>1st</em>, average rank 6.24</h3>
-        <div class="prose">
-          <p>The broad keyword movers, local pack, same grid, 3 December.</p>
+      </article>
+      <article class="gbp" id="gsc-local-movers">
+        <header class="proof-bar">
+          <span class="proof-src"><i class="dot dot-gsc" aria-hidden="true"></i>Search Console</span>
+          <span class="proof-when mono">Dec 3, 2026: last 3 months vs the 3 before</span>
+        </header>
+        <div class="gbp-head">
+          <p class="gbp-n">638</p>
+          <div class="gbp-l">
+            <p class="gbp-what">clicks from Google search in the last 3 months</p>
+            <p class="gbp-who">Up from 398 the 3 months before</p>
+          </div>
         </div>
+        <div class="proof-shot panx pan-720" tabindex="0" role="region" aria-label="Search Console chart, scroll sideways">
+          <img src="../assets/cs/local-movers/local-movers-gsc-638-clicks-3mo-vs-398-2026-12-03.jpg" width="1200" height="623" loading="lazy" decoding="async" alt="Google Search Console for localmoversbc.ca, web search, last 3 months against the previous 3 months: 638 clicks against 398 and 125K impressions against 89K">
+        </div>
+      </article>
       </div>
-
-      <div class="shot-box panx" tabindex="0">
-        <img class="shot" src="../assets/cs/local-movers/ls-local-movers-movers-1st-2026-12-03.jpg"
-             alt="LeadSnap heatmap for Local Movers Surrey Ltd, keyword movers, 3 December 2026. Average rank 6.24 placing 1st, top 3 at 42.01%, market share 100%, on a 13 by 13 grid over 465.68 km²."
-             width="1000" height="1151" loading="lazy" decoding="async">
-      </div>
-
     </div>
   </section>
 
-  <!-- ============ 5. WHAT WE DID ============ -->
+  <!-- ============ 6. WHAT WE DID ============ -->
   <section>
-    <div class="rail">
-
-      <div class="block">
-        <p class="pill lbl">What we did</p>
+    <div class="rail proofs">
+      <div class="head-l">
+        <p class="mono acc">What we did</p>
         <h2 class="t40">The profile and <em>the site</em></h2>
-        <div class="prose">
-          <p>In April the Google profile had no website linked. Now it does.</p>
-          <p>We've posted to the Google Business Profile since June.</p>
-          <p>Neighbourhood pages are written from real local research.</p>
-          <p>Service and area pages link in one clean silo.</p>
-          <p>Ads are judged on calls instead of clicks.</p>
-        </div>
       </div>
-
+      <ul class="did">
+        <li class="row"><span class="num">01</span><p>In April the Google profile had no website linked. Now it does.</p></li>
+        <li class="row"><span class="num">02</span><p>We've posted to the Google Business Profile since June.</p></li>
+        <li class="row"><span class="num">03</span><p>Neighbourhood pages are written from real local research.</p></li>
+        <li class="row"><span class="num">04</span><p>Service and area pages link in one clean silo.</p></li>
+        <li class="row"><span class="num">05</span><p>Ads are judged on calls instead of clicks.</p></li>
+      </ul>
     </div>
-    <!-- back to the index. One markup for one job on all seven case studies.
-         It lives INSIDE the last content section, not between two sections:
-         as a bare top-level rail it made that one boundary 176px against the
-         page's 112 (VISUAL-QA root cause 6). Attached, it reads --stack under
-         its own section and the section's own --sect still pays half of the
-         112 into the CTA band. -->
+  </section>
+
+  <!-- ============ 7. QUOTE ============ -->
+  <!-- WhatsApp group "Local Movers X RG Marketing", Thu 23 Jul 2026, 11:58 am Pacific.
+       Exact words, trailing emoji dropped. No name (the group doesn't show the sender). -->
+  <section class="quote-wrap">
+    <div class="rail">
+      <figure class="quote">
+        <blockquote><p>That's good, this month we noticed a lot of quality leads coming in</p></blockquote>
+        <figcaption><span class="quote-who">The owner</span><span class="quote-role">Local Movers Surrey Ltd</span></figcaption>
+      </figure>
+    </div>
     <div class="rail csbar">
       <a href="../case-studies.html">&#8592; Back to all case studies</a>
     </div>
   </section>
 
-  <!-- ============ 7. CTA BAND (shared) ============ -->
+  <!-- ============ CTA BAND (shared) ============ -->
   <section>
     <div class="rail">
       <div class="band">
         <div class="band-in">
-          <img src="../assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260">
+          <div class="band-logo" aria-hidden="true"><img src="../assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
           <span class="pill">Get started</span>
           <h2 class="t56">Stop being invisible on <em>Google</em></h2>
           <p class="muted">Send us your business. You get back a free three minute video: where you sit on your own local map, and what is holding the position down.</p>
           <div class="band-btns">
-            <a class="btn" href="../free-analysis.html">Get my free analysis</a>
+            <a class="btn" href="../free-analysis.html">Get my free analysis <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="btn btn-wa" href="https://wa.me/19022790345" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
               <span>WhatsApp us</span><span class="wa-num">902 279 0345</span>
             </a>
           </div>
-          <p class="small muted">One business per category per service area. No long term contract.</p>
+          <p class="band-note">One business per category per service area. No long term contract.</p>
         </div>
       </div>
     </div>
@@ -366,9 +432,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="../google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="../case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="../case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="../case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="../case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="../case-studies/co-painting.html">Co Painting</a></li>
@@ -437,15 +512,15 @@
     {
       "@type": "Article",
       "headline": "Local Movers Surrey Ltd case study",
-      "description": "Local Movers Surrey Ltd, movers surrey in the local pack: 11th on average rank 12.76 on 7 April 2026 over 98.59 km², 1st on average rank 2.37 on 3 December 2026 over 465.68 km². 72 calls from Google in November, up from 20 in April. 289 calls from Google Jul to Nov 2026. 73 Google Ads conversions Nov 3 to Dec 2, 197 Feb 17 to Dec 3. 638 Google search clicks in the last 3 months, up from 398.",
+      "description": "Local Movers Surrey Ltd, movers surrey in the local pack: 11th on average rank 12.76 on 7 April 2026 over 98.59 km², 1st on average rank 2.08 on 14 December 2026 over 465.68 km². Movers, local pack, 14 December 2026: 1st on average rank 5.96. 68 Google Ads leads in November 2026, up from 13 in May, at an 18.13% conversion rate. 289 calls from Google Jul to Nov 2026, 73 in October. 267 profile interactions in November. 638 Google search clicks in the last 3 months, up from 398.",
       "image": [
-        "https://rgresults.ca/assets/leadsnap/ls-local-movers-BEFORE-2026-04-07.jpg",
-        "https://rgresults.ca/assets/leadsnap/ls-local-movers-AFTER-2026-12-03.jpg",
-        "https://rgresults.ca/assets/cs/local-movers/local-movers-gbp-calls-jul-nov-2026-289.jpg",
-        "https://rgresults.ca/assets/cs/local-movers/local-movers-ads-73-conversions-nov3-dec2-2026.jpg"
+        "https://rgresults.ca/assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-04-07-11th.jpg",
+        "https://rgresults.ca/assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-12-14-1st.jpg",
+        "https://rgresults.ca/assets/proof/2026-12/local-movers/lm-ads-monthly-conversions-2026-nov68.jpg",
+        "https://rgresults.ca/assets/gbp/local-movers-calls-2026-jul-nov.jpg"
       ],
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage": "https://rgresults.ca/case-studies/local-movers",
       "author": {"@type":"Organization","name":"RG Marketing","url":"https://rgresults.ca"},
       "publisher": {"@type":"Organization","name":"RG Marketing","url":"https://rgresults.ca"},
@@ -464,6 +539,16 @@
   "use strict";
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
+  /* wide screenshots on a phone open on their right edge, where the
+     highlighted month and the numbers sit. No-op when the image fits. */
+  function panToEnd() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end]"), function (el) {
+      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = el.scrollWidth; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end] img"), function (img) {
+    if (img.complete) { panToEnd(); } else { img.addEventListener("load", panToEnd); }
+  });
 })();
 </script>
 

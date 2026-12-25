@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2026-11-03">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-24">
 <style>
 /* page-specific only. everything else comes from assets/site.css */
 .hero .lede{max-width:56ch}
@@ -81,6 +81,17 @@
      (scrollWidth 366 against clientWidth 352). */
   .letter .wm{width:130px;height:auto;right:14px;top:14px}
 }
+
+/* 2026-12-24 visual pass: footer gets a sixth column (Services) */
+@media (min-width:1041px){.foot{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) minmax(0,1.2fr)}}
+.band-logo img[src*="white"]{filter:none}
+.letter{border:1px solid var(--line);border-radius:var(--r-card)}
+/* 2026-12-24 review: the letter reads as one centred column with the
+   signature card under it, instead of a short card floating beside it over
+   300px of empty right column. The 6% watermark sat under the first lines
+   of text and muddied them, so it is off. */
+.letter-wrap{grid-template-columns:minmax(0,1fr);max-width:820px;margin-inline:auto;gap:16px}
+.letter .wm{display:none}
 </style>
 <script src="assets/track.js?v=2026-09-17b"></script>
 <script src="assets/ui.js?v=2026-10-06" defer></script>
@@ -437,7 +448,7 @@
     <div class="rail">
       <div class="band">
         <div class="band-in">
-          <img src="assets/logos/marquee/rg-mark-dark.png" alt="" width="404" height="260" style="height:30px;width:auto">
+          <div class="band-logo" aria-hidden="true"><img src="assets/logos/marquee/rg-mark-white.png" alt="" width="404" height="260"></div>
           <span class="pill">Get started</span>
           <h2 class="t56">Get Your <em>Free</em> Analysis.</h2>
           <p class="muted">If this sounds like what your business needs, let's talk. I'll audit your
@@ -483,9 +494,18 @@
       </div>
 
       <div class="foot-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="seo-for-movers.html">SEO for movers</a></li>
+          <li><a href="google-business-profile-optimization.html">Google Business Profile optimization</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h3>Case studies</h3>
         <ul>
           <li><a href="case-studies/local-movers.html">Local Movers Surrey Ltd</a></li>
+          <li><a href="case-studies/sharon-babaeva.html">Sharon Babaeva</a></li>
           <li><a href="case-studies/toronto-restoration.html">Toronto Restoration Services</a></li>
           <li><a href="case-studies/ld-movers.html">LD Movers</a></li>
           <li><a href="case-studies/co-painting.html">Co Painting</a></li>
