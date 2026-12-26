@@ -1,0 +1,107 @@
+/* story.css: client story pages, written for business owners.
+   One search, the map before, the map after, then what it brought in. */
+.story{--g:#1f8a3f;--g-soft:#dff3e4;--r:#c22a22;--r-soft:#fbe3e0;--blue:#0a6cff;--pad:clamp(18px,3.4vw,44px)}
+.story section{text-align:left;--jc:normal;--mi:0}
+.story .st{padding-block:clamp(44px,6.5vw,88px) 0}
+.story h1,.story h2{text-wrap:balance;letter-spacing:-.045em}
+.st-h1{font-size:clamp(40px,7.2vw,88px);line-height:.98;max-width:13ch;margin:0}
+.st-h1 .r{color:var(--r)}.st-h1 .g{color:var(--g)}
+.st-lede{font-size:clamp(18px,1.9vw,22px);line-height:1.5;color:var(--body);max-width:40ch;margin:clamp(16px,2vw,24px) 0 0;letter-spacing:-.015em;text-wrap:pretty}
+.story .st-lede,.story .st-p{margin-inline:0;text-align:left}
+.st-h2{font-size:clamp(30px,4.4vw,54px);line-height:1.04;max-width:17ch;margin:0}
+.st-p{font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:var(--body);max-width:46ch;margin:18px 0 0;text-wrap:pretty}
+
+/* the search, drawn as the thing people actually type into */
+.sbar{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line-2);border-radius:999px;
+  padding:clamp(13px,1.5vw,18px) clamp(18px,2vw,26px);color:var(--ink);font-size:clamp(18px,2.1vw,26px);line-height:1.25;letter-spacing:-.025em;
+  box-shadow:0 1px 2px rgba(11,11,10,.05),0 18px 34px -24px rgba(11,11,10,.35);min-width:0}
+.sbar svg{width:1.05em;height:1.05em;flex:none;color:var(--blue)}
+.sbar span{min-width:0}
+
+/* the stage: search on top, before and after under it */
+.stage{margin-top:clamp(28px,4vw,52px);background:#fff;border-radius:clamp(22px,2.6vw,34px);padding:clamp(14px,2.2vw,28px);
+  box-shadow:0 1px 2px rgba(11,11,10,.05),0 60px 90px -60px rgba(11,11,10,.35)}
+.stage-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:clamp(4px,.8vw,10px) clamp(4px,.8vw,10px) clamp(18px,2vw,26px)}
+.stage-top p{margin:0;font-size:clamp(16px,1.4vw,18px);color:var(--muted);letter-spacing:-.015em}
+.stage-top .sbar{flex:0 1 auto;box-shadow:none;background:#f6f7f9;border-color:transparent}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.duo figure,.solo{margin:0;border-radius:clamp(14px,1.6vw,20px);overflow:hidden;background:var(--r-soft)}
+.duo figure.is-after,.solo{background:var(--g-soft)}
+.duo figcaption,.solo figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:clamp(14px,1.6vw,22px) clamp(16px,1.8vw,24px) clamp(10px,1.2vw,16px);color:var(--r)}
+.duo .is-after figcaption,.solo figcaption{color:#156b30}
+.place{font-size:clamp(44px,6.4vw,84px);line-height:.9;letter-spacing:-.06em;font-weight:500;font-variant-numeric:tabular-nums}
+.when{font-size:clamp(15px,1.3vw,17px);letter-spacing:-.01em;text-align:right;line-height:1.3}
+.duo img,.solo img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,674/740);object-fit:cover;object-position:var(--pos,50% 50%)}
+.stage-note{margin:0;padding:clamp(18px,2vw,26px) clamp(4px,.8vw,10px) clamp(4px,.6vw,8px);font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:var(--body);max-width:62ch;text-wrap:pretty}
+
+/* split: words one side, picture the other */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split.wide-r{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+
+/* who shows up first, drawn as a Google list */
+.rank{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;max-width:480px}
+.rank li{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border-radius:18px;padding:16px 20px;background:rgba(255,255,255,.55);color:var(--muted);font-size:17px;letter-spacing:-.02em}
+.rank li:first-child{background:#fff;color:var(--ink);padding-block:22px;font-size:20px;box-shadow:0 1px 2px rgba(11,11,10,.05),0 30px 50px -34px rgba(11,11,10,.5)}
+.rank b{font-weight:500;font-size:1.35em;letter-spacing:-.04em;min-width:1.1ch;color:inherit}
+.rank li:first-child b{color:var(--g)}
+.rank em{font-family:inherit;font-style:normal;font-weight:400;font-size:16px;white-space:nowrap;letter-spacing:-.01em}
+
+.shot{margin:0;border-radius:clamp(14px,1.6vw,20px);overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(11,11,10,.06),0 40px 70px -46px rgba(11,11,10,.45)}
+.shot img{display:block;width:100%;height:auto}
+
+/* what it brought in, month by month: calls or leads */
+.mo{margin-top:clamp(28px,4vw,48px);background:#fff;border-radius:clamp(22px,2.6vw,34px);padding:clamp(20px,3vw,40px);
+  box-shadow:0 1px 2px rgba(11,11,10,.05),0 60px 90px -60px rgba(11,11,10,.35)}
+.mo-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mo-big{margin:0;font-size:clamp(76px,12vw,168px);line-height:.82;letter-spacing:-.07em;font-weight:500;color:var(--g);font-variant-numeric:tabular-nums}
+.mo-say{margin:0 0 .2em;font-size:clamp(18px,2vw,24px);line-height:1.3;letter-spacing:-.025em;color:var(--ink);max-width:22ch}
+.mo-bars{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(4px,.9vw,12px);align-items:end;height:clamp(210px,26vw,320px)}
+.mo-bars li{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;gap:10px;text-align:center;color:var(--muted);font-size:clamp(12px,1.1vw,15px)}
+.mo-bars i{align-self:end;display:block;height:calc(var(--v)*1%);min-height:6px;border-radius:clamp(6px,.9vw,12px);background:#cfe8d6;position:relative;font-style:normal}
+.mo-bars i b{position:absolute;inset:auto 0 100%;padding-bottom:6px;font-weight:500;color:var(--ink);font-size:clamp(13px,1.35vw,18px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mo-bars .hi i{background:var(--g)}
+.mo-bars .hi{color:var(--ink)}
+/* --v is value / biggest value * 88, so the number above the tallest bar still fits */
+
+/* other searches */
+.also{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;display:grid;gap:12px}
+.also li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(12px,2vw,28px);align-items:center}
+.also .sbar{box-shadow:none}
+.also .place{font-size:clamp(30px,3.6vw,48px);color:var(--g);min-width:2.4ch;text-align:right}
+
+.made{background:#10331d;color:#e9f5ec;border-radius:clamp(22px,2.6vw,34px);padding:clamp(28px,5vw,64px)}
+.made .st-h2{color:#fff}
+.made ul{list-style:none;margin:clamp(24px,3.4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(22px,3vw,44px)}
+.made li{font-size:clamp(17px,1.5vw,19px);line-height:1.5;color:#cfe5d5;text-wrap:pretty}
+.made li strong{display:block;font-weight:500;color:#fff;font-size:clamp(20px,1.9vw,24px);line-height:1.2;letter-spacing:-.03em;margin-bottom:8px}
+
+@media (max-width:820px){.split,.split.wide-r{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .stage{margin-inline:-8px}
+  .stage-top .sbar{width:100%}
+  .duo{grid-template-columns:minmax(0,1fr);gap:10px}
+  .duo figcaption{align-items:center}
+  .place{font-size:56px}
+  .mo-bars.many li:nth-child(even) span{visibility:hidden}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .duo .is-after img{animation:wipe linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+    @keyframes wipe{from{clip-path:inset(0 0 72% 0)}to{clip-path:inset(0)}}
+  }
+}
+
+/* how many people type it. WordStream, Canada, read Friday 25 December 2026 */
+.sbar .vol{flex:none;margin-left:auto;display:inline-flex;align-items:baseline;gap:6px;background:#dff3e4;color:#125c2a;border-radius:999px;
+  padding:.42em .85em;font-size:max(14px,.66em);line-height:1.15;letter-spacing:-.02em}
+.sbar .vol b{font-weight:500;font-size:1.25em;letter-spacing:-.03em}
+.sbar:has(.vol){padding-right:clamp(12px,1.2vw,16px)}
+.sbar.stack{flex-wrap:wrap;border-radius:26px;row-gap:9px;padding-block:14px}
+.sbar.stack>span:not(.vol){flex:1 1 calc(100% - 2.4em)}
+.sbar.stack .vol{margin-left:calc(1.05em + 14px)}
+@media (max-width:640px){
+  .sbar:has(.vol){flex-wrap:wrap;border-radius:26px;row-gap:9px;padding-block:14px}
+  .sbar:has(.vol)>span:not(.vol){flex:1 1 calc(100% - 2.4em)}
+  .sbar .vol{margin-left:calc(1.05em + 14px)}
+}

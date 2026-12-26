@@ -21,72 +21,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../assets/site.css?v=2026-12-24">
+<link rel="stylesheet" href="../assets/story.css?v=2026-12-25c">
 
 <style>
-/* ---- page-local only. Tokens and every shared component (.strip, .proof,
-   .gbp, .ba, .rc, .quote, .band, footer) come from ../assets/site.css ---- */
-
-/* hero: chips, name, one-line result, then the stat strip at full rail */
-.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.cshero .strip{justify-self:stretch;width:100%;margin-top:12px}
-
-/* proof sections read left */
-.proofs{display:grid;gap:var(--gutter)}
-.proofs>.head-l{margin-bottom:calc(var(--head-end) - var(--gutter))}
-.head-l .lede{margin:0}
-
-/* before/after with both maps showing (.ba-both in site.css) */
-.ba-who{display:flex;align-items:center;gap:12px}
-.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:var(--ink);
-  display:grid;place-items:center;overflow:hidden}
-.ba-mk img{max-width:36px;max-height:30px;width:auto;height:auto;display:block}
-.ba-both .ba-body{gap:16px}
-.ba-both .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
-.ba-both .ba-stats{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.ba-both .ba-tag{margin-bottom:10px}
-
-/* what we changed */
-.did{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.did .row{background:var(--card);display:flex;gap:14px;align-items:baseline;text-align:left}
-.did .row p{margin:0;color:var(--body)}
-.did .num{font-family:var(--mono);font-size:12px;color:var(--accent-ink);flex:none}
-
-.quote-wrap{padding-top:0}
-.quote-wrap .quote{--mi:auto;margin-inline:auto}
+/* page-only. The story layout is ../assets/story.css, the rest is ../assets/site.css. */
+.st-h1{max-width:15ch}
+.duo img{--ar:651/568}
+#floor-repair .solo img{--ar:1/1}
+.mo-bars .in i{background:#93cfa5}
+.mo-top{justify-content:flex-start;gap:clamp(12px,2.6vw,36px)}
+.mo-say{max-width:26ch}
+/* one tile per person */
+.ppl{background:#fff;border-radius:clamp(22px,2.6vw,34px);padding:clamp(20px,3vw,40px);display:grid;gap:clamp(28px,3vw,40px);
+  box-shadow:0 1px 2px rgba(11,11,10,.05),0 60px 90px -60px rgba(11,11,10,.35)}
+.ppl figure{margin:0}
+.ppl figcaption{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;font-size:clamp(17px,1.6vw,20px);letter-spacing:-.02em;color:var(--ink)}
+.ppl b{font-weight:500;font-size:clamp(44px,5vw,68px);line-height:.9;letter-spacing:-.06em;color:var(--g);font-variant-numeric:tabular-nums}
+.ppl .forms b{color:var(--blue)}
+.ppl svg{display:block;width:100%;height:auto}
+.story .also-say{margin:clamp(32px,4vw,52px) 0 0;max-width:none;font-size:clamp(17px,1.5vw,19px);line-height:1.5;color:var(--body)}
+.story .also-say+.also{margin-top:16px}
+.also .place{min-width:1.9em}
+@media (max-width:820px){#floor-repair .solo{order:2}}
+@media (max-width:640px){
+  .ppl{margin-inline:-8px}
+  .mo{margin-inline:-8px}
+  .mo-bars.many li:nth-child(even) span{visibility:visible}
+  .mo-bars.many li:nth-child(odd) span{visibility:hidden}
+}
 .foot .btn-wa-sm{white-space:nowrap;padding:12px 18px}
-@media (max-width:700px){.ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio))}}
 .band-logo img[src*="white"]{filter:none}
-/* footer: six columns now that Services sits in it (site.css sizes five) */
 @media (min-width:1041px){
   .foot{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.2fr);gap:48px 20px}
 }
-.foot-cs{padding-top:0}
-
-/* desktop: each map's column is sized by its own shape, so both wells end at the
-   same height with no grey band; phones stack them at their own ratio */
-@media (min-width:701px){
-  .ba-both .ba-maps{grid-template-columns:var(--cols,repeat(2,minmax(0,1fr)))}
-  .ba-both .ba-maps figure{display:flex;flex-direction:column}
-  .ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio));flex:1 1 auto}
-}
-/* four pills in a row: label on top, values under it, so nothing wraps */
-@media (min-width:701px){.ba-both .ba-stats:has(>.ps:nth-child(4)) .ps{flex-direction:column;align-items:flex-start;gap:10px}}
-.ps-v b.mid{background:var(--faint)}
-/* the small ads card sits on the left edge, under its left-aligned heading */
-.proofs>.proof.sm{margin-inline:0;width:100%}
-/* three "what we did" rows: one row of three on desktop, no orphan */
-@media (min-width:1041px){.did{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.ba-both .ba-tag{align-self:flex-start}
-/* GBP head on phones: number on top, words under it */
-@media (max-width:700px){
-  .gbp-head{flex-direction:column;align-items:flex-start;gap:8px}
-}
-
-@media (max-width:880px){
-  .did{grid-template-columns:minmax(0,1fr)}
-  .ba-both .ba-stats{grid-template-columns:minmax(0,1fr)}
-}
-
+.st-back{padding-top:clamp(28px,4vw,48px)}
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
 </head>
@@ -105,7 +73,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="story">
 
   <!-- ============ 1. BACK LINK ============ -->
   <div class="rail csbar">
@@ -113,196 +81,115 @@
     <a href="../book-a-call.html">Book a call &#8594;</a>
   </div>
 
-  <!-- ============ 2. HERO ============ -->
-  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/trs.md (Wed 23 Dec 2026).
+  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/trs.md (Wed 23 Dec 2026), monthly calls from the
+       profile data (Dec 2025 to Nov 2026). 47 = Jul to Nov 2025 (87 is up 85.1% on it).
        Ads: never the account total 34, never month over month. -->
-  <section class="cshero">
-    <div class="rail">
-      <div class="tags">
-        <span class="pill">Wood floor refinishing</span>
-        <span class="pill">Toronto, Ontario</span>
-        <span class="pill">Local SEO and Google Ads</span>
-      </div>
-      <h1 class="t56">Toronto Restoration Services</h1>
-      <p class="lede">33 calls from Google in November 2026, the best month in 18 months.</p>
-    </div>
-  </section>
-
-  <!-- ============ 3. GOOGLE BUSINESS PROFILE (calls first, TRS's best proof) ============ -->
-  <!-- GBP Performance captures, Thu 3 Dec 2026, full November, tooltip on November.
-       No money, no phone in frame. -->
-  <section id="maps">
-    <div class="rail proofs">
-      <div class="head-l">
-        <p class="mono acc">LeadSnap &middot; Google Maps</p>
-        <h2 class="t40">1st on the map for hardwood floor refinishing</h2>
-        <p class="lede">Same 13 by 13 grid over Toronto each time. Both searches placed 1st on Dec 11 too, so it held across two scans.</p>
-      </div>
-    <article class="ba ba-both" id="map-near-me">
-      <header class="ba-bar">
-        <div class="ba-who">
-          
-          <div>
-            <p class="ba-name">hardwood floor refinishing near me</p>
-            <p class="ba-meta mono">Google Maps &middot; Nov 10 to Dec 14, 2026 &middot; same grid</p>
-          </div>
-        </div>
-      </header>
-      <div class="ba-body">
-        <div class="ba-maps" style="--cols:minmax(0,1.385fr) minmax(0,1.151fr)">
-        <figure>
-          <span class="ba-tag">Before &middot; Nov 10, 2026</span>
-          <div class="ba-map" style="--ba-ratio:656/570;--own:644/465">
-            <img src="../assets/proof/2026-12/trs/map-hardwood-floor-refinishing-near-me-maps-2026-11-10-2nd.jpg" width="644" height="465" loading="lazy" decoding="async" alt="LeadSnap Google Maps grid for hardwood floor refinishing near me, Tuesday 10 November 2026: red across the north rows, green and yellow in the middle, average rank 9.53, placed 2nd">
-          </div>
-        </figure>
-        <figure>
-          <span class="ba-tag good">After &middot; Dec 14, 2026</span>
-          <div class="ba-map" style="--ba-ratio:656/570;--own:656/570">
-            <img src="../assets/proof/2026-12/trs/map-hardwood-floor-refinishing-near-me-maps-2026-12-14-1st.jpg" width="656" height="570" loading="lazy" decoding="async" alt="LeadSnap Google Maps grid for hardwood floor refinishing near me, Monday 14 December 2026: green through the middle of Toronto, average rank 8.66, placed 1st">
-          </div>
-        </figure>
-        </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">2nd</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">9.53</b><span class="to" aria-label="to">&rarr;</span><b class="good">8.66</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">21.30%</b><span class="to" aria-label="to">&rarr;</span><b class="good">24.26%</b></span></li>
-        </ul>
-      </div>
-    </article>
-    <article class="ba ba-both" id="map-no-city">
-      <header class="ba-bar">
-        <div class="ba-who">
-          
-          <div>
-            <p class="ba-name">hardwood floor refinishing</p>
-            <p class="ba-meta mono">Google Maps &middot; Dec 1 to Dec 14, 2026 &middot; same grid</p>
-          </div>
-        </div>
-      </header>
-      <div class="ba-body">
-        <div class="ba-maps" style="--cols:minmax(0,1.165fr) minmax(0,1.054fr)">
-        <figure>
-          <span class="ba-tag">Before &middot; Dec 1, 2026</span>
-          <div class="ba-map" style="--ba-ratio:666/632;--own:692/594">
-            <img src="../assets/proof/2026-12/trs/map-hardwood-floor-refinishing-maps-2026-12-01-3rd.jpg" width="692" height="594" loading="lazy" decoding="async" alt="LeadSnap Google Maps grid for hardwood floor refinishing, Tuesday 1 December 2026: red and orange across the south and north rows, average rank 12.75, placed 3rd">
-          </div>
-        </figure>
-        <figure>
-          <span class="ba-tag good">After &middot; Dec 14, 2026</span>
-          <div class="ba-map" style="--ba-ratio:666/632;--own:666/632">
-            <img src="../assets/proof/2026-12/trs/map-hardwood-floor-refinishing-maps-2026-12-14-1st.jpg" width="666" height="632" loading="lazy" decoding="async" alt="LeadSnap Google Maps grid for hardwood floor refinishing, Monday 14 December 2026: more yellow and green across the middle, average rank 10.32, placed 1st">
-          </div>
-        </figure>
-        </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">3rd</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">12.75</b><span class="to" aria-label="to">&rarr;</span><b class="good">10.32</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">11.83%</b><span class="to" aria-label="to">&rarr;</span><b class="good">13.61%</b></span></li>
-        </ul>
-      </div>
-    </article>
-    </div>
-  </section>
-
-  <!-- ============ 4. MAPS ============ -->
-  <!-- Each map is ONE rectangle out of one raw LeadSnap capture (clients/trs/*.png):
-       #1558375 Tue 10 Nov 2026 and #1660227 Mon 14 Dec 2026 (near me), cut to the map
-       because the Nov 10 panel was zoomed out; #1622085 Tue 1 Dec 2026 and #1660224
-       Mon 14 Dec 2026 (no city), cut from the Style / Date / Keywords row down.
-       The mouse pointer in the raws sits beside the table, outside every crop.
-       Held: the floor repair toronto Aug 19 / Oct 28 pair. Both site files are two
-       pieces of a capture joined together (SPEC 0.4), and no raw was found. -->
   <section id="calls">
-    <div class="rail proofs">
-      <div class="head-l">
-        <p class="mono acc">Google Business Profile</p>
-        <h2 class="t40">87 calls from the profile, Jul to Nov</h2>
-        <p class="lede">Up 85.1% on the same months of 2025. November brought 33, the best month of the five.</p>
-      </div>
-      <div class="gbp-grid">
-      <article class="gbp" id="calls-trs">
-        <header class="proof-bar">
-          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
-          <span class="proof-when mono">Jul to Nov 2026</span>
-        </header>
-        <div class="gbp-head">
-          <p class="gbp-n">33</p>
-          <div class="gbp-l">
-            <p class="gbp-what">calls in November 2026, the best month</p>
-            <p class="gbp-who">Toronto Restoration Services</p>
-          </div>
+    <div class="rail">
+      <h1 class="st-h1">Google sent Toronto Restoration <span class="g">33 phone calls</span> in November.</h1>
+      <p class="st-lede">They refinish wood floors in Toronto. It was their best month for calls in a year and a half.</p>
+
+      <div class="mo">
+        <div class="mo-top">
+          <p class="mo-big">87</p>
+          <p class="mo-say">phone calls from Google, July to November. The same five months last year brought 47.</p>
         </div>
-        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
-          <img src="../assets/proof/2026-12/trs/trs-gbp-calls-2026-jul-nov-best-nov-33.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Toronto Restoration Services, calls made from the profile, July to November 2026: 87 calls, up 85.1% on the year before, November highlighted at 33">
-        </div>
-      </article>
-      <article class="gbp" id="interactions-trs">
-        <header class="proof-bar">
-          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
-          <span class="proof-when mono">Jul to Nov 2026</span>
-        </header>
-        <div class="gbp-head">
-          <p class="gbp-n">140</p>
-          <div class="gbp-l">
-            <p class="gbp-what">profile interactions in November 2026, the best month</p>
-            <p class="gbp-who">427 from July to November, up 50.9%</p>
-          </div>
-        </div>
-        <div class="proof-shot panx pan-720" data-pan-end tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
-          <img src="../assets/cs/toronto-restoration/trs-gbp-interactions-jul-nov-2026-dec03.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Toronto Restoration Services, July to November 2026: 427 Business Profile interactions, up 50.9% on the year before, rising each month to 140 in November">
-        </div>
-      </article>
+        <ul class="mo-bars many" aria-label="Phone calls from Google each month, December 2025 to November 2026">
+          <li><i style="--v:16.0"><b>6</b></i><span>Dec</span></li>
+          <li><i style="--v:13.3"><b>5</b></i><span>Jan</span></li>
+          <li><i style="--v:18.7"><b>7</b></i><span>Feb</span></li>
+          <li><i style="--v:26.7"><b>10</b></i><span>Mar</span></li>
+          <li><i style="--v:37.3"><b>14</b></i><span>Apr</span></li>
+          <li><i style="--v:26.7"><b>10</b></i><span>May</span></li>
+          <li><i style="--v:40.0"><b>15</b></i><span>Jun</span></li>
+          <li class="in"><i style="--v:37.3"><b>14</b></i><span>Jul</span></li>
+          <li class="in"><i style="--v:32.0"><b>12</b></i><span>Aug</span></li>
+          <li class="in"><i style="--v:29.3"><b>11</b></i><span>Sep</span></li>
+          <li class="in"><i style="--v:45.3"><b>17</b></i><span>Oct</span></li>
+          <li class="hi"><i style="--v:88.0"><b>33</b></i><span>Nov</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ 5. GOOGLE ADS ============ -->
-  <!-- Campaigns view tile, Oct 17 to Nov 15, 2026: 14.00 conversions. No money in frame.
-       Never the all-time 34 (the account ran before us), never month over month. -->
-  <section id="ads">
-    <div class="rail proofs">
-      <div class="head-l">
-        <p class="mono acc">Google Ads</p>
-        <h2 class="t40">14 conversions from Google Ads in 30 days</h2>
+  <section class="st" id="maps">
+    <div class="rail">
+      <h2 class="st-h2">3rd to 1st on Google Maps in 13 days</h2>
+      <div class="stage">
+        <div class="stage-top">
+          <p>When someone in Toronto searches</p>
+          <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>hardwood floor refinishing</span><span class="vol"><b>3,600</b> searches a month in Canada</span></div>
+        </div>
+        <div class="duo">
+          <figure>
+            <figcaption><span class="place">3rd</span><span class="when">Before<br>December 1</span></figcaption>
+            <img src="../assets/proof/2026-12/trs/s-before-2026-12-01.jpg" width="612" height="534" loading="lazy" decoding="async" alt="Google Maps results for hardwood floor refinishing on December 1, 2026. Green in the middle of the city, red and orange along the top and bottom, for Toronto Restoration Services.">
+          </figure>
+          <figure class="is-after">
+            <figcaption><span class="place">1st</span><span class="when">After<br>December 14</span></figcaption>
+            <img src="../assets/proof/2026-12/trs/s-after-2026-12-14.jpg" width="651" height="568" loading="lazy" decoding="async" alt="The same search on December 14, 2026. The yellow and green in the middle have spread outward and there is less red, for Toronto Restoration Services.">
+          </figure>
+        </div>
+        <p class="stage-note">Each dot is someone searching from that spot, and the number is where Toronto Restoration shows up for them. Green is the top 3. Red is too far down to get found. Add up every dot on December 14 and no other floor company did better.</p>
       </div>
-    <figure class="proof sm" id="ads-trs">
-      <header class="proof-bar">
-        <span class="proof-src"><i class="dot dot-ads" aria-hidden="true"></i>Google Ads</span>
-        <span class="proof-when mono">Oct 17 to Nov 15, 2026</span>
-      </header>
-      <div class="proof-kpis" style="grid-template-columns:repeat(1,minmax(0,1fr))">
-        <div class="pk"><span class="pk-n">14</span><span class="pk-l">conversions from Google Ads</span></div>
-      </div>
-      <div class="proof-shot">
-        <img src="../assets/proof/2026-12/trs/trs-ads-tile-conversions-14-oct17-nov15-2026.jpg" width="358" height="82" loading="lazy" decoding="async" alt="Google Ads summary tiles for Toronto Restoration Services, October 17 to November 15, 2026: 14.00 conversions and 6,554 impressions">
-      </div>
-      <div class="proof-foot">
-        <a class="proof-open" href="../assets/proof/2026-12/trs/trs-ads-tile-conversions-14-oct17-nov15-2026.jpg" target="_blank" rel="noopener">Open full size</a>
-      </div>
-    </figure>
-    </div>
-  </section>
 
-  <!-- ============ 6. WHAT WE DID ============ -->
-  <!-- Sources: Clients/Toronto Restoration/GBP-CHANGELOG.md (2026-10-14) and CHANGE-LOG.md
-       (site fixes 10-16, review blocks 10-27). -->
-  <section>
-    <div class="rail proofs">
-      <div class="head-l">
-        <p class="mono acc">What we did</p>
-        <h2 class="t40">The profile, the site and <em>the ads</em></h2>
-      </div>
-      <ul class="did">
-        <li class="row"><span class="num">01</span><p>On 14 October we gave the Google Business Profile a Concrete contractor category, a new description and a written description on every service.</p></li>
-        <li class="row"><span class="num">02</span><p>On the website we swapped a placeholder phone number for the real one, cleaned up the local business schema and gave the key service and area pages their own Google reviews.</p></li>
-        <li class="row"><span class="num">03</span><p>Google Ads ran alongside on hardwood refinishing and epoxy.</p></li>
+      <p class="also-say">Two more searches we checked on Google Maps that day:</p>
+      <ul class="also">
+        <li><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>hardwood floor refinishing near me</span></div><span class="place">1st</span></li>
+        <li><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>hardwood floor refinishing toronto</span></div><span class="place">2nd</span></li>
       </ul>
     </div>
-    <div class="rail csbar">
-      <a href="../case-studies.html">&#8592; Back to all case studies</a>
+  </section>
+
+  <section class="st" id="floor-repair">
+    <div class="rail split">
+      <figure class="solo">
+        <figcaption><span class="place">1st</span><span class="when">Normal Google search<br>October 28</span></figcaption>
+        <img src="../assets/proof/2026-12/trs/s-search-floor-repair-2026-10-28.jpg" width="644" height="644" loading="lazy" decoding="async" alt="Google search results for floor repair toronto on October 28, 2026. Nearly every dot across Toronto is a green 1, 2 or 3 for Toronto Restoration Services.">
+      </figure>
+      <div>
+        <h2 class="st-h2">This is what we want every map to look like.</h2>
+        <p class="st-p">It's a normal Google search for "floor repair toronto". Toronto Restoration came up 1st, and they were in the top 3 from about 4 spots out of every 5.</p>
+      </div>
     </div>
   </section>
+
+  <section class="st" id="leads">
+    <div class="rail split wide-r">
+      <div>
+        <h2 class="st-h2">Here's what that November looked like.</h2>
+        <p class="st-p">33 phone calls from Google, and 40 forms filled out on the website. Each square is one of them.</p>
+        <p class="st-p" id="ads">Google Ads helped. It brought in 14 leads between October 17 and November 15.</p>
+      </div>
+      <div class="ppl">
+        <figure>
+          <figcaption><b>33</b>phone calls from Google</figcaption>
+          <svg viewBox="0 0 276 108" role="img" aria-label="33 phone icons, one for each call in November 2026"><defs><pattern id="ic-call" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="24" height="24" rx="7" fill="#1f8a3f"/><path d="M6.6 3.5h2.2c.5 0 .9.3 1 .8l.7 2.8c.1.4 0 .8-.3 1L8.600 9.400a11.500 11.500 0 0 0 6 6l1.300-1.600c.2-.3.6-.4 1-.3l2.800.7c.5.1.8.5.8 1v2.200c0 1-.8 1.800-1.800 1.700C11 18.700 5.300 13 4.900 5.300 4.800 4.300 5.600 3.500 6.600 3.500Z" fill="#fff"/></pattern></defs><rect width="280" height="81" fill="url(#ic-call)"/><rect y="84" width="81" height="28" fill="url(#ic-call)"/></svg>
+        </figure>
+        <figure class="forms">
+          <figcaption><b>40</b>forms on the website</figcaption>
+          <svg viewBox="0 0 276 108" role="img" aria-label="40 form icons, one for each website form in November 2026"><defs><pattern id="ic-form" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="24" height="24" rx="7" fill="#0a6cff"/><path d="M7 5.500h10c.8 0 1.500.7 1.500 1.500v10c0 .8-.7 1.500-1.500 1.500H7c-.8 0-1.500-.7-1.500-1.500V7c0-.8.7-1.500 1.500-1.500Z" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M8.700 9.500h6.600M8.700 12.300h6.600M8.700 15.100h3.600" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></pattern></defs><rect width="280" height="109" fill="url(#ic-form)"/></svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="st" id="work">
+    <div class="rail">
+      <div class="made">
+        <h2 class="st-h2">What we did</h2>
+        <ul>
+          <li><strong>Filled in their Google profile</strong>On October 14 we rewrote the description, added concrete work and wrote up every service they sell.</li>
+          <li><strong>Fixed the phone number on the website</strong>There was a placeholder where the real one should've been. We also put their Google reviews on the main service and area pages.</li>
+          <li><strong>Ran Google Ads</strong>For hardwood refinishing and for epoxy floors.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail csbar st-back">
+    <a href="../case-studies.html">&#8592; Back to all case studies</a>
+  </div>
 
   <!-- ============ CTA BAND (shared) ============ -->
   <section>
@@ -434,7 +321,7 @@
     {
       "@type": "Article",
       "headline": "Toronto Restoration Services case study",
-      "description": "Toronto Restoration Services, Google Business Profile calls July to November 2026: 87, up 85.1%, with 33 in November, the best month in 18 months. Profile interactions: 427, up 50.9%, with 140 in November. LeadSnap, Google Maps, same 13 by 13 grid: hardwood floor refinishing near me went from 2nd on average rank 9.53 on 10 November 2026 to 1st on average rank 8.66 on 14 December 2026. Hardwood floor refinishing went from 3rd on average rank 12.75 on 1 December 2026 to 1st on average rank 10.32 on 14 December 2026. Google Ads: 14 conversions from October 17 to November 15, 2026.",
+      "description": "Toronto Restoration Services, a Toronto floor refinisher: 33 calls from Google in November 2026, 87 from July to November, up 85.1%. 1st on Google Maps for hardwood floor refinishing near me on 14 December 2026.",
       "image": [
         "https://rgresults.ca/assets/proof/2026-12/trs/trs-gbp-calls-2026-jul-nov-best-nov-33.jpg",
         "https://rgresults.ca/assets/cs/toronto-restoration/trs-gbp-interactions-jul-nov-2026-dec03.jpg",
@@ -461,16 +348,6 @@
   "use strict";
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
-  /* wide screenshots on a phone open on their right edge, where the
-     highlighted month and the numbers sit. No-op when the image fits. */
-  function panToEnd() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end]"), function (el) {
-      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = el.scrollWidth; }
-    });
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end] img"), function (img) {
-    if (img.complete) { panToEnd(); } else { img.addEventListener("load", panToEnd); }
-  });
 })();
 </script>
 

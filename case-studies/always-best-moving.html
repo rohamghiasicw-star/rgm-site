@@ -21,67 +21,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../assets/site.css?v=2026-12-24">
+<link rel="stylesheet" href="../assets/story.css?v=2026-12-25c">
 
 <style>
-/* ---- page-local only. Tokens and every shared component (.strip, .proof,
-   .gbp, .ba, .quote, .band, footer) come from ../assets/site.css. Same
-   page-local set as the other case studies. ---- */
-.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.cshero .strip{justify-self:stretch;width:100%;margin-top:12px}
-.proofs{display:grid;gap:var(--gutter)}
-.proofs>.head-l{margin-bottom:calc(var(--head-end) - var(--gutter))}
-.head-l .lede{margin:0}
-.ba-who{display:flex;align-items:center;gap:12px}
-.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:var(--card);border:1px solid var(--line);
-  display:grid;place-items:center;overflow:hidden;font:500 14px/1 var(--sans);color:var(--ink);letter-spacing:-.02em}
-.ba-mk img{max-width:36px;max-height:30px;width:auto;height:auto;display:block}
-.ba-both .ba-body{gap:16px}
-.ba-both .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
-.ba-both .ba-stats{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.ba-both .ba-tag{margin-bottom:10px}
-@media (min-width:701px){
-  .ba-both .ba-maps{grid-template-columns:var(--cols,repeat(2,minmax(0,1fr)))}
-  .ba-both .ba-maps figure{display:flex;flex-direction:column}
-  .ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio));flex:1 1 auto}
-}
-@media (max-width:700px){.ba-both .ba-map{aspect-ratio:var(--own,var(--ba-ratio))}}
-.ba-both .ba-stats:has(>.ps:nth-child(4)) .ps{flex-direction:column;align-items:flex-start;gap:10px}
-.ba-single .ba-body{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px;align-items:center}
-.ba-single .ba-side{display:grid;gap:16px;align-content:center}
-.ba-single .ba-bar{margin:0}
-.ba-single .ba-map{height:auto;aspect-ratio:var(--ba-ratio)}
-.ba-single .proof-open{justify-self:start}
-.proof-kpis.k1{grid-template-columns:minmax(0,1fr)}
-.proof-kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.proof.sm .proof-shot img{width:auto}
-.did{justify-self:stretch;width:100%;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.did .row{background:var(--card);display:flex;gap:14px;align-items:baseline;text-align:left}
-.did .row p{margin:0;color:var(--body)}
-.did .num{font-family:var(--mono);font-size:12px;color:var(--accent-ink);flex:none}
-.did .row b{font:500 16px/1 var(--sans);color:var(--good);flex:none;min-width:2.2ch;font-variant-numeric:tabular-nums}
+/* page-only. Tokens, footer and CTA band: site.css. Story parts: story.css. */
 .foot .btn-wa-sm{white-space:nowrap;padding:12px 18px}
 .band-logo img[src*="white"]{filter:none}
 @media (min-width:1041px){
   .foot{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.2fr);gap:48px 20px}
 }
-@media (max-width:700px){.gbp-head{flex-direction:column;align-items:flex-start;gap:8px}}
-@media (max-width:880px){
-  .strip.s3>.kpi:last-child:nth-child(odd){grid-column:1/-1}
-  .ba-single .ba-body{grid-template-columns:minmax(0,1fr);gap:16px}
-  .did{grid-template-columns:minmax(0,1fr)}
-  .ba-both .ba-stats{grid-template-columns:minmax(0,1fr)}
-  .proof-kpis.k2{grid-template-columns:minmax(0,1fr)}
-}
-/* ---- review pass 2026-12-24: header wrap on phones, balanced "did" grids ---- */
-@media (max-width:700px){
-  .proof-src{flex-wrap:wrap;white-space:nowrap;row-gap:2px}
-  .proof-src .proof-who{flex-basis:100%;margin-left:18px}
-}
-@media (min-width:881px){
-  .did:has(>.row:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
-  .did>.row:nth-child(n+5):last-child:nth-child(odd){grid-column:1/-1}
-}
-.gbp .proof-foot{padding:6px 20px}
+.st-h1{max-width:19ch}
+.stage .duo img{aspect-ratio:1000/1149}
+.duo .when{font-size:clamp(16px,1.4vw,18px)}
+/* website visits, one line climbing */
+.climb{background:#fff;border-radius:clamp(22px,2.6vw,34px);padding:clamp(24px,4vw,52px);box-shadow:0 1px 2px rgba(11,11,10,.05),0 60px 90px -60px rgba(11,11,10,.35)}
+.climb-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px clamp(28px,5vw,72px);align-items:end}
+.climb-top .st-p{margin:0}
+.line{position:relative;height:clamp(200px,27vw,320px);margin:clamp(92px,11vw,150px) clamp(18px,3vw,36px) 48px}
+.line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.line path{vector-effect:non-scaling-stroke}
+.line ol{list-style:none;margin:0;padding:0}
+.line li{position:absolute;left:var(--x);bottom:0;height:var(--y)}
+.line li::before{content:"";position:absolute;top:0;left:0;width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff;border:4px solid var(--g);box-sizing:border-box}
+.line b{position:absolute;bottom:calc(100% + 16px);left:0;transform:translateX(-50%);font-weight:500;font-size:clamp(20px,2.4vw,32px);line-height:1;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.line span{position:absolute;top:calc(100% + 18px);left:0;transform:translateX(-50%);font-size:16px;color:var(--muted);white-space:nowrap}
+.line s,.line u{text-decoration:none}.line s{display:none}
+.line li:nth-child(-n+2) b{transform:translateX(-82%)}
+.line li:first-child b{transform:translateX(-50%)}
+.line .hi::before{background:var(--g);width:24px;height:24px;margin:-12px}
+.line .hi b{font-size:clamp(38px,5.4vw,72px);letter-spacing:-.06em;color:var(--g);bottom:calc(100% + 18px)}
+/* the button people press on the Google profile */
+.prof{margin:0;background:#fff;border-radius:clamp(22px,2.6vw,34px);padding:clamp(24px,3.4vw,44px);box-shadow:0 1px 2px rgba(11,11,10,.05),0 60px 90px -60px rgba(11,11,10,.35)}
+.prof img{display:block;width:min(236px,70%);height:auto}
+.prof-n{margin:22px 0 0;font-size:clamp(22px,2.3vw,30px);line-height:1.15;letter-spacing:-.035em;color:var(--ink)}
+.prof-r{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:17px;color:var(--muted)}
+.prof-r svg{width:102px;height:18px;fill:#f5a800}
+.prof-b{display:flex;align-items:center;gap:clamp(12px,1.8vw,24px);margin-top:clamp(26px,3vw,38px)}
+.prof-b i{flex:none;width:clamp(50px,4.6vw,62px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;color:#0b57d0}
+.prof-b svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prof-b .web{width:auto;margin-left:12px;aspect-ratio:auto;border-radius:999px;height:clamp(64px,6vw,80px);padding-inline:clamp(20px,2.2vw,32px);display:flex;gap:12px;align-items:center;background:#0b57d0;color:#fff;font-style:normal;font-size:clamp(19px,1.9vw,25px);letter-spacing:-.025em;position:relative;box-shadow:0 0 0 9px rgba(11,87,208,.16),0 0 0 20px rgba(11,87,208,.08)}
+.prof-b .web svg{width:1.15em;height:1.15em}
+.prof-b .web .hand{position:absolute;right:-6px;bottom:-26px;width:44px;height:44px;fill:#fff;stroke:#0b0b0a;stroke-width:1.5}
+.prof-c{display:flex;align-items:flex-end;gap:18px;margin:clamp(38px,4vw,54px) 0 0;font-size:clamp(18px,1.7vw,22px);line-height:1.25;letter-spacing:-.025em;color:var(--ink)}
+.prof-c span{max-width:17ch}
+.prof-c b{font-weight:500;font-size:clamp(76px,9vw,128px);line-height:.8;letter-spacing:-.07em;color:#0b57d0}
+@media (max-width:820px){.climb-top{grid-template-columns:minmax(0,1fr)}.line u{display:none}.line s{display:inline}}
+@media (max-width:640px){.line{height:210px}.prof-b{gap:14px}.prof-c span{max-width:12ch}.prof-b .web{margin-left:8px;box-shadow:0 0 0 7px rgba(11,87,208,.16),0 0 0 14px rgba(11,87,208,.08)}.line .hi b{bottom:calc(100% + 30px);font-size:36px}.line{margin-top:92px}}
+@media (max-width:380px){.prof-b{gap:9px}.prof-b .web{margin-left:4px;padding-inline:15px}}
 </style>
 <script src="../assets/track.js?v=2026-09-17b"></script>
 </head>
@@ -100,226 +86,97 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="story">
 
-  <!-- ============ 1. BACK LINK ============ -->
   <div class="rail csbar">
     <a href="../case-studies.html">&#8592; All case studies</a>
     <a href="../book-a-call.html">Book a call &#8594;</a>
   </div>
 
-  <!-- ============ 2. HERO ============ -->
-  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/abm.md (Wed 23 Dec 2026).
-       No Michael quote, no average position, no ads (ABM has none). -->
-  <section class="cshero">
-    <div class="rail">
-      <div class="tags">
-        <span class="pill">Moving company</span>
-        <span class="pill">Vancouver, BC</span>
-        <span class="pill">Local SEO</span>
-      </div>
-      <h1 class="t56">Always Best <em>Moving</em></h1>
-      <p class="lede">Top 3 in 82 of 169 spots across Vancouver for best movers vancouver, up from 29 a month earlier.</p>
-    </div>
-  </section>
-
-  <!-- ============ 3. MAPS ============
-       Each map is one element capture of the LeadSnap share view's map panel (Style / Date /
-       Keywords row down to the map), clean Playwright, 1440x1000 at 2x, taken 2026-12-24.
-       #1573239 (Mon 16 Nov, 7.88, 4th, 17.16%, 29 cells) and #1676028 (Sat 19 Dec, 5.01, 3rd,
-       48.52%, 82 cells), centre 49.27491,-123.10020, 1500 m, 13x13.
-       #1468230 (Oct 10, 7.69, 4th) and #1535783 (Nov 3, 4.37, 3rd), 186.25 km2. -->
+  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/abm.md. Maps #1573239 (16 Nov, 29 top 3 spots) and
+       #1676028 (19 Dec, 82), 169 spots both times. Visits by month: Search Console, web search.
+       Calls are flat, so they stay off. -->
   <section id="map">
-    <div class="rail proofs">
-      <div class="head-l">
-        <p class="mono acc">LeadSnap &middot; Google Maps</p>
-        <h2 class="t40">From 29 to 82 top 3 spots on best movers vancouver</h2>
-        <p class="lede">Same 169 points across Vancouver both times, 323.27 km&sup2;. The Dec 3 scan in between had 44, so the climb is steady. Under it, the step before on a smaller grid.</p>
+    <div class="rail">
+      <h1 class="st-h1">Always Best Moving <span class="g">almost tripled</span> its top&nbsp;3 spots on Google Maps.</h1>
+      <p class="st-lede">They're movers in Vancouver, BC. We check 169 spots around the city. In a month they went from top 3 in 29 of those spots to top 3 in 82.</p>
+
+      <div class="stage" id="map-best-movers-vancouver">
+        <div class="stage-top">
+          <p>When someone nearby searches</p>
+          <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>best movers vancouver</span></div>
+        </div>
+        <div class="duo">
+          <figure>
+            <figcaption><span class="place">29</span><span class="when">spots in the top 3<br>Before, November 16</span></figcaption>
+            <img src="../assets/proof/2026-12/abm/s-before-2026-11-16.jpg" width="1000" height="1149" decoding="async" alt="Google Maps results for best movers vancouver on November 16, 2026. Green and yellow in the north, orange and red across East Vancouver and Burnaby. Top 3 in 29 spots.">
+          </figure>
+          <figure class="is-after">
+            <figcaption><span class="place">82</span><span class="when">spots in the top 3<br>After, December 19</span></figcaption>
+            <img src="../assets/proof/2026-12/abm/s-after-2026-12-19.jpg" width="1000" height="1149" decoding="async" alt="The same search on December 19, 2026. Most of the map is green and yellow, with 1s and 2s around downtown Vancouver. Top 3 in 82 spots.">
+          </figure>
+        </div>
+        <p class="stage-note">Each dot is someone searching Google Maps from that spot. The number is where Always Best Moving shows up for them, and green means top 3. Around downtown they're 1st and 2nd.</p>
       </div>
-    <article class="ba ba-both" id="map-best-movers-vancouver">
-      <header class="ba-bar">
-        <div class="ba-who">
-          <span class="ba-mk" aria-hidden="true">AB</span>
-          <div>
-            <p class="ba-name">Always Best Moving Vancouver</p>
-            <p class="ba-meta mono">best movers vancouver &middot; Google Maps &middot; same 169 points, 323.27 km&sup2;</p>
-          </div>
+    </div>
+  </section>
+
+  <section class="st" id="search">
+    <div class="rail">
+      <div class="climb">
+        <div class="climb-top">
+          <h2 class="st-h2">Website visits went from 27 to over 100 a month.</h2>
+          <p class="st-p">These are visits from people who found them on Google search and clicked through. September was the best month.</p>
         </div>
-      </header>
-      <div class="ba-body">
-        <div class="ba-maps" style="--cols:minmax(0,0.842fr) minmax(0,0.842fr)">
-        <figure>
-          <span class="ba-tag">Before &middot; Nov 16, 2026</span>
-          <div class="ba-map" style="--ba-ratio:1384/1644;--own:1384/1644">
-            <img src="../assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-11-16-4th.jpg" width="1384" height="1644" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for best movers vancouver, Monday 16 November 2026, 169 points from the North Shore to Richmond: green in the north, orange and red across the south and east, average rank 7.88, placed 4th, top 3 in 29 spots">
-          </div>
-        </figure>
-        <figure>
-          <span class="ba-tag good">After &middot; Dec 19, 2026</span>
-          <div class="ba-map" style="--ba-ratio:1384/1644;--own:1384/1644">
-            <img src="../assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-12-19-3rd.jpg" width="1384" height="1644" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for best movers vancouver, Saturday 19 December 2026, same 169 points: mostly green 3s and 4s across Vancouver, average rank 5.01, placed 3rd, top 3 in 82 spots">
-          </div>
-        </figure>
+        <div class="line">
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a3f" stop-opacity=".34"/><stop offset="1" stop-color="#1f8a3f" stop-opacity=".04"/></linearGradient></defs>
+            <path d="M0 224.3C66.7 186.0 133.3 143.0 200 109.3C266.7 75.7 333.3 30.4 400 19.6C466.7 8.9 533.3 0.0 600 0.0C666.7 0.0 733.3 33.6 800 33.6C866.7 33.6 933.3 16.8 1000 8.4V300H0Z" fill="url(#fade)"/>
+            <path d="M0 224.3C66.7 186.0 133.3 143.0 200 109.3C266.7 75.7 333.3 30.4 400 19.6C466.7 8.9 533.3 0.0 600 0.0C666.7 0.0 733.3 33.6 800 33.6C866.7 33.6 933.3 16.8 1000 8.4" fill="none" stroke="#1f8a3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <ol aria-label="Website visits from Google search each month, June to November 2026">
+          <li style="--x:0%;--y:25.2%"><b>27</b><span><s>Jun</s><u>June</u></span></li>
+          <li style="--x:20%;--y:63.6%"><b>68</b><span><s>Jul</s><u>July</u></span></li>
+          <li style="--x:40%;--y:93.5%"><b>100</b><span><s>Aug</s><u>August</u></span></li>
+          <li class="hi" style="--x:60%;--y:100.0%"><b>107</b><span><s>Sep</s><u>September</u></span></li>
+          <li style="--x:80%;--y:88.8%"><b>95</b><span><s>Oct</s><u>October</u></span></li>
+          <li style="--x:100%;--y:97.2%"><b>104</b><span><s>Nov</s><u>November</u></span></li>
+          </ol>
         </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">4th</b><span class="to" aria-label="to">&rarr;</span><b class="good">3rd</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">7.88</b><span class="to" aria-label="to">&rarr;</span><b class="good">5.01</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">17.16%</b><span class="to" aria-label="to">&rarr;</span><b class="good">48.52%</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3 spots</span><span class="ps-v"><b class="bad">29 of 169</b><span class="to" aria-label="to">&rarr;</span><b class="good">82 of 169</b></span></li>
+      </div>
+    </div>
+  </section>
+
+  <section class="st" id="profile">
+    <div class="rail split wide-r">
+      <div>
+        <h2 class="st-h2">Their Google profile sends more visits too.</h2>
+        <p class="st-p">When someone finds them on Google Maps, there's a Website button right there. People clicked it 168 times from July to November, 24.4% more than the same months in 2025.</p>
+      </div>
+      <div class="prof" id="clicks-abm">
+        <img src="../assets/logos/marquee/always-best-moving.png" alt="Always Best Moving logo" width="472" height="140" loading="lazy" decoding="async">
+        <p class="prof-n">Always Best Moving Vancouver</p>
+        <p class="prof-r">4.9 <svg viewBox="0 0 102 18" aria-hidden="true"><g transform="translate(0 0)"><path d="M9 0l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L9 14.2l-5.6 3.1 1.2-6.3L0 6.6l6.3-.8z"/></g><g transform="translate(21 0)"><path d="M9 0l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L9 14.2l-5.6 3.1 1.2-6.3L0 6.6l6.3-.8z"/></g><g transform="translate(42 0)"><path d="M9 0l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L9 14.2l-5.6 3.1 1.2-6.3L0 6.6l6.3-.8z"/></g><g transform="translate(63 0)"><path d="M9 0l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L9 14.2l-5.6 3.1 1.2-6.3L0 6.6l6.3-.8z"/></g><g transform="translate(84 0)"><path d="M9 0l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L9 14.2l-5.6 3.1 1.2-6.3L0 6.6l6.3-.8z"/></g></svg> 120 reviews</p>
+        <div class="prof-b" aria-hidden="true">
+          <i><svg viewBox="0 0 24 24"><path d="M5 4h4l1.6 4.4-2.3 1.6a12 12 0 0 0 5.7 5.7l1.6-2.3L20 15v4a1.6 1.6 0 0 1-1.7 1.6A15.6 15.6 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4z"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><path d="M12 2.6 21.4 12 12 21.4 2.6 12z"/><path d="M9 14v-3h6M13 9l2 2-2 2"/></svg></i>
+          <span class="web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Website<svg class="hand" viewBox="0 0 24 24"><path d="M9 11.5V4.6a1.6 1.6 0 0 1 3.2 0v5.2l5.6 1.2a2.4 2.4 0 0 1 1.9 2.7l-.8 5.1a3 3 0 0 1-3 2.6h-4a3.4 3.4 0 0 1-2.6-1.2L4.900 15.300a1.5 1.5 0 0 1 2.200-2z"/></svg></span>
+        </div>
+        <p class="prof-c"><b>168</b><span>clicks on that button, July to November</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="st" id="work">
+    <div class="rail">
+      <div class="made">
+        <h2 class="st-h2">What we did</h2>
+        <ul>
+          <li><strong>Fixed the website basics</strong>None of the pages had a main headline telling Google what the page was about, so we did that first.</li>
+          <li><strong>Turned their services into pages</strong>The list of services on their Google profile became the service pages on the website.</li>
+          <li><strong>Linked the pages together</strong>The service pages and the area pages link to each other, so a customer can get from one to the other.</li>
         </ul>
       </div>
-    </article>
-    <article class="ba ba-both" id="map-best-movers-vancouver-oct">
-      <header class="ba-bar">
-        <div class="ba-who">
-          <span class="ba-mk" aria-hidden="true">AB</span>
-          <div>
-            <p class="ba-name">Always Best Moving Vancouver</p>
-            <p class="ba-meta mono">best movers vancouver &middot; Google Maps &middot; Oct 10 to Nov 3, 2026 &middot; same 169 points, 186.25 km&sup2;</p>
-          </div>
-        </div>
-      </header>
-      <div class="ba-body">
-        <div class="ba-maps" style="--cols:minmax(0,0.842fr) minmax(0,0.842fr)">
-        <figure>
-          <span class="ba-tag">Before &middot; Oct 10, 2026</span>
-          <div class="ba-map" style="--ba-ratio:1384/1644;--own:1384/1644">
-            <img src="../assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-10-10-4th.jpg" width="1384" height="1644" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for best movers vancouver, 10 October 2026, 169 points over central Vancouver: orange and red cells across south and east Vancouver, average rank 7.69, placed 4th">
-          </div>
-        </figure>
-        <figure>
-          <span class="ba-tag good">After &middot; Nov 3, 2026</span>
-          <div class="ba-map" style="--ba-ratio:1384/1644;--own:1384/1644">
-            <img src="../assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-11-03-3rd.jpg" width="1384" height="1644" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for best movers vancouver, 3 November 2026, same 169 points: green across the north and yellow across the south, average rank 4.37, placed 3rd">
-          </div>
-        </figure>
-        </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">4th</b><span class="to" aria-label="to">&rarr;</span><b class="good">3rd</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">7.69</b><span class="to" aria-label="to">&rarr;</span><b class="good">4.37</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">10.65%</b><span class="to" aria-label="to">&rarr;</span><b class="good">40.24%</b></span></li>
-          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">10.84%</b><span class="to" aria-label="to">&rarr;</span><b class="good">40.24%</b></span></li>
-        </ul>
-      </div>
-    </article>
-    </div>
-  </section>
-
-  <!-- ============ 4. GOOGLE BUSINESS PROFILE ============
-       Performance captures Thu 3 Dec 2026, Jul to Nov 2026. Calls left off on purpose (flat). -->
-  <section id="profile">
-    <div class="rail proofs">
-      <div class="head-l">
-        <p class="mono acc">Google Business Profile</p>
-        <h2 class="t40">More people clicking through from the <em>profile</em></h2>
-        <p class="lede">Google Business Profile, Jul to Nov 2026, against the same five months of 2025.</p>
-      </div>
-      <div class="gbp-grid">
-      <article class="gbp" id="interactions-abm">
-        <header class="proof-bar">
-          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
-          <span class="proof-when mono">Jul to Nov 2026</span>
-        </header>
-        <div class="gbp-head">
-          <p class="gbp-n">108</p>
-          <div class="gbp-l">
-            <p class="gbp-what">profile interactions in September 2026, the best month</p>
-            <p class="gbp-who">459 from July to November, up 10.1%</p>
-          </div>
-        </div>
-        <div class="proof-shot panx pan-720" data-pan-at="0.5" tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
-          <img src="../assets/cs/always-best-moving/abm-gbp-interactions-jul-nov-2026-459.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Always Best Moving, Overview tab, July to November 2026: 459 Business Profile interactions, up 10.1% against July to November 2025, September highlighted at 108">
-        </div>
-        <div class="proof-foot">
-          <span class="proof-swipe mono">Swipe to see it all</span>
-          <a class="proof-open" href="../assets/cs/always-best-moving/abm-gbp-interactions-jul-nov-2026-459.jpg" target="_blank" rel="noopener">Open full size</a>
-        </div>
-      </article>
-      <article class="gbp" id="clicks-abm">
-        <header class="proof-bar">
-          <span class="proof-src"><i class="dot dot-gbp" aria-hidden="true"></i>Google Business Profile</span>
-          <span class="proof-when mono">Jul to Nov 2026</span>
-        </header>
-        <div class="gbp-head">
-          <p class="gbp-n">50</p>
-          <div class="gbp-l">
-            <p class="gbp-what">website clicks in September 2026, the best month</p>
-            <p class="gbp-who">168 from July to November, up 24.4%</p>
-          </div>
-        </div>
-        <div class="proof-shot panx pan-720" data-pan-at="0.5" tabindex="0" role="region" aria-label="Google Business Profile chart, scroll sideways">
-          <img src="../assets/cs/always-best-moving/abm-gbp-website-clicks-jul-nov-2026-168.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile Performance for Always Best Moving, Website clicks tab, July to November 2026: 168 website clicks made from the Business Profile, up 24.4% against July to November 2025, September highlighted at 50">
-        </div>
-        <div class="proof-foot">
-          <span class="proof-swipe mono">Swipe to see it all</span>
-          <a class="proof-open" href="../assets/cs/always-best-moving/abm-gbp-website-clicks-jul-nov-2026-168.jpg" target="_blank" rel="noopener">Open full size</a>
-        </div>
-      </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 5. SEARCH CONSOLE ============
-       Monthly clicks from the Search Console API, web search (abm.md). Screenshots captured
-       Thu 3 Dec 2026. Clicks only, no average position on the page. -->
-  <section id="search">
-    <div class="rail proofs">
-      <div class="head-l">
-        <p class="mono acc">Search Console</p>
-        <h2 class="t40">More clicks from Google <em>search</em></h2>
-        <p class="lede">Clicks to alwaysbestmoving.ca by month: 27 in June 2026, then 68, 100, 107, 95 and 104 in November.</p>
-      </div>
-    <figure class="proof" id="gsc-6mo">
-      <header class="proof-bar">
-        <span class="proof-src"><i class="dot dot-gsc" aria-hidden="true"></i>Search Console<span class="proof-who">alwaysbestmoving.ca</span></span>
-        <span class="proof-when mono">Jun to Dec 3, 2026</span>
-      </header>
-      <div class="proof-kpis k1">
-        <div class="pk"><span class="pk-n">503</span><span class="pk-l">clicks from Google search in 6 months</span></div>
-      </div>
-      <div class="proof-shot panx pan-720" tabindex="0" role="region" aria-label="Search Console chart, scroll sideways">
-        <img src="../assets/cs/always-best-moving/abm-gsc-web-clicks-6mo-2026-12-03.jpg" width="1200" height="545" loading="lazy" decoding="async" alt="Google Search Console for alwaysbestmoving.ca, web search, last 6 months to 3 December 2026: 503 clicks, with the weekly line climbing from about 2 a week in early June to 20 to 30 a week from mid July">
-      </div>
-      <div class="proof-foot">
-      <span class="proof-swipe mono">Swipe to see it all</span>
-        <a class="proof-open" href="../assets/cs/always-best-moving/abm-gsc-web-clicks-6mo-2026-12-03.jpg" target="_blank" rel="noopener">Open full size</a>
-      </div>
-    </figure>
-    <figure class="proof" id="gsc-compare">
-      <header class="proof-bar">
-        <span class="proof-src"><i class="dot dot-gsc" aria-hidden="true"></i>Search Console<span class="proof-who">alwaysbestmoving.ca</span></span>
-        <span class="proof-when mono">Dec 3, 2026: last 3 months vs the 3 before</span>
-      </header>
-      <div class="proof-kpis k2">
-        <div class="pk"><span class="pk-n">304</span><span class="pk-l">clicks in the last 3 months</span></div>
-        <div class="pk"><span class="pk-n">199</span><span class="pk-l">the 3 months before</span></div>
-      </div>
-      <div class="proof-shot panx pan-720" tabindex="0" role="region" aria-label="Search Console chart, scroll sideways">
-        <img src="../assets/cs/always-best-moving/abm-gsc-304-clicks-3mo-vs-199-2026-12-03.jpg" width="1200" height="623" loading="lazy" decoding="async" alt="Google Search Console for alwaysbestmoving.ca, web search, last 3 months against the previous 3 months, read 3 December 2026: 304 clicks against 199">
-      </div>
-      <div class="proof-foot">
-      <span class="proof-swipe mono">Swipe to see it all</span>
-        <a class="proof-open" href="../assets/cs/always-best-moving/abm-gsc-304-clicks-3mo-vs-199-2026-12-03.jpg" target="_blank" rel="noopener">Open full size</a>
-      </div>
-    </figure>
-    </div>
-  </section>
-
-  <!-- ============ WHAT WE DID ============ -->
-  <section>
-    <div class="rail proofs">
-      <div class="head-l">
-        <p class="mono acc">What we did</p>
-        <h2 class="t40">Basics first, then the <em>pages</em></h2>
-      </div>
-      <ul class="did">
-        <li class="row"><span class="num">01</span><p>The site had no SEO plugin and no H1s, so that got fixed first.</p></li>
-        <li class="row"><span class="num">02</span><p>The service list on the Google Business Profile became the site's service pages.</p></li>
-        <li class="row"><span class="num">03</span><p>Service and area pages link to each other and carry Service schema.</p></li>
-      </ul>
-    </div>
-    <div class="rail csbar">
-      <a href="../case-studies.html">&#8592; Back to all case studies</a>
     </div>
   </section>
 
@@ -468,7 +325,7 @@
     {
       "@type": "Article",
       "headline": "Always Best Moving, 29 to 82 top 3 spots on best movers vancouver",
-      "description": "Always Best Moving on Google Maps for best movers vancouver, same 169 points over 323.27 km²: placed 4th on average rank 7.88 with top 3 in 29 spots on 16 November 2026, placed 3rd on average rank 5.01 with top 3 in 82 spots on 19 December 2026. Earlier, on 186.25 km²: 4th on 7.69 on 10 October, 3rd on 4.37 on 3 November. Google search clicks went from 27 in June 2026 to 104 in November. Google Business Profile, July to November 2026: 459 interactions, up 10.1%, and 168 website clicks, up 24.4%.",
+      "description": "Always Best Moving went from 29 to 82 top 3 spots out of 169 on Google Maps for best movers vancouver, 16 November to 19 December 2026, and from 4th to 3rd. Google search clicks went from 27 in June to 104 in November.",
       "image": [
         "https://rgresults.ca/assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-11-16-4th.jpg",
         "https://rgresults.ca/assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-12-19-3rd.jpg",
@@ -503,22 +360,6 @@
   "use strict";
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
-  /* wide screenshots on a phone open on their right edge, where the
-     highlighted month sits. No-op when the image fits. */
-  function panToEnd() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end]"), function (el) {
-      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = el.scrollWidth; }
-    });
-    /* data-pan-at: open at that share of the width (0.5 = the middle,
-       where September, the best month, sits on the GBP charts). */
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-at]"), function (el) {
-      var x = el.scrollWidth - el.clientWidth;
-      if (x > 0) { el.scrollLeft = Math.round(x * parseFloat(el.getAttribute("data-pan-at"))); }
-    });
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end] img, [data-pan-at] img"), function (img) {
-    if (img.complete) { panToEnd(); } else { img.addEventListener("load", panToEnd); }
-  });
 })();
 </script>
 

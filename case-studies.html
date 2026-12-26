@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/logos/marquee/rg-favicon.png" sizes="any">
 <title>Case studies | RG Marketing</title>
-<meta name="description" content="RG Marketing case studies. Before and after LeadSnap scans, Google Ads leads and calls from Google for real local businesses, with the keyword and dates on every card.">
+<meta name="description" content="RG Marketing case studies. Real local businesses, the words their customers search, and where they show up on Google before and after. Phone calls and leads included.">
 <link rel="canonical" href="https://rgresults.ca/case-studies">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RG Marketing">
 <meta property="og:title" content="RG Marketing | Case Studies">
-<meta property="og:description" content="Before and after LeadSnap scans, Google Ads leads and calls from Google for real local businesses. Keyword and dates on every card.">
+<meta property="og:description" content="Real local businesses, the words their customers search, and where they show up on Google before and after.">
 <meta property="og:url" content="https://rgresults.ca/case-studies">
 <meta property="og:image" content="https://rgresults.ca/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,65 +21,103 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="assets/site.css?v=2026-12-24">
+<link rel="stylesheet" href="assets/story.css?v=2026-12-25c">
 
 <style>
-/* ---- page-local only. Tokens and every shared component (.strip, .proof,
-   .gbp, .ba, .rc, .quote, .band, footer) come from assets/site.css ---- */
-
-/* hero: the centred head, then the stat strip at full rail */
-.hero .hero-in>.strip{justify-self:stretch;width:100%;margin-top:12px}
-
-/* filter bar */
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:var(--head-end)}
-.filt{font:500 14px/1 var(--sans);letter-spacing:-.02em;cursor:pointer;color:var(--muted);
-  background:var(--chip);border:0;border-radius:var(--pill);padding:8px 14px;transition:background .2s,color .2s;
+/* page-only. The before and after pieces come from assets/story.css */
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px clamp(28px,5vw,72px);align-items:end}
+.lead .st-h1+.st-h1{color:var(--g)}
+.lead .st-lede{margin:0 0 24px}
+.story .lead+*{margin-top:0}
+#list{padding-top:0}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:28px}
+.filt{font:500 15px/1 var(--sans);letter-spacing:-.02em;cursor:pointer;color:var(--body);
+  background:rgba(255,255,255,.6);border:0;border-radius:var(--pill);padding:8px 18px;transition:background .2s,color .2s;
   display:inline-flex;align-items:center;min-height:44px}
-.filt:hover{color:var(--ink)}
-.filt[aria-pressed="true"]{background:var(--ink);color:var(--raised)}
-.filt-count{font-size:13px;color:var(--faint);margin:0 0 0 auto;white-space:nowrap}
-.rc-grid li[hidden]{display:none}
-.rc-grid>li{display:flex;min-width:0}
-.rc-grid>li>.rc{width:100%}
+.filt:hover{background:#fff;color:var(--ink)}
+.filt[aria-pressed="true"]{background:var(--ink);color:#fff}
+.filt-count{font-size:15px;color:var(--muted);margin:0 0 0 auto;white-space:nowrap}
 
-/* result card: kpi values can carry an arrow, so they step down a size */
-.rc-kpis dd{font-size:16px;line-height:1.25}
-/* every thumb the same square well; the map sits inside it, contained */
-.rc-thumb{position:relative;aspect-ratio:1/1;padding:0}
-.rc-thumb img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}
-.rc-kpis dd .was{color:var(--bad)}.rc-kpis dd .now{color:var(--good)}
-.rc-kpis dd .to{color:var(--faint);margin:0 .15em}
-.rc-body .mono{margin:0}
-.rc-go svg{width:14px;height:14px}
-.band-logo img[src*="white"]{filter:none}
+.cls{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,2.4vw,28px)}
+.cls>li[hidden]{display:none}
+.cl{position:relative;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);grid-template-rows:auto 1fr;
+  grid-template-areas:"who map" "won map";gap:24px clamp(24px,3.4vw,48px);
+  background:#fff;border-radius:clamp(22px,2.6vw,34px);padding:clamp(18px,2.4vw,32px);
+  box-shadow:0 1px 2px rgba(11,11,10,.05),0 60px 90px -60px rgba(11,11,10,.35)}
+.cl-who{grid-area:who;padding:8px 0 0 4px}
+.cl-map{grid-area:map;min-width:0;display:grid;gap:14px;align-content:start}
+.cl-won{grid-area:won;align-self:end;padding:0 0 4px 4px}
+.cl h3{font-size:clamp(28px,2.6vw,36px);line-height:1.04;letter-spacing:-.045em}
+.cl-who p{margin:10px 0 0;font-size:17px;line-height:1.4;color:var(--muted)}
+.cl .sbar{box-shadow:none;background:#f6f7f9;border-color:transparent;font-size:clamp(18px,1.7vw,21px);padding-block:13px;justify-self:start}
+.cl-q{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.cl-q p{margin:0;order:1;font-size:17px;line-height:1.3;letter-spacing:-.015em;color:var(--muted)}
+.big .cl-q p{order:0}
+.cl .place{font-size:clamp(44px,4.6vw,60px)}
+.cl figcaption{align-items:center;padding:14px 18px 12px}
+.cl-won p{margin:0;font-size:18px;line-height:1.45;color:var(--body);max-width:30ch;text-wrap:pretty}
+.wn{display:flex;align-items:flex-end;gap:20px;margin-bottom:14px}
+.wn b{font-size:clamp(56px,5vw,72px);line-height:.82;letter-spacing:-.06em;color:var(--g);font-variant-numeric:tabular-nums}
+.cl-won a{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;font-weight:500;font-size:17px;letter-spacing:-.02em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:5px}
+.cl-won a svg{width:16px;height:16px}
+.cl-won a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.cl:hover .cl-won a{text-decoration-color:currentColor}
+/* calls by month, drawn small */
+.mini{flex:1;display:flex;align-items:flex-end;gap:4px;height:72px;max-width:220px}
+.mini i{flex:1;height:calc(var(--v)*1%);min-height:4px;border-radius:4px;background:#cfe8d6}
+.mini .hi{background:var(--g)}
 
-/* ten cards in rows of three: a flex row centres the last card instead of
-   leaving it stranded on the left (filtered views centre the same way) */
-.rc-grid{display:flex;flex-wrap:wrap;justify-content:center}
-.rc-grid>li{flex:0 0 calc((100% - 2 * var(--gutter)) / 3)}
-/* every kpi tile puts its value on the bottom line, so values in a row align */
-.rc-kpis div{display:flex;flex-direction:column}
-.rc-kpis dd{margin-top:auto;padding-top:4px;white-space:nowrap}
-.rc-kpis dd:has(.to){font-size:14.5px;letter-spacing:-.035em}
-.rc-kpis dd .to{margin:0 .06em}
-@media (min-width:641px){
-  /* reserve two lines for the keyword line and the trade line so the big
-     placing and the kpi tiles line up across a row */
-  .rc-body .mono{min-height:2lh}
-  .rc-line{min-height:2lh}
+/* a filtered list can sit still on screen, so the map never waits for a scroll */
+.cls .is-after img{animation:none}
+
+/* the first one: small map before, big map after */
+.big h3{font-size:clamp(32px,3.4vw,46px)}
+.big .wn b{font-size:clamp(76px,9vw,132px)}
+.big .place{font-size:clamp(56px,5.6vw,76px)}
+@media (min-width:901px){
+  .big .cl{grid-template-columns:minmax(0,.46fr) minmax(0,1fr)}
+  .big .cl-map{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);grid-template-areas:"q a" "b a";grid-template-rows:auto 1fr;column-gap:20px}
+  .big .cl-q{grid-area:q;display:grid;gap:12px;align-self:start;padding-top:8px}
+  .big .cl-q .sbar{justify-self:stretch}
+  .big .duo{display:contents}
+  .big figure{grid-area:b;align-self:end}
+  .big .is-after{grid-area:a}
+  .big .is-after .place{font-size:clamp(76px,8vw,112px)}
+  .big .wn{display:grid;gap:26px;margin-bottom:18px}
+  .big .mini{height:120px;max-width:none;gap:5px}
 }
-@media (max-width:1040px){.rc-grid>li{flex-basis:calc((100% - var(--gutter)) / 2)}}
-@media (max-width:640px){
-  .rc-grid>li{flex-basis:100%}
-  /* one column: the thumb takes the image's own shape, no empty well */
-  .rc-thumb{aspect-ratio:auto;padding:12px}
-  .rc-thumb img{position:static;width:100%;height:auto;max-height:440px}
-}
+/* before and after at the same height: each column is as wide as its own map needs */
+.duo.fit{grid-template-columns:var(--cols)}
+.duo.fit figure{min-width:0}
+
 @media (min-width:1041px){
   .foot{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.2fr);gap:48px 20px}
 }
 .foot .btn-wa-sm{white-space:nowrap;padding:12px 18px}
-@media (max-width:880px){.filt-count{margin-left:0;width:100%}.strip.s3>.kpi:last-child{grid-column:1/-1}}
+.band-logo img[src*="white"]{filter:none}
 
+@media (max-width:900px){
+  .cl,.big .cl{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"who" "map" "won";gap:18px}
+  .lead{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  #grid.cls{margin-inline:-14px}
+  .cl{padding:20px 12px 18px}
+  .cl-who,.cl-won{padding-inline:6px}
+  .cl .sbar{width:100%}
+  .cl-q p{order:0;padding-inline:6px}
+  .cl .duo.fit{grid-template-columns:var(--cols);gap:8px}
+  .cl figcaption{padding:12px 9px 10px;gap:4px}
+  .cl .place{font-size:37px}
+  .cl .when{font-size:14px;white-space:nowrap}
+  .cl-won p{max-width:none}
+  .big .wn b{font-size:72px}
+  .mini{max-width:none}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filt{flex:none}
+  .filt-count{display:none}
+}
 </style>
 <script src="assets/track.js?v=2026-09-17b"></script>
 </head>
@@ -98,26 +136,23 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="story">
 
-  <!-- ============ HERO ============ -->
-  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/*.md (Wed 23 Dec 2026). -->
-  <section class="hero">
-    <div class="rail">
-      <div class="hero-in">
-        <h1 class="pill">Case studies</h1>
-        <h2 class="t56">Read <em>this</em>.</h2>
-        <p class="lede">Real LeadSnap scans. Keyword and dates on every card.</p>
+  <!-- Numbers: seo-board/site-rebuild-2026-12-23/clients/*.md -->
+  <section>
+    <div class="rail lead">
+      <div>
+        <h1 class="st-h1">Case studies</h1>
+        <h2 class="st-h1">Read this.</h2>
+      </div>
+      <div>
+        <p class="st-lede">Each dot is someone searching Google from that spot, and the number is where the business shows up. Red means customers can't find them. Green means they're in the top 3.</p>
         <a class="btn" href="free-analysis.html">Get your free 3 minute analysis <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- ============ FILTER BAR + RESULT CARDS ============ -->
-  <!-- Thumbs are single-rectangle LeadSnap map panel crops (After state), or the calls
-       chart where the win is calls. object-fit:contain, never cropped or stretched.
-       Western Provincial Movers: no card until a complete December chart exists. -->
-  <section>
+  <section id="list">
     <div class="rail">
       <div class="filters" role="group" aria-label="Filter case studies by category">
         <button class="filt" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -131,189 +166,239 @@
         <p class="filt-count" id="count" aria-live="polite">Showing 10 of 10</p>
       </div>
 
-      <ul class="rc-grid" id="grid">
-    <li data-cat="mover">
-      <a class="rc" href="case-studies/local-movers.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-12-14-1st.jpg" width="682" height="908" loading="lazy" decoding="async" alt="LeadSnap map for movers surrey on Monday 14 December 2026, Local Pack, mostly green, placed 1st">
-        </div>
-        <div class="rc-body">
-          <p class="mono">movers surrey &middot; Local Pack</p>
-          <p class="rc-big"><span class="was">11th</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
-          <h3 class="rc-name">Local Movers Surrey Ltd</h3>
-          <p class="rc-line">Mover in Surrey BC. Apr 7 to Dec 14, 2026.</p>
-          <dl class="rc-kpis">
-          <div><dt>Ads leads, Nov</dt><dd>68</dd></div>
-          <div><dt>Calls, Oct</dt><dd>73</dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
-    <li data-cat="insurance">
-      <a class="rc" href="case-studies/sharon-babaeva.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/sharon/map-life-insurance-agent-richmond-hill-maps-2026-12-21-2nd.jpg" width="714" height="810" loading="lazy" decoding="async" alt="LeadSnap map for life insurance agent richmond hill on Monday 21 December 2026, Google Maps, pins between 1 and 7, placed 2nd">
-        </div>
-        <div class="rc-body">
-          <p class="mono">life insurance agent richmond hill &middot; Google Maps</p>
-          <p class="rc-big"><span class="was">53rd</span><span class="to">&rarr;</span><wbr><span class="now">2nd</span></p>
-          <h3 class="rc-name">Sharon Babaeva</h3>
-          <p class="rc-line">Life insurance agent in Richmond Hill ON. Nov 27 to Dec 21, 2026.</p>
-          <dl class="rc-kpis">
-          <div><dt>Top 3%</dt><dd><span class="was">0%</span><span class="to">&rarr;</span><span class="now">47.34%</span></dd></div>
-          <div><dt>Local Pack place, Dec 21</dt><dd>1st</dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
-    <li data-cat="flooring">
-      <a class="rc" href="case-studies/toronto-restoration.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/trs/trs-gbp-calls-2026-jul-nov-best-nov-33.jpg" width="1235" height="636" loading="lazy" decoding="async" alt="Google Business Profile calls chart for Toronto Restoration Services, July to November 2026, November highlighted at 33">
-        </div>
-        <div class="rc-body">
-          <p class="mono">calls from Google, Nov 2026</p>
-          <p class="rc-big">33</p>
-          <h3 class="rc-name">Toronto Restoration Services</h3>
-          <p class="rc-line">Floor refinisher in Toronto ON. Best month in 18 months.</p>
-          <dl class="rc-kpis">
-          <div><dt>Calls, Jul to Nov (+85.1%)</dt><dd>87</dd></div>
-          <div><dt>hardwood floor refinishing near me</dt><dd>1st</dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
-    <li data-cat="drainage">
-      <a class="rc" href="case-studies/mamba-drainage.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/mamba/map-drainage-vancouver-localpack-2026-04-04-1st.jpg" width="1000" height="789" loading="lazy" decoding="async" alt="LeadSnap map for drainage vancouver on Saturday 4 April 2026, yellow and green across Vancouver, placed 1st">
-        </div>
-        <div class="rc-body">
-          <p class="mono">drainage vancouver &middot; Google Maps</p>
-          <p class="rc-big"><span class="was">10th</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
-          <h3 class="rc-name">Mamba Drainage Services</h3>
-          <p class="rc-line">Drainage company in Vancouver BC. Jan 22 to Apr 4, 2026.</p>
-          <dl class="rc-kpis">
-          <div><dt>Search clicks, 3 months (129 a year before)</dt><dd>393</dd></div>
-          <div><dt>drainage services vancouver, Dec 18</dt><dd>1st</dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
-    <li data-cat="painter">
-      <a class="rc" href="case-studies/picasshome.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/picasshome/map-painters-vancouver-maps-2026-07-02-2nd.jpg" width="1000" height="880" loading="lazy" decoding="async" alt="LeadSnap map for painters vancouver on Thursday 2 July 2026, Google Maps, green through the middle, placed 2nd">
-        </div>
-        <div class="rc-body">
-          <p class="mono">painters vancouver &middot; Google Maps</p>
-          <p class="rc-big"><span class="was">36th</span><span class="to">&rarr;</span><wbr><span class="now">2nd</span></p>
-          <h3 class="rc-name">Picasshome Painting</h3>
-          <p class="rc-line">Painter in Vancouver BC. Nov 19, 2025 to Jul 2, 2026.</p>
-          <dl class="rc-kpis">
-          <div><dt>Profile interactions, Jul to Nov (+105.2%)</dt><dd>398</dd></div>
-          <div><dt>painters near me, Dec 21</dt><dd>1st</dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
-    <li data-cat="mover">
-      <a class="rc" href="case-studies/always-best-moving.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-12-19-3rd.jpg" width="1000" height="1215" loading="lazy" decoding="async" alt="LeadSnap map for best movers vancouver on Saturday 19 December 2026, Google Maps, mostly green and yellow, placed 3rd">
-        </div>
-        <div class="rc-body">
-          <p class="mono">best movers vancouver &middot; Google Maps</p>
-          <p class="rc-big"><span class="was">4th</span><span class="to">&rarr;</span><wbr><span class="now">3rd</span></p>
-          <h3 class="rc-name">Always Best Moving</h3>
-          <p class="rc-line">Mover in Vancouver BC. Nov 16 to Dec 19, 2026.</p>
-          <dl class="rc-kpis">
-          <div><dt>Top 3 spots of 169</dt><dd><span class="was">29</span><span class="to">&rarr;</span><span class="now">82</span></dd></div>
-          <div><dt>Search clicks, Nov (27 in June)</dt><dd>104</dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
-    <li data-cat="mover">
-      <a class="rc" href="case-studies/ld-movers.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/ld/map-movers-palatine-localpack-2026-11-23-1st.jpg" width="1000" height="1215" loading="lazy" decoding="async" alt="LeadSnap map for movers palatine on Monday 23 November 2026, Local Pack, mostly green, placed 1st">
-        </div>
-        <div class="rc-body">
-          <p class="mono">movers palatine &middot; Local Pack</p>
-          <p class="rc-big"><span class="was">2nd</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
-          <h3 class="rc-name">LD Movers</h3>
-          <p class="rc-line">Mover in Illinois. Nov 10 to Nov 23, 2026.</p>
-          <dl class="rc-kpis">
-          <div><dt>Calls, Sep to Oct and Nov</dt><dd><span class="was">5</span><span class="to">&rarr;</span><span class="now">12</span></dd></div>
-          <div><dt>Maps place</dt><dd><span class="was">10th</span><span class="to">&rarr;</span><span class="now">3rd</span></dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
-    <li data-cat="legal">
-      <a class="rc" href="case-studies/serve-ninja.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/serve-ninja/ls-serve-ninja-2026-07-02-maps-process-server-calgary-3rd.jpg" width="920" height="939" loading="lazy" decoding="async" alt="LeadSnap map for process server calgary on Thursday 2 July 2026, Google Maps, green and yellow across Calgary, placed 3rd">
-        </div>
-        <div class="rc-body">
-          <p class="mono">process server calgary &middot; Google Maps</p>
-          <p class="rc-big"><span class="was">10th</span><span class="to">&rarr;</span><wbr><span class="now">3rd</span></p>
-          <h3 class="rc-name">Serve Ninja Legal Support</h3>
-          <p class="rc-line">Process server in Calgary AB. Apr 21 to Jul 2, 2026.</p>
-          <dl class="rc-kpis">
-          <div><dt>Calls, Jul to Nov (+394.1%)</dt><dd>84</dd></div>
-          <div><dt>Best month, Nov</dt><dd>20</dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
-    <li data-cat="painter">
-      <a class="rc" href="case-studies/co-painting.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/co-painting/map-painters-north-york-maps-2026-11-03-1st.jpg" width="648" height="557" loading="lazy" decoding="async" alt="LeadSnap map for painters north york on Tuesday 3 November 2026, Google Maps, mostly green, placed 1st">
-        </div>
-        <div class="rc-body">
-          <p class="mono">painters north york &middot; Google Maps</p>
-          <p class="rc-big"><span class="was">14th</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
-          <h3 class="rc-name">Co Painting</h3>
-          <p class="rc-line">Painter in North York ON. Jun 19 to Nov 3, 2026.</p>
-          <dl class="rc-kpis">
-          <div><dt>Top 3%</dt><dd><span class="was">1.78%</span><span class="to">&rarr;</span><span class="now">84.02%</span></dd></div>
-          <div><dt>Market share</dt><dd>100%</dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
-    <li data-cat="refinishing">
-      <a class="rc" href="case-studies/everfinish.html">
-        <div class="rc-thumb">
-          <img src="assets/proof/2026-12/everfinish/map-kcr-vaughan-localpack-2026-11-03-1st.jpg" width="1000" height="834" loading="lazy" decoding="async" alt="LeadSnap map for kitchen cabinet refinishing vaughan on Tuesday 3 November 2026, Local Pack, mostly green, placed 1st">
-        </div>
-        <div class="rc-body">
-          <p class="mono">kitchen cabinet refinishing vaughan &middot; Local Pack</p>
-          <p class="rc-big"><span class="was">4th</span><span class="to">&rarr;</span><wbr><span class="now">1st</span></p>
-          <h3 class="rc-name">Everfinish</h3>
-          <p class="rc-line">Cabinet refinisher in Vaughan ON. Oct 15 to Nov 3, 2026.</p>
-          <dl class="rc-kpis">
-          <div><dt>Top 3%</dt><dd><span class="was">19.53%</span><span class="to">&rarr;</span><span class="now">76.92%</span></dd></div>
-          <div><dt>Maps, Nov 30</dt><dd>1st (2.22)</dd></div>
-          </dl>
-          <span class="rc-go">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </li>
+      <ul class="cls" id="grid">
+        <li data-cat="mover" class="big">
+          <article class="cl">
+            <div class="cl-who"><h3>Local Movers Surrey Ltd</h3><p>Movers in Surrey, BC</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On a normal Google search</p><div class="sbar stack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>movers surrey</span><span class="vol"><b>3,600</b> searches a month</span></div></div>
+              <div class="duo fit" style="--cols:1fr 1fr">
+            <figure>
+              <figcaption><span class="place">11th</span><span class="when">Before<br>Apr 7</span></figcaption>
+              <img src="assets/proof/2026-12/local-movers/s-before-2026-04-07.jpg" width="256" height="334" style="--ar:644/840" decoding="async" alt="Google results for movers surrey on April 7, 2026. The dots are red on the west side of Surrey and yellow on the east side.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">1st</span><span class="when">After<br>Dec 14</span></figcaption>
+              <img src="assets/proof/2026-12/local-movers/s-after-2026-12-14.jpg" width="644" height="840" style="--ar:644/840" decoding="async" alt="The same search on December 14, 2026. Almost every dot from New Westminster down to White Rock is green.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>73</b><div class="mini" role="img" aria-label="Phone calls from Google by month, December 2025 to November 2026, highest in October at 73"><i style="--v:7"></i><i style="--v:5"></i><i style="--v:4"></i><i style="--v:22"></i><i style="--v:27"></i><i style="--v:37"></i><i style="--v:52"></i><i style="--v:56"></i><i style="--v:90"></i><i style="--v:51"></i><i class="hi" style="--v:100"></i><i style="--v:99"></i></div></div>
+              <div><p>phone calls from Google in October. Last December it was 5.</p>
+              <a href="case-studies/local-movers.html" aria-label="Local Movers Surrey Ltd: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
+        <li data-cat="insurance">
+          <article class="cl">
+            <div class="cl-who"><h3>Sharon Babaeva</h3><p>Life insurance agent in Richmond Hill, Ontario</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>life insurance agent richmond hill</span></div></div>
+              <div class="duo fit" style="--cols:0.911fr 0.911fr">
+            <figure>
+              <figcaption><span class="place">53rd</span><span class="when">Before<br>Nov 27</span></figcaption>
+              <img src="assets/proof/2026-12/sharon/s-before-2026-11-27.jpg" width="472" height="518" style="--ar:472/518" loading="lazy" decoding="async" alt="Google Maps results for life insurance agent richmond hill on November 27, 2026. Every dot is red.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">2nd</span><span class="when">After<br>Dec 21</span></figcaption>
+              <img src="assets/proof/2026-12/sharon/s-after-2026-12-21.jpg" width="674" height="740" style="--ar:674/740" loading="lazy" decoding="async" alt="The same search on December 21, 2026. The dots are green and yellow, between 1st and 7th everywhere.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>1st</b></div>
+              <div><p>on a normal Google search for the same words, above two agencies with hundreds more reviews.</p>
+              <a href="case-studies/sharon-babaeva.html" aria-label="Sharon Babaeva: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
+        <li data-cat="flooring">
+          <article class="cl">
+            <div class="cl-who"><h3>Toronto Restoration Services</h3><p>Hardwood floor refinishing in Toronto</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>hardwood floor refinishing</span><span class="vol"><b>3,600</b> searches a month in Canada</span></div></div>
+              <div class="duo fit" style="--cols:1.270fr 1.143fr">
+            <figure>
+              <figcaption><span class="place">3rd</span><span class="when">Before<br>Dec 1</span></figcaption>
+              <img src="assets/proof/2026-12/trs/s-list-before.jpg" width="673" height="530" style="--ar:673/530" loading="lazy" decoding="async" alt="Google Maps results for hardwood floor refinishing on December 1, 2026. Green in the middle of Toronto with red along the top and bottom.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">1st</span><span class="when">After<br>Dec 14</span></figcaption>
+              <img src="assets/proof/2026-12/trs/s-list-after.jpg" width="648" height="567" style="--ar:648/567" loading="lazy" decoding="async" alt="The same search on December 14, 2026. More green and yellow around the middle and less red.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>33</b><div class="mini" role="img" aria-label="Phone calls from Google by month, December 2025 to November 2026, highest in November at 33"><i style="--v:18"></i><i style="--v:15"></i><i style="--v:21"></i><i style="--v:30"></i><i style="--v:42"></i><i style="--v:30"></i><i style="--v:45"></i><i style="--v:42"></i><i style="--v:36"></i><i style="--v:33"></i><i style="--v:52"></i><i class="hi" style="--v:100"></i></div></div>
+              <div><p>phone calls from Google in November, the best month in a year and a half.</p>
+              <a href="case-studies/toronto-restoration.html" aria-label="Toronto Restoration Services: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
+        <li data-cat="drainage">
+          <article class="cl">
+            <div class="cl-who"><h3>Mamba Drainage Services</h3><p>Drainage company in Vancouver</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>drainage vancouver</span></div></div>
+              <div class="duo fit" style="--cols:1.362fr 1.422fr">
+            <figure>
+              <figcaption><span class="place">10th</span><span class="when">Before<br>Jan 22</span></figcaption>
+              <img src="assets/proof/2026-12/mamba/s-list-before.jpg" width="960" height="705" style="--ar:960/705" loading="lazy" decoding="async" alt="Google Maps results for drainage vancouver on January 22, 2026. Most of Vancouver is covered in red 20s.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">1st</span><span class="when">After<br>Apr 4</span></figcaption>
+              <img src="assets/proof/2026-12/mamba/s-list-after.jpg" width="950" height="668" style="--ar:950/668" loading="lazy" decoding="async" alt="The same search on April 4, 2026. No red left, green across the south and yellow along the top.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>393</b></div>
+              <div><p>people clicked through to the website from Google in 3 months. A year earlier it was 129.</p>
+              <a href="case-studies/mamba-drainage.html" aria-label="Mamba Drainage Services: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
+        <li data-cat="painter">
+          <article class="cl">
+            <div class="cl-who"><h3>Picasshome Painting</h3><p>Painters in Vancouver</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>painters vancouver</span><span class="vol"><b>1,900</b> searches a month</span></div></div>
+              <div class="duo fit" style="--cols:1.136fr 1.136fr">
+            <figure>
+              <figcaption><span class="place">36th</span><span class="when">Before<br>Nov 2025</span></figcaption>
+              <img src="assets/proof/2026-12/picasshome/s-list-before.jpg" width="1000" height="880" style="--ar:1000/880" loading="lazy" decoding="async" alt="Google Maps results for painters vancouver on November 19, 2025. Nearly every dot is red.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">2nd</span><span class="when">After<br>Jul 2026</span></figcaption>
+              <img src="assets/proof/2026-12/picasshome/s-list-after.jpg" width="1000" height="880" style="--ar:1000/880" loading="lazy" decoding="async" alt="The same search on July 2, 2026. A big block of green 1s through the middle, orange only on the left edge.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>1st</b></div>
+              <div><p>on Google Maps for "painters near me" around the shop on December 21.</p>
+              <a href="case-studies/picasshome.html" aria-label="Picasshome Painting: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
+        <li data-cat="mover">
+          <article class="cl">
+            <div class="cl-who"><h3>LD Movers</h3><p>Movers in Palatine, Illinois</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>movers palatine</span></div></div>
+              <div class="duo fit" style="--cols:0.801fr 0.801fr">
+            <figure>
+              <figcaption><span class="place">10th</span><span class="when">Before<br>Nov 10</span></figcaption>
+              <img src="assets/proof/2026-12/ld-movers/s-list-before.jpg" width="800" height="999" style="--ar:800/999" loading="lazy" decoding="async" alt="Google Maps results for movers palatine on November 10, 2026. Mostly yellow and orange, with 8s to 13s.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">3rd</span><span class="when">After<br>Nov 23</span></figcaption>
+              <img src="assets/proof/2026-12/ld-movers/s-list-after.jpg" width="800" height="999" style="--ar:800/999" loading="lazy" decoding="async" alt="The same search on November 23, 2026. The orange is gone, mostly 3s to 6s.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>12</b></div>
+              <div><p>phone calls from Google in October and 12 more in November. In September, when we started, it was 5.</p>
+              <a href="case-studies/ld-movers.html" aria-label="LD Movers: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
+        <li data-cat="painter">
+          <article class="cl">
+            <div class="cl-who"><h3>Co Painting</h3><p>Painters in North York, Ontario</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>painters north york</span></div></div>
+              <div class="duo fit" style="--cols:1.338fr 1.317fr">
+            <figure>
+              <figcaption><span class="place">14th</span><span class="when">Before<br>Jun 19</span></figcaption>
+              <img src="assets/proof/2026-12/co-painting/s-list-before.jpg" width="882" height="659" style="--ar:882/659" loading="lazy" decoding="async" alt="Google Maps results for painters north york on June 19, 2026. Red all around with a small green spot in the middle.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">1st</span><span class="when">After<br>Nov 3</span></figcaption>
+              <img src="assets/proof/2026-12/co-painting/s-list-after.jpg" width="640" height="486" style="--ar:640/486" loading="lazy" decoding="async" alt="The same search on November 3, 2026. Mostly green 1s and 2s, with some yellow on the left side.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>188</b></div>
+              <div><p>people clicked through to the website from Google in 3 months. In the 3 months before, it was 79.</p>
+              <a href="case-studies/co-painting.html" aria-label="Co Painting: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
+        <li data-cat="legal">
+          <article class="cl">
+            <div class="cl-who"><h3>Serve Ninja Legal Support</h3><p>Process servers in Calgary</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>process server calgary</span><span class="vol"><b>720</b> searches a month</span></div></div>
+              <div class="duo fit" style="--cols:1.292fr 1.261fr">
+            <figure>
+              <figcaption><span class="place">10th</span><span class="when">Before<br>Apr 21</span></figcaption>
+              <img src="assets/proof/2026-12/serve-ninja/s-list-before.jpg" width="977" height="756" style="--ar:977/756" loading="lazy" decoding="async" alt="Google Maps results for process server calgary on April 21, 2026. Mostly orange, with 9s to 12s.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">3rd</span><span class="when">After<br>Jul 2</span></figcaption>
+              <img src="assets/proof/2026-12/serve-ninja/s-list-after.jpg" width="900" height="714" style="--ar:900/714" loading="lazy" decoding="async" alt="The same search on July 2, 2026. Green 2s and 3s on top, yellow 5s at the bottom.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>84</b></div>
+              <div><p>phone calls from Google between July and November. We handed the profile back in August and the calls kept coming.</p>
+              <a href="case-studies/serve-ninja.html" aria-label="Serve Ninja Legal Support: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
+        <li data-cat="refinishing">
+          <article class="cl">
+            <div class="cl-who"><h3>Everfinish</h3><p>Kitchen cabinet refinishing in Vaughan, Ontario</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On a normal Google search</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>kitchen cabinet refinishing vaughan</span></div></div>
+              <div class="duo fit" style="--cols:1.199fr 1.199fr">
+            <figure>
+              <figcaption><span class="place">4th</span><span class="when">Before<br>Oct 15</span></figcaption>
+              <img src="assets/proof/2026-12/everfinish/s-list-before.jpg" width="1000" height="834" style="--ar:1000/834" loading="lazy" decoding="async" alt="Google results for kitchen cabinet refinishing vaughan on October 15, 2026. Mostly yellow 4s and 5s.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">1st</span><span class="when">After<br>Nov 3</span></figcaption>
+              <img src="assets/proof/2026-12/everfinish/s-list-after.jpg" width="1000" height="834" style="--ar:1000/834" loading="lazy" decoding="async" alt="The same search on November 3, 2026. Mostly bright green 1s and 2s.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>1st</b></div>
+              <div><p>on Google Maps for the same words too, as of November 30.</p>
+              <a href="case-studies/everfinish.html" aria-label="Everfinish: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
+        <li data-cat="mover">
+          <article class="cl">
+            <div class="cl-who"><h3>Always Best Moving</h3><p>Movers in Vancouver</p></div>
+            <div class="cl-map">
+              <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>best movers vancouver</span></div></div>
+              <div class="duo fit" style="--cols:0.870fr 0.870fr">
+            <figure>
+              <figcaption><span class="place">4th</span><span class="when">Before<br>Nov 16</span></figcaption>
+              <img src="assets/proof/2026-12/abm/s-list-before.jpg" width="800" height="920" style="--ar:800/920" loading="lazy" decoding="async" alt="Google Maps results for best movers vancouver on November 16, 2026. Yellow in the north, orange and red across the south and east.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">3rd</span><span class="when">After<br>Dec 19</span></figcaption>
+              <img src="assets/proof/2026-12/abm/s-list-after.jpg" width="800" height="920" style="--ar:800/920" loading="lazy" decoding="async" alt="The same search on December 19, 2026. Mostly green 3s, with yellow in the south and a few red dots.">
+            </figure>
+          </div>
+            </div>
+            <div class="cl-won">
+              <div class="wn"><b>82</b></div>
+              <div><p>green dots on the map now, so they're in the top 3 there. A month earlier it was 29.</p>
+              <a href="case-studies/always-best-moving.html" aria-label="Always Best Moving: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+          </article>
+        </li>
       </ul>
-      <p class="tiny" id="empty" style="display:none">No case studies in that category yet.</p>
+      <p id="empty" style="display:none">No case studies in that category yet.</p>
     </div>
   </section>
 

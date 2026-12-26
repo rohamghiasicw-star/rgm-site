@@ -18,68 +18,103 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Source+Serif+4:ital,wght@1,500&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=2026-12-24">
-<link rel="stylesheet" href="assets/proof-dash.css?v=2026-12-24b">
+<link rel="stylesheet" href="assets/story.css?v=2026-12-25c">
 <style>
-/* ---------------------------------------------------------------
-   PAGE-SPECIFIC ONLY. Tokens and every shared component (.strip,
-   .proof, .ba, .card, .band, footer) live in assets/site.css.
-   --------------------------------------------------------------- */
-
-/* hero: centred, opt-in under the copy, result strip under that */
-#signup{padding-bottom:var(--head-end)}
-.hero-sub{max-width:60ch}
-.hero-bill{font-weight:500;font-size:16px;color:var(--ink);max-width:52ch;letter-spacing:-.02em}
-.hero-form{width:100%;max-width:440px}
-.form-note{font-size:13px;color:var(--faint);margin-top:10px}
-.hero-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;font-size:14px;color:var(--muted)}
-.byline{font-size:13px;color:var(--faint);margin:0}
-.byline a{color:var(--ink);text-underline-offset:3px}
-#results{padding-block:0 8px}
-@media (max-width:880px){.strip.s3>:last-child:nth-child(odd){grid-column:1/-1}}
-@media (max-width:430px){.inline-form .field{min-width:0}.hero-form .btn{width:100%}}
-
-/* proof column: map cards and the Ads card share one gap */
-.proof-col{display:grid;gap:var(--gutter)}
-.proof-col>.ba+.ba{margin-top:0}
-.sub-head{margin:28px 0 0}
-.sub-head p{color:var(--muted);max-width:64ch;margin:8px 0 0}
-
-/* before/after map cards: business row in the left column (homepage pattern) */
-.ba-who{display:flex;align-items:center;gap:12px;background:var(--inset);border-radius:12px;padding:12px 14px}
-.ba-mk{width:44px;height:44px;border-radius:10px;flex:none;background:#fff;border:1px solid var(--line);
-  display:grid;place-items:center;overflow:hidden}
-.ba-mk img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}
-.ba-when{margin:2px 0 0;color:var(--faint)}
-.ba-side>.seg{align-self:flex-start;margin-bottom:6px}
-
-/* what the work covers + timing */
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter);align-items:stretch}
-.facts .card{text-align:left;--jc:normal;--mi:0}
-.facts .card ul{margin:14px 0 0;padding-left:18px;display:grid;gap:10px}
-.facts .card li{color:var(--body);font-size:16px;line-height:1.5}
-.facts .card li b{color:var(--ink);font-weight:500}
-.facts-note{margin:var(--gutter) auto 0;max-width:62ch;text-align:center;font-size:15px;color:var(--muted)}
-.facts-note a{color:var(--ink);text-underline-offset:3px}
-@media (max-width:880px){.facts{grid-template-columns:minmax(0,1fr)}}
-/* 2026-12-24 review: the two fact cards stack full width. The list runs in 2
-   columns, the timing card shows its 3 results as inset tiles, so neither card
-   carries a block of dead white space under a short list. */
-.facts{grid-template-columns:minmax(0,1fr)}
-.facts .timing ul{list-style:none;padding-left:0;gap:12px}
-.facts .timing li{background:var(--inset);border-radius:12px;padding:16px 18px;font-size:15px}
-.facts .timing li b{display:block;font:500 18px/1.25 var(--sans);letter-spacing:-.03em;margin-bottom:6px}
-.facts .timing .facts-note{margin:18px 0 0;max-width:none;text-align:left}
-@media (min-width:881px){
-  .facts .card:first-child ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:12px}
-  .facts .timing ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* before and after at the same height: each column is as wide as its own map needs */
+.duo.fit{grid-template-columns:var(--cols)}
+.duo.fit figure{min-width:0}
+/* small map before, big map after */
+@media (min-width:821px){
+  .grow{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);grid-template-areas:"q a" "n a" "b a";grid-template-rows:auto 1fr auto;gap:0 clamp(16px,2vw,28px)}
+  .grow .stage-top{grid-area:q;display:grid;gap:14px;padding-bottom:0}
+  .grow .duo{display:contents}
+  .grow figure{grid-area:b}
+  .grow .is-after{grid-area:a}
+  .grow .is-after .place{font-size:clamp(84px,9vw,124px)}
+  .grow .stage-note{grid-area:n;padding:22px 10px}
 }
 
+.top .st-lede{max-width:52ch}
+.top .bill{margin:16px 0 0;font-size:17px;line-height:1.5;color:var(--ink);max-width:50ch;text-wrap:pretty}
+.top form{margin-top:28px;max-width:500px}
+.form-note{font-size:15px;color:var(--muted);margin-top:10px;width:100%}
+.byline{font-size:15px;color:var(--muted);margin:22px 0 0}
+.byline a,.st-p a,.more a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line-2)}
+.story .rail>.more,.more{margin:20px 0 0;font-size:17px}
+.more a{display:inline-block;padding-block:9px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.more svg{width:16px;height:16px;vertical-align:-2px;margin-left:9px}
+.stage+.st-p,.mo+.st-p{margin-top:32px}
+.mo-top{justify-content:flex-start;gap:16px clamp(20px,3vw,40px)}
+.view{display:grid;gap:14px;min-width:0;background:#fff;border-radius:clamp(22px,2.6vw,34px);padding:clamp(14px,1.6vw,20px);
+  box-shadow:0 1px 2px rgba(11,11,10,.05),0 60px 90px -60px rgba(11,11,10,.35)}
+.view .sbar{box-shadow:none;background:#f6f7f9;border-color:transparent;font-size:clamp(18px,1.7vw,21px);padding-block:13px}
+.view .place{font-size:clamp(52px,5vw,64px)}
+.view figcaption{align-items:center;padding:14px 18px 12px}
+.split.wide-l{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.split.wide-r{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
 
-.faq-list{display:grid;gap:var(--list-gap)}
+/* questions */
+.qa{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+.faq-list{display:grid}
+.faq-list details{background:none;border:0;border-top:1px solid var(--line-2);border-radius:0;padding:24px 0}
+.faq-list summary{font-size:clamp(20px,1.9vw,24px);line-height:1.25;letter-spacing:-.035em}
+.faq-list details p{font-size:17px;line-height:1.55;margin-top:10px;max-width:60ch;color:var(--body);text-wrap:pretty}
+@media (min-width:821px){.qa>div:first-child{position:sticky;top:110px}}
+@media (max-width:820px){.qa,.split.wide-l,.split.wide-r{grid-template-columns:minmax(0,1fr)}.split.wide-l .view{order:1}}
+@media (max-width:640px){
+  .view{margin-inline:-8px}
+  .duo.fit{grid-template-columns:minmax(0,1fr)}
+  .story .more{font-size:16px}
+}
+@media (max-width:430px){.inline-form .field{min-width:0;flex-basis:100%}.top .btn-form{width:100%}}
+@media (min-width:1041px){.foot{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) minmax(0,1.2fr)}}
+.foot .btn-wa-sm{white-space:nowrap;padding:12px 18px}
 .band-logo img[src*="white"]{filter:none}
 
-/* footer: a sixth column (Services) joins the five */
-@media (min-width:1041px){.foot{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) minmax(0,1.2fr)}}
+/* the Google page we're working on, drawn */
+.gp{background:#fff;border-radius:clamp(22px,2.6vw,34px);padding:clamp(16px,1.8vw,24px);box-shadow:0 1px 2px rgba(11,11,10,.05),0 60px 90px -60px rgba(11,11,10,.35)}
+.gp .sbar{box-shadow:none;background:#f6f7f9;border-color:transparent;font-size:19px;padding-block:13px}
+.gp-map{display:block;width:100%;height:auto;margin:14px 0;border-radius:18px}
+.gp ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gp li,.gp-web{border-radius:16px;padding:13px 16px;font-size:17px;line-height:1.3;letter-spacing:-.02em;color:var(--muted)}
+.gp li{display:grid;grid-template-columns:22px 1fr;align-items:center}
+.gp .me{background:var(--g-soft);color:#10331d}
+.gp .me b,.gp-web b{color:var(--g)}
+.gp-web{margin-top:10px;display:grid;gap:2px}
+.gp-web u{color:#1a0dab;text-decoration:none;font-size:19px}
+.gp-web span{color:#33523d}
+
+/* how long it took, drawn to scale */
+.time{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:clamp(22px,3vw,44px);background:#fff;border-radius:clamp(22px,2.6vw,34px);box-shadow:0 1px 2px rgba(11,11,10,.05),0 60px 90px -60px rgba(11,11,10,.35);display:grid;gap:clamp(26px,3vw,38px)}
+.time li{display:grid;gap:10px}
+.time p{margin:0;font-size:clamp(17px,1.5vw,19px);line-height:1.45;color:var(--body)}
+.time p b{color:var(--ink)}
+.time div{position:relative;display:flex;align-items:center;gap:14px}
+.time .in{position:absolute;left:clamp(14px,1.6vw,22px);color:#fff}
+.time i{flex:0 0 calc(var(--w)*1%);height:clamp(40px,4.6vw,60px);border-radius:14px;background:var(--g)}
+.time div b{font-size:clamp(30px,3.8vw,50px);line-height:1;letter-spacing:-.05em;color:var(--ink);white-space:nowrap}
+
+/* the 4 steps, drawn as the dots on the map */
+.steps{list-style:none;margin:clamp(28px,3.4vw,48px) 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
+.steps li{--d:84px;position:relative;text-wrap:pretty;counter-increment:s;font-size:17px;line-height:1.5;color:var(--body)}
+.steps li::before,.steps li::after{box-sizing:border-box}
+.steps li::before{content:counter(s);position:relative;z-index:1;display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;background:var(--c);border:3px solid var(--ink);
+  font-size:40px;line-height:1;letter-spacing:-.04em;font-weight:500;color:var(--ink)}
+.steps li::after{content:"";position:absolute;top:calc(var(--d)/2 - 2px);left:var(--d);width:calc(100% - var(--d) + clamp(20px,2.4vw,32px));height:3px;background:var(--ink)}
+.steps li:last-child::after{display:none}
+.steps li:nth-child(1){--c:#f0463c}.steps li:nth-child(2){--c:#ff9d2e}.steps li:nth-child(3){--c:#f7f02c}.steps li:nth-child(4){--c:#35e01f}
+.steps strong{display:block;margin:20px 0 6px;font-size:21px;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.talk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px;font-size:16px;color:var(--muted)}
+#ads .mo-say{font-weight:500;font-size:clamp(24px,3.2vw,40px);line-height:1.1;letter-spacing:-.045em;max-width:20ch}
+@media (max-width:900px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .steps li{--d:60px;display:grid;grid-template-columns:var(--d) minmax(0,1fr);column-gap:18px;padding-bottom:30px}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{grid-row:1/3;font-size:28px}
+  .steps li::after{top:var(--d);left:calc(var(--d)/2 - 1px);width:3px;height:calc(100% - var(--d))}
+  .steps strong{margin:4px 0 6px}
+}
+@media (max-width:1200px){.story .mo-bars li,.story .trio .mo-bars li{font-size:14px}.mo-bars li span{margin-inline:-8px}}
 </style>
 <script src="assets/track.js?v=2026-09-17b"></script>
 <script src="assets/ui.js?v=2026-10-06" defer></script>
@@ -118,7 +153,7 @@
       "name": "How long does SEO take for movers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Weeks if you're close, months if you're far back. We give you a real date after we've scanned your area."
+        "text": "Weeks if you're close, months if you're far back. We give you a real date after we've checked your area."
       }
     },
     {
@@ -134,7 +169,7 @@
       "name": "Does SEO still work now that Google and ChatGPT give AI answers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For movers, yes. Searches like \"movers surrey\" still show the map pack, and across 4 studies they got an AI Overview only 0 to 15% of the time. So we rank you on Google first, then work on the AI answers."
+        "text": "For movers, yes. Searches like \"movers surrey\" still show the map with 3 businesses on it, and across 4 studies an AI answer sat on top only 0 to 15% of the time. So we get you found on Google first, then work on the AI answers."
       }
     },
     {
@@ -142,7 +177,7 @@
       "name": "Why do moving brokers outrank local movers on Google?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A broker builds one big site with a page for every city, and that wins blue links, but Google ranks the map pack on distance, relevance and how well known the business is, so a mover that really works in the area can win there."
+        "text": "A broker builds one big site with a page for every city, and that wins the website links. The map goes by how close you are, whether you do that job and how well known you are, so a mover that really works in the area can win there."
       }
     },
     {
@@ -170,30 +205,27 @@
   </div>
 </header>
 
-<main>
+<main class="story">
 
 <!-- ============ 1. HERO ============
-     Seed (google-vs-ai-slop rule 5): Local Movers Surrey Ltd, 68 Google Ads
-     leads in Nov 2026 and 11th to 1st on "movers surrey" (Apr 7 to Dec 14).
-     Source: seo-board/site-rebuild-2026-12-23/clients/local-movers.md. -->
-<section class="hero" id="signup">
-  <div class="rail">
-    <div class="stack">
-      <div><span class="pill">For moving companies</span></div>
-      <h1 class="t56">SEO for <em>Movers</em></h1>
-      <p class="lede hero-sub">SEO for movers is the work that gets your moving company onto the
+     Source for every number: seo-board/site-rebuild-2026-12-23/clients/local-movers.md, abm.md, ld-movers.md -->
+<section class="top" id="signup">
+  <div class="rail split">
+    <div>
+      <h1 class="st-h1">SEO for Movers</h1>
+      <p class="st-lede">SEO for movers is the work that gets your moving company onto the
         map Google shows when someone types "movers" and their city, and your website onto page
         one under it. We do it, plus Google Ads, for movers in BC and the Chicago suburbs.</p>
-      <p class="hero-bill">It's billed month to month, so you can leave whenever it stops being
+      <p class="bill">It's billed month to month, so you can leave whenever it stops being
         worth it. Start with a free 3 minute video of where you rank.</p>
 
-      <form class="inline-form hero-form" id="optin" novalidate="">
+      <form class="inline-form" id="optin" novalidate="">
         <input class="field" id="email" name="email" type="email" inputmode="email" autocomplete="email" aria-label="Your email address" placeholder="name@email.com" required="">
         <button class="btn btn-form" type="submit">Get my free analysis</button>
         <p class="form-note" id="formNote">Nothing to pay. You keep the fix list either way.</p>
       </form>
 
-      <div class="hero-alt">
+      <div class="talk">
         <span>Rather talk first?</span>
         <a class="btn btn-wa btn-wa-sm" href="https://wa.me/19022790345" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.01a9.9 9.9 0 0 0-8.53 14.86L2 22.06l5.33-1.4a9.9 9.9 0 0 0 4.71 1.2h.01a9.9 9.9 0 0 0 9.9-9.9 9.84 9.84 0 0 0-2.9-7.01 9.84 9.84 0 0 0-7.01-2.94Zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1 12.73-10.1 8.15 8.15 0 0 1 2.4 5.81 8.23 8.23 0 0 1-8.15 8.15Zm4.5-6.15c-.24-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.81-.78.97-.15.17-.29.19-.53.07-.25-.13-1.05-.39-1.99-1.24-.74-.65-1.24-1.46-1.38-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.18 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
@@ -201,254 +233,157 @@
         </a>
       </div>
 
-      <p class="byline">By <a href="/about">Roham Ghiasi</a>, RG Marketing. Updated 24 December 2026.</p>
+      <p class="byline">By <a href="/about">Roham Ghiasi</a>, RG Marketing. Updated 25 December 2026.</p>
+    </div>
+    <div class="gp" role="img" aria-label="Drawing of a Google search for movers in your city. Your moving company is first on the map, and your website is the first link under it.">
+      <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>movers in your city</span></div>
+      <svg class="gp-map" viewBox="0 0 480 190" aria-hidden="true"><rect width="480" height="190" fill="#e3efe4"/><path d="M0 142C80 120 120 172 214 150S360 104 480 128V190H0Z" fill="#a9dcea"/><g fill="none" stroke="#fff" stroke-linecap="round"><path stroke-width="9" d="M-10 60 490 24M150-10 196 200M330-10 372 200"/><path stroke-width="5" d="M-10 104 490 78M60-10 92 160M246-10 280 160M430-10 452 160"/></g><g fill="#9aa39c"><path d="M96 88c-13-17-19-26-19-36a19 19 0 0 1 38 0c0 10-6 19-19 36Z"/><path d="M398 116c-13-17-19-26-19-36a19 19 0 0 1 38 0c0 10-6 19-19 36Z"/></g><path fill="#1f8a3f" d="M240 124c-24-31-35-47-35-66a35 35 0 0 1 70 0c0 19-11 35-35 66Z"/><circle cx="96" cy="51" r="7" fill="#fff"/><circle cx="398" cy="79" r="7" fill="#fff"/><text x="240" y="69" text-anchor="middle" font-family="Inter,sans-serif" font-size="30" font-weight="500" fill="#fff">1</text></svg>
+      <ol>
+        <li class="me"><b>1</b><span>Your moving company</span></li>
+        <li><b>2</b><span>Another mover</span></li>
+        <li><b>3</b><span>Another mover</span></li>
+      </ol>
+      <div class="gp-web me"><span>yourmovingcompany.ca</span><u>Movers in Your City</u></div>
     </div>
   </div>
 </section>
 
-<!-- ============ RESULTS STRIP (numbers from clients/local-movers.md and abm.md) ============ -->
-<section id="results" class="pd-sect pd-top" aria-label="Results for movers">
+<!-- ============ 2. PROOF, mover clients only ============ -->
+<section class="st" id="proof">
   <div class="rail">
-    <div class="pd pd3">
-      <a class="w" href="#map-local-movers">
-        <header class="w-top"><span class="w-t">Google Maps, movers surrey</span><span class="w-meta">LeadSnap</span></header>
-        <div class="w-mid"><span class="w-n s"><span class="was">11th</span><span class="to" aria-label="to">&rarr;</span>1st</span></div>
-        <div class="meter">
-          <div class="m-row"><span>Apr 7</span><span class="m-track"><i style="--w:1.18%"></i></span><b>1%</b></div>
-          <div class="m-row on"><span>Dec 14</span><span class="m-track"><i style="--w:84.02%"></i></span><b>84%</b></div>
-        </div>
-        <p class="w-who">Top 3 spots on the map, Local Movers Surrey Ltd</p>
-      </a>
-      <a class="w" href="#ads">
-        <header class="w-top"><span class="w-t">Google Ads leads</span><span class="w-meta">Nov 2026</span></header>
-        <div class="w-mid"><span class="w-n s">68</span><span class="chip up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 8.5 8.5 3M4.2 3h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>up from 13 in May</span></div>
-        <div class="bars mini" role="img" aria-label="leads by month, Apr to Nov"><span title="April 2026: 1 leads" style="--h:3%"><i></i><em>Apr</em></span><span title="May 2026: 13 leads" style="--h:19.1%"><i></i><em>May</em></span><span title="June 2026: 11 leads" style="--h:16.2%"><i></i><em>Jun</em></span><span title="July 2026: 19 leads" style="--h:27.9%"><i></i><em>Jul</em></span><span title="August 2026: 12 leads" style="--h:17.6%"><i></i><em>Aug</em></span><span title="September 2026: 17 leads" style="--h:25.0%"><i></i><em>Sep</em></span><span title="October 2026: 40 leads" style="--h:58.8%"><i></i><em>Oct</em></span><span class="hi" title="November 2026: 68 leads" style="--h:100.0%"><i></i><em>Nov</em></span></div>
-        <p class="w-who">Local Movers Surrey Ltd</p>
-      </a>
-      <a class="w" href="#map-abm">
-        <header class="w-top"><span class="w-t">Google Maps, best movers vancouver</span><span class="w-meta">LeadSnap</span></header>
-        <div class="w-mid"><span class="w-n s"><span class="was">29</span><span class="to" aria-label="to">&rarr;</span>82</span><span class="chip up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 8.5 8.5 3M4.2 3h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>in 33 days</span></div>
-        <div class="meter">
-          <div class="m-row"><span>Nov 16</span><span class="m-track"><i style="--w:17.16%"></i></span><b>29</b></div>
-          <div class="m-row on"><span>Dec 19</span><span class="m-track"><i style="--w:48.52%"></i></span><b>82</b></div>
-        </div>
-        <p class="w-who">Top 3 spots out of 169, Always Best Moving</p>
-      </a>
+    <h2 class="st-h2">What SEO did for 3 movers</h2>
+    <p class="st-p">Local Movers Surrey Ltd was 11th on Google in April and 1st by December. Google sent them 5 phone calls last December and 73 this October.</p>
+
+    <div class="stage grow" id="map-local-movers">
+      <div class="stage-top">
+        <p>When someone nearby searches</p>
+        <div class="sbar stack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>movers surrey</span><span class="vol"><b>3,600</b> searches a month</span></div>
+      </div>
+      <div class="duo">
+            <figure>
+              <figcaption><span class="place">11th</span><span class="when">Before<br>April 7</span></figcaption>
+              <img src="assets/proof/2026-12/local-movers/s-before-2026-04-07.jpg" width="256" height="334" style="--ar:644/840" loading="lazy" decoding="async" alt="Google results for movers surrey on April 7, 2026. The dots are red on the west side of Surrey and yellow on the east side.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">1st</span><span class="when">After<br>December 14</span></figcaption>
+              <img src="assets/proof/2026-12/local-movers/s-after-2026-12-14.jpg" width="644" height="840" style="--ar:644/840" loading="lazy" decoding="async" alt="The same search on December 14, 2026. Almost every dot from New Westminster down to White Rock is a green 1 or 2.">
+            </figure>
+          </div>
+      <p class="stage-note">Each dot is someone searching from that spot. The number is where Local Movers shows up for them. Red means they'd never find the company. Green means it's in the top 3.</p>
+    </div>
+    <p class="more"><a href="/case-studies/local-movers">Read the Local Movers case study<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+</section>
+
+<section class="st" id="ads">
+  <div class="rail">
+    <div class="mo" style="margin-top:0">
+      <div class="mo-top">
+        <p class="mo-big">68</p>
+        <h2 class="mo-say">leads in one month from Google Ads, for the same mover</h2>
+      </div>
+      <ol class="mo-bars" aria-label="Leads from Google Ads by month, April to November 2026"><li><i style="--v:1.3"><b>1</b></i><span>Apr</span></li><li><i style="--v:16.8"><b>13</b></i><span>May</span></li><li><i style="--v:14.2"><b>11</b></i><span>Jun</span></li><li><i style="--v:24.6"><b>19</b></i><span>Jul</span></li><li><i style="--v:15.5"><b>12</b></i><span>Aug</span></li><li><i style="--v:22.0"><b>17</b></i><span>Sep</span></li><li><i style="--v:51.8"><b>40</b></i><span>Oct</span></li><li class="hi"><i style="--v:88.0"><b>68</b></i><span>Nov</span></li></ol>
+    </div>
+    <p class="st-p">The ads went live at the end of April, so May was the first full month.</p>
+    <p class="more"><a target="_blank" rel="noopener" href="assets/proof/2026-12/local-movers/lm-ads-monthly-conversions-2026-nov68.jpg">See the real Google Ads table<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+</section>
+
+<section class="st" id="map-abm">
+  <div class="rail split wide-r">
+    <div>
+      <h2 class="st-h2">29 green dots turned into 82</h2>
+      <p class="st-p">Always Best Moving is in Vancouver. A green dot is a place where it's in the top 3, and this took 33 days. Overall it went from 4th to 3rd on Google Maps.</p>
+      <p class="more"><a href="/case-studies/always-best-moving">Read the Always Best Moving case study<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+    <div class="view">
+      <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>best movers vancouver</span></div>
+      <div class="duo fit" style="--cols:0.870fr 0.870fr">
+            <figure>
+              <figcaption><span class="place">4th</span><span class="when">Before<br>November 16</span></figcaption>
+              <img src="assets/proof/2026-12/abm/s-list-before.jpg" width="800" height="920" style="--ar:800/920" loading="lazy" decoding="async" alt="Google Maps results for best movers vancouver on November 16, 2026. Yellow in the north, orange and red across the south and east.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">3rd</span><span class="when">After<br>December 19</span></figcaption>
+              <img src="assets/proof/2026-12/abm/s-list-after.jpg" width="800" height="920" style="--ar:800/920" loading="lazy" decoding="async" alt="The same search on December 19, 2026. Mostly green 3s, with yellow in the south and a few red dots.">
+            </figure>
+          </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 2. PROOF (mover clients only) ============
-     Each map is ONE rectangle of LeadSnap's map panel (Style / Date / Keywords
-     row down to the map), from a single share-view capture, so no phone, no
-     CPC and no spliced stats strip. Pills are copied from the client files and
-     the scan JSON, never read off an image.
-     Local Movers: #999660 Tue 7 Apr 2026 -> #1662586 Mon 14 Dec 2026.
-     ABM: #1573239 Mon 16 Nov 2026 -> #1676028 Sat 19 Dec 2026, same 169 points, 323.27 km2.
-     LD: #1558507 Mon 10 Nov 2026 -> #1593083 Mon 23 Nov 2026, Local Pack, same Palatine pin, 368.73 km2. -->
-<section id="proof">
-  <div class="rail">
-    <div class="head mid">
-      <span class="pill">Proof</span>
-      <h2 class="t40">What it did for 3 <em>movers</em></h2>
-      <p class="lede">Green pins mean top 3 on Google. Every dot is one real search run
-        from one real spot in the service area.</p>
-    </div>
-
-    <div class="proof-col">
-
-    <article class="ba" data-ba id="map-local-movers" style="--ba-ratio:682/908;--ba-h:580px">
-      <div class="ba-body">
-      <div class="ba-side">
-        <div class="seg" role="tablist" aria-label="Show the map before or after">
-          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
-          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
-        </div>
-        <div class="ba-who">
-          <span class="ba-mk" aria-hidden="true"><img src="assets/logos/marquee/local-movers.png" alt="" width="287" height="140"></span>
-          <div>
-            <p class="ba-name">Local Movers Surrey Ltd</p>
-            <p class="ba-meta mono">movers surrey &middot; Local Pack</p>
+<section class="st" id="map-ld">
+  <div class="rail split wide-l">
+    <div class="view">
+      <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>movers palatine</span></div>
+      <div class="duo fit" style="--cols:0.801fr 0.801fr">
+            <figure>
+              <figcaption><span class="place">2nd</span><span class="when">Before<br>November 10</span></figcaption>
+              <img src="assets/proof/2026-12/ld-movers/s-list-search-before.jpg" width="800" height="999" style="--ar:800/999" loading="lazy" decoding="async" alt="Google results for movers palatine on November 10, 2026. Mostly 2s, 3s and 4s.">
+            </figure>
+            <figure class="is-after">
+              <figcaption><span class="place">1st</span><span class="when">After<br>November 23</span></figcaption>
+              <img src="assets/proof/2026-12/ld-movers/s-list-search-after.jpg" width="800" height="999" style="--ar:800/999" loading="lazy" decoding="async" alt="The same search on November 23, 2026. Mostly bright green 1s and 2s, with a few red dots.">
+            </figure>
           </div>
-        </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">11th</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">12.76</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.08</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">1.18%</b><span class="to" aria-label="to">&rarr;</span><b class="good">84.02%</b></span></li>
-          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">1.18%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
-        </ul>
-        <p class="ba-when mono">Apr 7 to Dec 14, 2026 &middot; grid 99 to 466 km&sup2;</p>
-        <a class="ba-go" href="/case-studies/local-movers">Read the Local Movers case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="ba-map">
-        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-04-07-11th.jpg" width="1000" height="756" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers surrey, Tuesday 7 April 2026: mostly red and orange pins, average rank 12.76, placed 11th">
-        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-12-14-1st.jpg" width="682" height="908" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers surrey, Monday 14 December 2026, on a wider grid from Burnaby to White Rock: mostly green pins, average rank 2.08, placed 1st">
-      </div>
-      </div>
-    </article>
-
-    <!-- Same client, Google Ads account, campaign table split by month, ends
-         at November so no December number shows. No money in frame. -->
-    <div class="head-l sub-head" id="ads">
-      <p class="mono">Same mover, Google Ads</p>
-      <h3 class="t26">68 leads in one month</h3>
-      <p>The ads went live at the end of April. 13 leads in May, 40 in October
-        and 68 in November, at an 18.13% conversion rate.</p>
     </div>
-    <div class="pd pd-ads pd-sect">
-      <article class="w w-ads">
-        <header class="w-top"><span class="w-src"><i class="dot dot-ads" aria-hidden="true"></i>Google Ads</span><span class="w-meta">Local Movers Surrey Ltd</span></header>
-        <div class="w-big">
-          <div><span class="w-n">68</span><span class="w-l">leads in November 2026</span></div>
-          <span class="chip up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 8.5 8.5 3M4.2 3h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>up from 13 in May</span>
-        </div>
-        <div class="bars" role="img" aria-label="leads by month, Apr to Nov"><span title="April 2026: 1 leads" style="--h:3%"><b>1</b><i></i><em>Apr</em></span><span title="May 2026: 13 leads" style="--h:19.1%"><b>13</b><i></i><em>May</em></span><span title="June 2026: 11 leads" style="--h:16.2%"><b>11</b><i></i><em>Jun</em></span><span title="July 2026: 19 leads" style="--h:27.9%"><b>19</b><i></i><em>Jul</em></span><span title="August 2026: 12 leads" style="--h:17.6%"><b>12</b><i></i><em>Aug</em></span><span title="September 2026: 17 leads" style="--h:25.0%"><b>17</b><i></i><em>Sep</em></span><span title="October 2026: 40 leads" style="--h:58.8%"><b>40</b><i></i><em>Oct</em></span><span class="hi" title="November 2026: 68 leads" style="--h:100.0%"><b>68</b><i></i><em>Nov</em></span></div>
-        <footer class="w-foot"><a href="assets/proof/2026-12/local-movers/lm-ads-monthly-conversions-2026-nov68.jpg" target="_blank" rel="noopener">See the real Google Ads table</a></footer>
-      </article>
-      <article class="w">
-        <header class="w-top"><span class="w-t">Conversion rate</span><span class="w-meta">Google Ads</span></header>
-        <div class="w-mid"><span class="w-n s">18.13%</span><span class="chip up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 8.5 8.5 3M4.2 3h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>from 2.44%</span></div>
-        <svg class="spark" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="conversion rate by month, Apr to Nov"><path class="a" d="M6.0,96 L6.0,79.8 L47.1,50.4 L88.3,58.6 L129.4,36.1 L170.6,61.4 L211.7,40.1 L252.9,31.2 L294.0,13.9 L294.0,96 Z"/><polyline class="l" points="6.0,79.8 47.1,50.4 88.3,58.6 129.4,36.1 170.6,61.4 211.7,40.1 252.9,31.2 294.0,13.9"/><circle cx="6.0" cy="79.8" r="0"><title>April 2026: 2.44% conversion rate</title></circle><circle cx="47.1" cy="50.4" r="0"><title>May 2026: 9.42% conversion rate</title></circle><circle cx="88.3" cy="58.6" r="0"><title>June 2026: 7.48% conversion rate</title></circle><circle cx="129.4" cy="36.1" r="0"><title>July 2026: 12.84% conversion rate</title></circle><circle cx="170.6" cy="61.4" r="0"><title>August 2026: 6.82% conversion rate</title></circle><circle cx="211.7" cy="40.1" r="0"><title>September 2026: 11.89% conversion rate</title></circle><circle cx="252.9" cy="31.2" r="0"><title>October 2026: 13.99% conversion rate</title></circle><circle cx="294.0" cy="13.9" r="4"><title>November 2026: 18.13% conversion rate</title></circle><rect x="-12.8" y="0" width="37.5" height="96" fill="transparent"><title>April 2026: 2.44% conversion rate</title></rect><rect x="28.4" y="0" width="37.5" height="96" fill="transparent"><title>May 2026: 9.42% conversion rate</title></rect><rect x="69.5" y="0" width="37.5" height="96" fill="transparent"><title>June 2026: 7.48% conversion rate</title></rect><rect x="110.7" y="0" width="37.5" height="96" fill="transparent"><title>July 2026: 12.84% conversion rate</title></rect><rect x="151.8" y="0" width="37.5" height="96" fill="transparent"><title>August 2026: 6.82% conversion rate</title></rect><rect x="193.0" y="0" width="37.5" height="96" fill="transparent"><title>September 2026: 11.89% conversion rate</title></rect><rect x="234.1" y="0" width="37.5" height="96" fill="transparent"><title>October 2026: 13.99% conversion rate</title></rect><rect x="275.2" y="0" width="37.5" height="96" fill="transparent"><title>November 2026: 18.13% conversion rate</title></rect></svg><div class="axis"><span>Apr</span><span>Nov</span></div>
-      </article>
-    </div>
-
-    <div class="head-l sub-head">
-      <p class="mono">Two more movers</p>
-      <h3 class="t26">Vancouver and Palatine</h3>
-    </div>
-
-    <article class="ba" data-ba id="map-abm" style="--ba-ratio:1000/1215;--ba-h:600px">
-      <div class="ba-body">
-      <div class="ba-side">
-        <div class="seg" role="tablist" aria-label="Show the map before or after">
-          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
-          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
-        </div>
-        <div class="ba-who">
-          <span class="ba-mk" aria-hidden="true"><img src="assets/logos/marquee/always-best-moving.png" alt="" width="472" height="140"></span>
-          <div>
-            <p class="ba-name">Always Best Moving</p>
-            <p class="ba-meta mono">best movers vancouver &middot; Google Maps</p>
-          </div>
-        </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">4th</b><span class="to" aria-label="to">&rarr;</span><b class="good">3rd</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">7.88</b><span class="to" aria-label="to">&rarr;</span><b class="good">5.01</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">17.16%</b><span class="to" aria-label="to">&rarr;</span><b class="good">48.52%</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3 spots of 169</span><span class="ps-v"><b class="bad">29</b><span class="to" aria-label="to">&rarr;</span><b class="good">82</b></span></li>
-        </ul>
-        <p class="ba-when mono">Nov 16 to Dec 19, 2026 &middot; same 169 points, 323.27 km&sup2;</p>
-        <a class="ba-go" href="/case-studies/always-best-moving">Read the Always Best Moving case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="ba-map">
-        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-11-16-4th.jpg" width="1000" height="1215" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for best movers vancouver, Monday 16 November 2026: yellow in the north, orange and red across the south and east, average rank 7.88, placed 4th">
-        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/abm/map-best-movers-vancouver-maps-2026-12-19-3rd.jpg" width="1000" height="1215" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for best movers vancouver, Saturday 19 December 2026, same 169 points: mostly green 3s, average rank 5.01, placed 3rd">
-      </div>
-      </div>
-    </article>
-
-    <article class="ba" data-ba id="map-ld" style="--ba-ratio:1000/1215;--ba-h:600px">
-      <div class="ba-body">
-      <div class="ba-side">
-        <div class="seg" role="tablist" aria-label="Show the map before or after">
-          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
-          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
-        </div>
-        <div class="ba-who">
-          <span class="ba-mk" aria-hidden="true"><img src="assets/logos/marquee/ld-movers.png" alt="" width="664" height="140"></span>
-          <div>
-            <p class="ba-name">LD Movers</p>
-            <p class="ba-meta mono">movers palatine &middot; Local Pack</p>
-          </div>
-        </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">2nd</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">2.99</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.36</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">68.05%</b><span class="to" aria-label="to">&rarr;</span><b class="good">84.02%</b></span></li>
-          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">72.79%</b><span class="to" aria-label="to">&rarr;</span><b class="good">96.60%</b></span></li>
-        </ul>
-        <p class="ba-when mono">Nov 10 to Nov 23, 2026 &middot; same Palatine pin, 368.73 km&sup2;</p>
-        <a class="ba-go" href="/case-studies/ld-movers">Read the LD Movers case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="ba-map">
-        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/ld/map-movers-palatine-localpack-2026-11-10-2nd.jpg" width="1000" height="1215" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers palatine, Monday 10 November 2026: mostly 2s, 3s and 4s, average rank 2.99, placed 2nd">
-        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/ld/map-movers-palatine-localpack-2026-11-23-1st.jpg" width="1000" height="1215" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers palatine, Monday 23 November 2026, same pin and grid: mostly green 1s and 2s, average rank 2.36, placed 1st">
-      </div>
-      </div>
-    </article>
-
+    <div>
+      <h2 class="st-h2">2nd to 1st in 13 days</h2>
+      <p class="st-p">LD Movers works out of Palatine, Illinois. These maps are from a normal Google search. On Google Maps it went from 10th to 3rd in the same 13 days.</p>
+      <p class="st-p">Phone calls from its Google profile went from 5 in September, the month we started, to 12 in October and 12 in November.</p>
+      <p class="more"><a href="/case-studies/ld-movers">Read the LD Movers case study<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     </div>
   </div>
 </section>
 
 <!-- ============ 3. WHAT'S INCLUDED + REAL TIMING ============ -->
-<section class="raised">
+<section class="st" id="included">
   <div class="rail">
-    <div class="head mid">
-      <span class="pill">What you get</span>
-      <h2 class="t40">What's included, and <em>how long it takes</em></h2>
+    <div class="made">
+      <h2 class="st-h2">What's included in SEO for movers</h2>
+      <ul>
+        <li><strong>Your Google Business Profile</strong>The right categories, every service you do, a plain description, your photos and regular posts.</li>
+        <li><strong>Your website</strong>A page for every moving service you offer and every area you move people in.</li>
+        <li><strong>Your name everywhere else</strong>Same name, address and phone number on every directory that lists you.</li>
+        <li><strong>Google Ads</strong>In your own account, if you want leads while you climb the map.</li>
+        <li><strong>ChatGPT and Google's AI</strong>Getting your company named when people ask them for movers in your city.</li>
+        <li><strong>The map, before and after</strong>We run one like the ones above at the start and again later, so you see what changed.</li>
+      </ul>
     </div>
-    <div class="facts">
-      <div class="card">
-        <h3>What the work covers</h3>
-        <ul>
-          <li><b>Your Google Business Profile:</b> categories, services, description, photos and posts</li>
-          <li><b>Your website:</b> a page for every moving service you offer and every area you move people in</li>
-          <li><b>Citations:</b> your name, address and phone matching across the directories</li>
-          <li><b>Google Ads</b> in your own account, if you want leads while the map climbs</li>
-          <li><b>AI answers:</b> getting your company named when people ask ChatGPT or Google's AI Mode for movers in your city</li>
-          <li><b>A grid scan</b> of your main keyword at the start, then again so you see what changed</li>
-        </ul>
-      </div>
-      <div class="card timing">
-        <h3>How long it took for our movers</h3>
-        <ul>
-          <li><b>LD Movers</b> 2nd to 1st on "movers palatine" in 13 days</li>
-          <li><b>Always Best Moving</b> top 3 in 29 spots to 82 on "best movers vancouver" in 33 days</li>
-          <li><b>Local Movers Surrey Ltd</b> 11th to 1st on "movers surrey", April to December 2026</li>
-        </ul>
-        <p class="facts-note">How long it takes depends on where you start: LD Movers was already 2nd
-      and got to 1st in 13 days, Local Movers Surrey Ltd started 11th and took April to December,
-      so we scan your area before we give you a date.</p>
-      </div>
-    </div>
+  </div>
+</section>
+
+<section class="st" id="timing">
+  <div class="rail">
+    <h2 class="st-h2">How long it took for our movers</h2>
+    <ul class="time">
+      <li><p><b>LD Movers</b>, 2nd to 1st for "movers palatine"</p><div><i style="--w:5.2"></i><b>13 days</b></div></li>
+      <li><p><b>Always Best Moving</b>, 29 green dots to 82 for "best movers vancouver"</p><div><i style="--w:13.1"></i><b>33 days</b></div></li>
+      <li><p><b>Local Movers Surrey Ltd</b>, 11th to 1st for "movers surrey"</p><div><i style="--w:100"></i><b class="in">8 months</b></div></li>
+    </ul>
+    <p class="st-p">It depends on where you start. LD Movers was already 2nd. Local Movers was 11th. So we check your area before we give you a date.</p>
   </div>
 </section>
 
 <!-- ============ 4. HOW IT WORKS ============ -->
-<section id="process">
+<section class="st" id="process">
   <div class="rail">
-    <div class="head mid">
-      <span class="pill">How it works</span>
-      <h2 class="t40">From first video to <em>green map</em></h2>
-    </div>
-    <div class="rows">
-      <div class="row step">
-        <p class="step-t"><span class="num">01.</span>Free video</p>
-        <p class="step-d">You send your email and we record a 3 minute video of where you show up on the map today.</p>
-      </div>
-      <div class="row step">
-        <p class="step-t"><span class="num">02.</span>One keyword</p>
-        <p class="step-d">We pick one keyword worth money, usually "movers" plus your city, and scan it across your service area.</p>
-      </div>
-      <div class="row step">
-        <p class="step-t"><span class="num">03.</span>Profile, pages, ads</p>
-        <p class="step-d">Profile first, then pages and citations. Google Ads go up in your account if you want calls this month.</p>
-      </div>
-      <div class="row step">
-        <p class="step-t"><span class="num">04.</span>Weekly updates</p>
-        <p class="step-d">Every week you hear what got done and what's next. Then the same grid gets scanned again so you see which spots turned green.</p>
-      </div>
-    </div>
+    <h2 class="st-h2">From first video to green map</h2>
+    <ol class="steps">
+      <li><strong>Free video</strong><span>You send your email and we record a 3 minute video of where you show up on the map today.</span></li>
+      <li><strong>One search</strong><span>We pick the search that's worth money, usually "movers" plus your city, and check it across the area you serve.</span></li>
+      <li><strong>Profile, pages, ads</strong><span>Your Google profile first, then your website and the directories. Google Ads go up if you want calls this month.</span></li>
+      <li><strong>Weekly updates</strong><span>Every week you hear what got done and what's next. Then we run the map again so you see which spots turned green.</span></li>
+    </ol>
   </div>
 </section>
 
 <!-- ============ 5. FAQ (every answer open; text matches the FAQPage JSON-LD) ============ -->
-<section id="faq">
-  <div class="rail">
-    <div class="head mid">
-      <span class="pill">Questions</span>
-      <h2 class="t40">Questions about <em>SEO for movers</em></h2>
+<section class="st" id="faq" style="padding-bottom:var(--sect)">
+  <div class="rail qa">
+    <div>
+      <h2 class="st-h2">Questions about SEO for movers</h2>
+      <p class="st-p">More on the profile side: <a href="/google-business-profile-optimization">Google Business Profile optimization</a>.</p>
     </div>
     <div class="faq-list">
       <details open="">
@@ -460,7 +395,7 @@
       <details open="">
         <summary>How long does SEO take for movers?</summary>
         <p>Weeks if you're close, months if you're far back. We give you a real date after we've
-          scanned your area.</p>
+          checked your area.</p>
       </details>
       <details open="">
         <summary>Can I do SEO for my moving company myself?</summary>
@@ -469,15 +404,15 @@
       </details>
       <details open="">
         <summary>Does SEO still work now that Google and ChatGPT give AI answers?</summary>
-        <p>For movers, yes. Searches like "movers surrey" still show the map pack, and across 4
-          studies they got an AI Overview only 0 to 15% of the time. So we rank you on Google
-          first, then work on the AI answers.</p>
+        <p>For movers, yes. Searches like "movers surrey" still show the map with 3 businesses on
+          it, and across 4 studies an AI answer sat on top only 0 to 15% of the time. So we get you
+          found on Google first, then work on the AI answers.</p>
       </details>
       <details open="">
         <summary>Why do moving brokers outrank local movers on Google?</summary>
-        <p>A broker builds one big site with a page for every city, and that wins blue links, but
-          Google ranks the map pack on distance, relevance and how well known the business is, so
-          a mover that really works in the area can win there.</p>
+        <p>A broker builds one big site with a page for every city, and that wins the website
+          links. The map goes by how close you are, whether you do that job and how well known you
+          are, so a mover that really works in the area can win there.</p>
       </details>
       <details open="">
         <summary>Should a moving company use Google Ads or SEO?</summary>
@@ -486,7 +421,6 @@
           Movers Surrey Ltd runs both with us.</p>
       </details>
     </div>
-    <p class="facts-note">More on the profile side: <a href="/google-business-profile-optimization">Google Business Profile optimization</a>.</p>
   </div>
 </section>
 
@@ -626,29 +560,6 @@
     });
   }
 
-  /* wide Ads table on a phone opens on the conversions columns */
-  function panToEnd() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end]"), function (el) {
-      if (el.scrollWidth > el.clientWidth) { el.scrollLeft = el.scrollWidth; }
-    });
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-pan-end] img"), function (img) {
-    if (img.complete) { panToEnd(); } else { img.addEventListener("load", panToEnd); }
-  });
-
-  /* before/after map toggle (same as the homepage) */
-  Array.prototype.forEach.call(document.querySelectorAll("[data-ba]"), function (card) {
-    var tabs = card.querySelectorAll("[data-ba-show]");
-    Array.prototype.forEach.call(tabs, function (t) {
-      t.addEventListener("click", function () {
-        var want = t.getAttribute("data-ba-show");
-        Array.prototype.forEach.call(tabs, function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
-        Array.prototype.forEach.call(card.querySelectorAll("[data-ba-state]"), function (img) {
-          img.hidden = img.getAttribute("data-ba-state") !== want;
-        });
-      });
-    });
-  });
 })();
 </script>
 
