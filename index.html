@@ -104,6 +104,22 @@ section[aria-label="Clients we work with"]{padding-block:36px 28px}
   border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:19px solid #fff}
 .vsl-mid[hidden]{display:none}
 @media (max-width:880px){.vsl-play{width:56px;height:56px}}
+.rmap{margin-top:var(--head-end)}
+.rmap + .rmap{margin-top:44px}
+.rmap-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:6px 18px;margin-bottom:14px;text-align:left}
+.rmap-who{margin:0;font-size:clamp(18px,2.2vw,22px);font-weight:500;letter-spacing:-.05em}
+.rmap-when{margin:0;font-size:13px;color:var(--ink-56)}
+.rmap-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rmap-ba figure{margin:0;background:var(--card);border-radius:14px;padding:9px;
+  box-shadow:0 22px 44px -30px rgba(0,0,0,.42), 0 0 0 1px var(--ink-04)}
+.rmap-ba img{display:block;width:100%;height:auto;border-radius:9px}
+.rmap-ba figcaption{padding:12px 10px 4px;text-align:left}
+.rmap-tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;padding:5px 11px;border-radius:50px;
+  background:var(--ink-08);color:var(--ink-56)}
+.rmap-tag.is-after{background:var(--stat-good);color:#fff}
+@media (max-width:760px){ .rmap-ba{grid-template-columns:minmax(0,1fr)} }
 </style>
 <script src="assets/track.js?v=2026-09-17b"></script>
 <script src="assets/ui.js?v=2026-10-06" defer></script>
@@ -444,97 +460,67 @@ section[aria-label="Clients we work with"]{padding-block:36px 28px}
     <div class="head mid">
       <span class="pill">The map</span>
       <h2 class="t40">Same search, <em>then and now</em></h2>
-      <p class="lede">Green pins mean top 3 on Google. Every dot is one real search run
-        from one real spot in the service area.</p>
+      <p class="lede">Every dot is one real search from one spot in the service area.
+        Green means top 3.</p>
     </div>
 
-      <article class="ba" data-ba id="map-local-movers" style="--ba-ratio:682/908;--ba-h:580px">
-      <div class="ba-body">
-      <div class="ba-side">
-        <div class="seg" role="tablist" aria-label="Show the map before or after">
-          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
-          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
+      <div class="rmap">
+        <div class="rmap-head">
+          <p class="rmap-who">Local Movers Surrey Ltd, Surrey BC</p>
+          <p class="rmap-when">Apr 7 to Dec 3, grid widened from 99 to 466 km&sup2;</p>
         </div>
-        <div class="ba-who">
-          <span class="ba-mk" aria-hidden="true"><img src="assets/logos/marquee/local-movers.png" alt="" width="287" height="140"></span>
-          <div>
-            <p class="ba-name">Local Movers Surrey Ltd</p>
-            <p class="ba-meta mono">movers surrey &middot; Local Pack</p>
-          </div>
+        <div class="rmap-ba">
+          <figure class="panx" tabindex="0">
+            <img src="assets/leadsnap/ls-local-movers-BEFORE-2026-04-07.jpg" width="1000" height="978" loading="lazy" decoding="async"
+                 alt="LeadSnap Local Pack heatmap for Local Movers Surrey Ltd, then listed as Local Movers Ltd, keyword movers surrey, 7 April 2026, from the benchmark Loom. Average rank 12.76 placing 11th, market share 1.18%, top 3 coverage 1.18%, on a 13 by 13 grid of 169 points covering 98.59 square kilometres.">
+            <figcaption><span class="rmap-tag">Before</span></figcaption>
+          </figure>
+          <figure class="panx" tabindex="0">
+            <img src="assets/leadsnap/ls-local-movers-AFTER-2026-12-03.jpg" width="1000" height="1151" loading="lazy" decoding="async"
+                 alt="LeadSnap Local Pack heatmap for Local Movers Surrey Ltd, keyword movers surrey, 3 December 2026. Average rank 2.37 placing 1st, market share 100%, top 3 coverage 87.57%, on a 13 by 13 grid of 169 points covering 465.68 square kilometres, all of Surrey to White Rock.">
+            <figcaption><span class="rmap-tag is-after">After</span></figcaption>
+          </figure>
         </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">11th</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">12.76</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.08</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">1.18%</b><span class="to" aria-label="to">&rarr;</span><b class="good">84.02%</b></span></li>
-          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">1.18%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
-        </ul>
-        <p class="ba-when mono">Apr 7 to Dec 14, 2026 &middot; grid 99 to 466 km&sup2;</p>
-        <a class="ba-go" href="case-studies/local-movers.html">Read the Local Movers case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="ba-map">
-        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-04-07-11th.jpg" width="1000" height="756" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers surrey, Tuesday 7 April 2026: mostly red and orange pins, average rank 12.76, placed 11th">
-        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/local-movers/map-movers-surrey-localpack-2026-12-14-1st.jpg" width="682" height="908" loading="lazy" decoding="async" alt="LeadSnap Local Pack map for movers surrey, Monday 14 December 2026, on a wider grid from Burnaby to White Rock: mostly green pins, average rank 2.08, placed 1st">
-      </div>
-      </div>
-    </article>
-    <article class="ba" data-ba id="map-sharon" style="--ba-ratio:714/810">
-      <div class="ba-body">
-      <div class="ba-side">
-        <div class="seg" role="tablist" aria-label="Show the map before or after">
-          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
-          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
+
+      <div class="rmap">
+        <div class="rmap-head">
+          <p class="rmap-who">Mamba Drainage Services, Vancouver</p>
+          <p class="rmap-when">Jan 22 to Apr 4, 169 points both times</p>
         </div>
-        <div class="ba-who">
-          <span class="ba-mk" aria-hidden="true">SB</span>
-          <div>
-            <p class="ba-name">Sharon Babaeva</p>
-            <p class="ba-meta mono">life insurance agent richmond hill &middot; Google Maps</p>
-          </div>
+        <div class="rmap-ba">
+          <figure class="panx" tabindex="0">
+            <img src="assets/leadsnap/ls-mamba-BEFORE-2026-01-22.jpg" width="1000" height="1143" loading="lazy" decoding="async"
+                 alt="LeadSnap heatmap for Mamba Drainage Services, keyword drainage vancouver, 22 January 2026. Average rank 15.83 placing 10th, market share 18.05%, top 3 coverage 7.69%, on a 13 by 13 grid of 169 points covering 121.28 square kilometres.">
+            <figcaption><span class="rmap-tag">Before</span></figcaption>
+          </figure>
+          <figure class="panx" tabindex="0">
+            <img src="assets/leadsnap/ls-mamba-AFTER-2026-04-04.jpg" width="1000" height="1051" loading="lazy" decoding="async"
+                 alt="LeadSnap Local Pack heatmap for Mamba Drainage Services, same keyword, 4 April 2026, on a 13 by 13 grid of 169 points covering 105.76 square kilometres. Average rank 3.46 placing 1st, market share 100%, top 3 coverage 57.4%.">
+            <figcaption><span class="rmap-tag is-after">After</span></figcaption>
+          </figure>
         </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad hot">53rd</b><span class="to" aria-label="to">&rarr;</span><b class="good">2nd</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">20.00</b><span class="to" aria-label="to">&rarr;</span><b class="good">3.43</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">0%</b><span class="to" aria-label="to">&rarr;</span><b class="good">47.34%</b></span></li>
-          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">0.00%</b><span class="to" aria-label="to">&rarr;</span><b class="good">52.98%</b></span></li>
-        </ul>
-        <p class="ba-when mono">Nov 27 to Dec 21, 2026 &middot; same 169 points</p>
-        <a class="ba-go" href="case-studies/sharon-babaeva.html">Read the Sharon Babaeva case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="ba-map">
-        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/sharon/map-life-insurance-agent-richmond-hill-maps-2026-11-27-53rd.jpg" width="692" height="584" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for life insurance agent richmond hill, Friday 27 November 2026: every pin red at 20, average rank 20.00, placed 53rd">
-        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/sharon/map-life-insurance-agent-richmond-hill-maps-2026-12-21-2nd.jpg" width="714" height="810" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for life insurance agent richmond hill, Monday 21 December 2026, same 169 points: pins between 1 and 7, average rank 3.43, placed 2nd">
-      </div>
-      </div>
-    </article>
-    <article class="ba" data-ba id="map-co-painting" style="--ba-ratio:648/557">
-      <div class="ba-body">
-      <div class="ba-side">
-        <div class="seg" role="tablist" aria-label="Show the map before or after">
-          <button type="button" role="tab" aria-selected="false" data-ba-show="before">Before</button>
-          <button type="button" role="tab" aria-selected="true" data-ba-show="after">After</button>
+
+      <div class="rmap">
+        <div class="rmap-head">
+          <p class="rmap-who">Co Painting, North York</p>
+          <p class="rmap-when">Jun 19 to Nov 3, 169 points both times</p>
         </div>
-        <div class="ba-who">
-          <span class="ba-mk" aria-hidden="true"><img src="assets/logos/marquee/co-painting.png" alt="" width="126" height="140"></span>
-          <div>
-            <p class="ba-name">Co Painting</p>
-            <p class="ba-meta mono">painters north york &middot; Google Maps</p>
-          </div>
+        <div class="rmap-ba">
+          <figure class="panx" tabindex="0">
+            <img src="assets/leadsnap/ls-co-painting-BEFORE-2026-06-19.jpg" width="1000" height="963" loading="lazy" decoding="async"
+                 alt="LeadSnap Google Maps heatmap for Co Painting, keyword painters north york, 19 June 2026. Average rank 15.68 placing 14th, market share 2.39%, top 3 coverage 1.78%, on a 13 by 13 grid of 169 points covering 80.82 square kilometres.">
+            <figcaption><span class="rmap-tag">Before</span></figcaption>
+          </figure>
+          <figure class="panx" tabindex="0">
+            <img src="assets/leadsnap/ls-co-painting-AFTER-2026-11-03.jpg" width="648" height="669" loading="lazy" decoding="async"
+                 alt="LeadSnap Google Maps heatmap for Co Painting, same keyword, 3 November 2026, on a 13 by 13 grid of 169 points covering 132.53 square kilometres. Average rank 2.14 placing 1st, market share 100%, top 3 coverage 84.02%.">
+            <figcaption><span class="rmap-tag is-after">After</span></figcaption>
+          </figure>
         </div>
-        <ul class="ba-stats">
-          <li class="ps"><span class="ps-l">Avg Ranking place</span><span class="ps-v"><b class="bad">14th</b><span class="to" aria-label="to">&rarr;</span><b class="good">1st</b></span></li>
-          <li class="ps"><span class="ps-l">Average rank</span><span class="ps-v"><b class="bad">15.68</b><span class="to" aria-label="to">&rarr;</span><b class="good">2.14</b></span></li>
-          <li class="ps"><span class="ps-l">Top 3%</span><span class="ps-v"><b class="bad">1.78%</b><span class="to" aria-label="to">&rarr;</span><b class="good">84.02%</b></span></li>
-          <li class="ps"><span class="ps-l">Market share</span><span class="ps-v"><b class="bad">2.39%</b><span class="to" aria-label="to">&rarr;</span><b class="good">100%</b></span></li>
-        </ul>
-        <p class="ba-when mono">Jun 19 to Nov 3, 2026 &middot; 169 points both times</p>
-        <a class="ba-go" href="case-studies/co-painting.html">Read the Co Painting case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="ba-map">
-        <img class="ba-img" data-ba-state="before" hidden src="assets/proof/2026-12/co-painting/map-painters-north-york-maps-2026-06-19-14th.jpg" width="1000" height="733" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for painters north york, Friday 19 June 2026: mostly red and orange pins, average rank 15.68, placed 14th">
-        <img class="ba-img" data-ba-state="after" src="assets/proof/2026-12/co-painting/map-painters-north-york-maps-2026-11-03-1st.jpg" width="648" height="557" loading="lazy" decoding="async" alt="LeadSnap Google Maps map for painters north york, Tuesday 3 November 2026, on a wider grid: mostly green pins, average rank 2.14, placed 1st">
-      </div>
-      </div>
-    </article>
+
   </div>
 </section>
 
