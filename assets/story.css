@@ -105,3 +105,4 @@
   .sbar:has(.vol)>span:not(.vol){flex:1 1 calc(100% - 2.4em)}
   .sbar .vol{margin-left:calc(1.05em + 14px)}
 }
+@media (max-width:640px){.also .sbar .vol{margin-left:0;max-width:100%;font-size:13.5px;padding-inline:.75em}}

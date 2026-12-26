@@ -449,11 +449,6 @@
 }
 @media (prefers-reduced-motion:reduce){.arm .bars i{transform:none}.arm .bars b{opacity:1}}
 
-/* ink on the WhatsApp green: white on it only measures 1.98:1 */
-.o .btn-wa,.o .btn-wa:hover,.o .foot .btn-wa,.o .foot .btn-wa:hover{color:#0b0b0a}
-.o .btn-wa svg{fill:#0b0b0a}
-.o .btn-wa .wa-num{color:#0b0b0a;opacity:1}
-
 /* how many people search it */
 .q .vol{flex:none;display:inline-flex;align-items:baseline;gap:7px;background:#dff0e3;color:#125c2a;border-radius:99px;padding:9px 18px;font-size:17px;letter-spacing:-.02em;line-height:1.1}
 .q .vol b{font-weight:600;font-size:21px}
