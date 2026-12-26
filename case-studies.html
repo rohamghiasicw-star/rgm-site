@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="assets/site.css?v=2026-12-24">
-<link rel="stylesheet" href="assets/story.css?v=2026-12-25h">
+<link rel="stylesheet" href="assets/story.css?v=2026-12-25j">
 
 <style>
 /* page-only. The before and after pieces come from assets/story.css */
@@ -118,6 +118,14 @@
   .filt{flex:none}
   .filt-count{display:none}
 }
+/* name bar */
+.cls{gap:clamp(48px,6vw,80px)}
+.cl,.big .cl{overflow:hidden;grid-template-areas:"who who" "won map";grid-template-rows:auto 1fr}
+.cl-who{background:#131313;margin:calc(-1*clamp(18px,2.4vw,32px)) calc(-1*clamp(18px,2.4vw,32px)) 4px;padding:22px clamp(18px,2.4vw,32px)}
+.cl-who h3{color:#fff}
+.cl-who p{color:#c4c1ba;margin-top:5px}
+@media (max-width:900px){.cl,.big .cl{grid-template-areas:"who" "map" "won";grid-template-rows:none}}
+@media (max-width:640px){.cl-who{margin:-20px -12px 2px;padding:18px}}
 </style>
 <script src="assets/track.js?v=2026-09-17b"></script>
 </head>
@@ -175,17 +183,17 @@
               <div class="duo">
 <figure>
 <figcaption><span class="bfr"><b>Before</b>May 27</span><span class="place">19th</span></figcaption>
-<img class="ls" src="assets/proof/pairs/lm-before-rank.jpg" width="1010" height="480" decoding="async" alt="LeadSnap: average ranking 15.50, 19th place"><img class="mapx" src="assets/proof/pairs/lm-before-map.jpg" width="663" height="736" decoding="async" alt="Local Movers on Google Maps for movers surrey, May 27, 2026. 19th place.">
+<img class="ls" src="assets/proof/pairs/lm-before-rank.jpg?v=3" width="1010" height="480" decoding="async" alt="LeadSnap: average ranking 15.50, 19th place"><img class="mapx" src="assets/proof/pairs/lm-before-map.jpg?v=3" width="794" height="736" decoding="async" alt="Local Movers on Google Maps for movers surrey, May 27, 2026. 19th place.">
 </figure>
 <figure class="is-after">
 <figcaption><span class="bfr"><b>After</b>Nov 3</span><span class="place">1st</span></figcaption>
-<img class="ls" src="assets/proof/pairs/lm-after-rank.jpg" width="1010" height="480" decoding="async" alt="LeadSnap: average ranking 3.53, 1st place"><img class="mapx" src="assets/proof/pairs/lm-after-map.jpg" width="1000" height="1111" decoding="async" alt="Local Movers on Google Maps for movers surrey, November 3, 2026. 1st place.">
+<img class="ls" src="assets/proof/pairs/lm-after-rank.jpg?v=3" width="1010" height="480" decoding="async" alt="LeadSnap: average ranking 3.53, 1st place"><img class="mapx" src="assets/proof/pairs/lm-after-map.jpg?v=3" width="1080" height="1000" decoding="async" alt="Local Movers on Google Maps for movers surrey, November 3, 2026. 1st place.">
 </figure>
 </div>
             </div>
             <div class="cl-won">
               <div class="wn"><b>73</b><div class="mini" role="img" aria-label="Phone calls from Google by month, December 2025 to November 2026, highest in October at 73"><i style="--v:7"></i><i style="--v:5"></i><i style="--v:4"></i><i style="--v:22"></i><i style="--v:27"></i><i style="--v:37"></i><i style="--v:52"></i><i style="--v:56"></i><i style="--v:90"></i><i style="--v:51"></i><i class="hi" style="--v:100"></i><i style="--v:99"></i></div></div>
-              <div><p>phone calls from Google in October. Last December it was 5.</p>
+              <div><p>phone calls from Google in October. In April, the month we started, it was 20.</p>
               <a href="case-studies/local-movers.html" aria-label="Local Movers Surrey Ltd: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
             </div>
           </article>
@@ -198,11 +206,11 @@
               <div class="duo">
 <figure>
 <figcaption><span class="bfr"><b>Before</b>Nov 27</span><span class="place">53rd</span></figcaption>
-<img class="ls" src="assets/proof/pairs/sharon-before-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 20.00, 53rd place"><img class="mapx" src="assets/proof/pairs/sharon-before-map.jpg" width="1000" height="1086" loading="lazy" decoding="async" alt="Sharon Babaeva on Google Maps for life insurance agent richmond hill, November 27, 2026. 53rd place.">
+<img class="ls" src="assets/proof/pairs/sharon-before-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 20.00, 53rd place"><img class="mapx" src="assets/proof/pairs/sharon-before-map.jpg?v=3" width="1000" height="1086" loading="lazy" decoding="async" alt="Sharon Babaeva on Google Maps for life insurance agent richmond hill, November 27, 2026. 53rd place.">
 </figure>
 <figure class="is-after">
 <figcaption><span class="bfr"><b>After</b>Dec 21</span><span class="place">2nd</span></figcaption>
-<img class="ls" src="assets/proof/pairs/sharon-after-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 3.43, 2nd place"><img class="mapx" src="assets/proof/pairs/sharon-after-map.jpg" width="1000" height="1086" loading="lazy" decoding="async" alt="Sharon Babaeva on Google Maps for life insurance agent richmond hill, December 21, 2026. 2nd place.">
+<img class="ls" src="assets/proof/pairs/sharon-after-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 3.43, 2nd place"><img class="mapx" src="assets/proof/pairs/sharon-after-map.jpg?v=3" width="1000" height="1086" loading="lazy" decoding="async" alt="Sharon Babaeva on Google Maps for life insurance agent richmond hill, December 21, 2026. 2nd place.">
 </figure>
 </div>
             </div>
@@ -221,17 +229,17 @@
               <div class="duo">
 <figure>
 <figcaption><span class="bfr"><b>Before</b>Oct 9</span><span class="place">4th</span></figcaption>
-<img class="ls" src="assets/proof/pairs/trs-before-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 4.75, 4th place"><img class="mapx" src="assets/proof/pairs/trs-before-map.jpg" width="423" height="352" loading="lazy" decoding="async" alt="Toronto Restoration on a normal Google search for hardwood floor refinishing toronto, October 9, 2026. 4th place.">
+<img class="ls" src="assets/proof/pairs/trs-before-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 4.75, 4th place"><img class="mapx" src="assets/proof/pairs/trs-before-map.jpg?v=3" width="545" height="352" loading="lazy" decoding="async" alt="Toronto Restoration on a normal Google search for hardwood floor refinishing toronto, October 9, 2026. 4th place.">
 </figure>
 <figure class="is-after">
-<figcaption><span class="bfr"><b>After</b>Oct 14</span><span class="place">1st</span></figcaption>
-<img class="ls" src="assets/proof/pairs/trs-after-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 2.30, 1st place"><img class="mapx" src="assets/proof/pairs/trs-after-map.jpg" width="535" height="446" loading="lazy" decoding="async" alt="Toronto Restoration on a normal Google search for hardwood floor refinishing toronto, October 14, 2026. 1st place.">
+<figcaption><span class="bfr"><b>After</b>Nov 3</span><span class="place">2nd</span></figcaption>
+<img class="ls" src="assets/proof/pairs/trs-after-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 2.42, 2nd place"><img class="mapx" src="assets/proof/pairs/trs-after-map.jpg?v=3" width="1000" height="645" loading="lazy" decoding="async" alt="Toronto Restoration on a normal Google search for hardwood floor refinishing toronto, November 3, 2026. 2nd place.">
 </figure>
 </div>
             </div>
             <div class="cl-won">
               <div class="wn"><b>33</b><div class="mini" role="img" aria-label="Phone calls from Google by month, December 2025 to November 2026, highest in November at 33"><i style="--v:18"></i><i style="--v:15"></i><i style="--v:21"></i><i style="--v:30"></i><i style="--v:42"></i><i style="--v:30"></i><i style="--v:45"></i><i style="--v:42"></i><i style="--v:36"></i><i style="--v:33"></i><i style="--v:52"></i><i class="hi" style="--v:100"></i></div></div>
-              <div><p>phone calls from Google in November, the best month in a year and a half.</p>
+              <div><p>phone calls from Google in November. It was 11 in September, the month before we started.</p>
               <a href="case-studies/toronto-restoration.html" aria-label="Toronto Restoration Services: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
             </div>
           </article>
@@ -243,12 +251,12 @@
               <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>drainage vancouver</span></div></div>
               <div class="duo">
 <figure>
-<figcaption><span class="bfr"><b>Before</b>Jan 22</span><span class="place">10th</span></figcaption>
-<img class="ls" src="assets/proof/pairs/mamba-before-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 15.83, 10th place"><img class="mapx" src="assets/proof/pairs/mamba-before-map.jpg" width="693" height="555" loading="lazy" decoding="async" alt="Mamba Drainage on Google for drainage vancouver, January 22, 2026. 10th place.">
+<figcaption><span class="bfr"><b>Before</b>March 21</span><span class="place">4th</span></figcaption>
+<img class="ls" src="assets/proof/pairs/mamba-before-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 5.10, 4th place"><img class="mapx" src="assets/proof/pairs/mamba-before-map.jpg?v=3" width="991" height="884" loading="lazy" decoding="async" alt="Mamba Drainage on a normal Google search for drainage vancouver, March 21, 2026. 4th place.">
 </figure>
 <figure class="is-after">
 <figcaption><span class="bfr"><b>After</b>Apr 4</span><span class="place">1st</span></figcaption>
-<img class="ls" src="assets/proof/pairs/mamba-after-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 3.46, 1st place"><img class="mapx" src="assets/proof/pairs/mamba-after-map.jpg" width="726" height="580" loading="lazy" decoding="async" alt="Mamba Drainage on Google for drainage vancouver, April 4, 2026. 1st place.">
+<img class="ls" src="assets/proof/pairs/mamba-after-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 3.46, 1st place"><img class="mapx" src="assets/proof/pairs/mamba-after-map.jpg?v=3" width="726" height="648" loading="lazy" decoding="async" alt="Mamba Drainage on a normal Google search for drainage vancouver, April 4, 2026. 1st place.">
 </figure>
 </div>
             </div>
@@ -264,16 +272,10 @@
             <div class="cl-who"><h3>Picasshome Painting</h3><p>Painters in Vancouver</p></div>
             <div class="cl-map">
               <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>painters vancouver</span><span class="vol"><b>1,900</b> searches a month</span></div></div>
-              <div class="duo">
-<figure>
-<figcaption><span class="bfr"><b>Before</b>Nov 2025</span><span class="place">36th</span></figcaption>
-<img class="ls" src="assets/proof/pairs/pic-before-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 19.41, 36th place"><img class="mapx" src="assets/proof/pairs/pic-before-map.jpg" width="1000" height="869" loading="lazy" decoding="async" alt="Picasshome Painting on Google for painters vancouver, November 19, 2025. 36th place.">
+              <figure class="solo">
+<figcaption><span class="place">2nd</span><span class="when">Google Maps<br>July 2, 2026</span></figcaption>
+<img class="ls" src="assets/proof/pairs/pic-after-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 4.91, 2nd place"><img class="mapx" src="assets/proof/pairs/pic-after-map.jpg?v=3" width="743" height="647" loading="lazy" decoding="async" alt="Picasshome Painting on Google Maps for painters vancouver, July 2, 2026. 2nd place.">
 </figure>
-<figure class="is-after">
-<figcaption><span class="bfr"><b>After</b>Jul 2026</span><span class="place">2nd</span></figcaption>
-<img class="ls" src="assets/proof/pairs/pic-after-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 4.91, 2nd place"><img class="mapx" src="assets/proof/pairs/pic-after-map.jpg" width="743" height="647" loading="lazy" decoding="async" alt="Picasshome Painting on Google for painters vancouver, July 2, 2026. 2nd place.">
-</figure>
-</div>
             </div>
             <div class="cl-won">
               <div class="wn"><b>1st</b></div>
@@ -290,11 +292,11 @@
               <div class="duo">
 <figure>
 <figcaption><span class="bfr"><b>Before</b>Oct 24</span><span class="place">7th</span></figcaption>
-<img class="ls" src="assets/proof/pairs/ld-before-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 7.57, 7th place"><img class="mapx" src="assets/proof/pairs/ld-before-map.jpg" width="873" height="873" loading="lazy" decoding="async" alt="LD Movers on a normal Google search for movers palatine, October 24, 2026. 7th place.">
+<img class="ls" src="assets/proof/pairs/ld-before-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 7.57, 7th place"><img class="mapx" src="assets/proof/pairs/ld-before-map.jpg?v=3" width="873" height="873" loading="lazy" decoding="async" alt="LD Movers on a normal Google search for movers palatine, October 24, 2026. 7th place.">
 </figure>
 <figure class="is-after">
-<figcaption><span class="bfr"><b>After</b>Dec 1</span><span class="place">1st</span></figcaption>
-<img class="ls" src="assets/proof/pairs/ld-after-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 1.83, 1st place"><img class="mapx" src="assets/proof/pairs/ld-after-map.jpg" width="873" height="873" loading="lazy" decoding="async" alt="LD Movers on a normal Google search for movers palatine, December 1, 2026. 1st place.">
+<figcaption><span class="bfr"><b>After</b>Nov 23</span><span class="place">1st</span></figcaption>
+<img class="ls" src="assets/proof/pairs/ld-after-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 2.36, 1st place"><img class="mapx" src="assets/proof/pairs/ld-after-map.jpg?v=3" width="873" height="873" loading="lazy" decoding="async" alt="LD Movers on a normal Google search for movers palatine, November 23, 2026. 1st place.">
 </figure>
 </div>
             </div>
@@ -313,11 +315,11 @@
               <div class="duo">
 <figure>
 <figcaption><span class="bfr"><b>Before</b>Jun 19</span><span class="place">14th</span></figcaption>
-<img class="ls" src="assets/proof/pairs/cp-before-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 15.68, 14th place"><img class="mapx" src="assets/proof/pairs/cp-before-map.jpg" width="322" height="248" loading="lazy" decoding="async" alt="Co Painting on Google Maps for painters north york, June 19, 2026. 14th place.">
+<img class="ls" src="assets/proof/pairs/cp-before-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 15.68, 14th place"><img class="mapx" src="assets/proof/pairs/cp-before-map.jpg?v=3" width="322" height="248" loading="lazy" decoding="async" alt="Co Painting on Google Maps for painters north york, June 19, 2026. 14th place.">
 </figure>
 <figure class="is-after">
 <figcaption><span class="bfr"><b>After</b>Nov 3</span><span class="place">1st</span></figcaption>
-<img class="ls" src="assets/proof/pairs/cp-after-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 2.14, 1st place"><img class="mapx" src="assets/proof/pairs/cp-after-map.jpg" width="1000" height="769" loading="lazy" decoding="async" alt="Co Painting on Google Maps for painters north york, November 3, 2026. 1st place.">
+<img class="ls" src="assets/proof/pairs/cp-after-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 2.14, 1st place"><img class="mapx" src="assets/proof/pairs/cp-after-map.jpg?v=3" width="1000" height="769" loading="lazy" decoding="async" alt="Co Painting on Google Maps for painters north york, November 3, 2026. 1st place.">
 </figure>
 </div>
             </div>
@@ -336,11 +338,11 @@
               <div class="duo">
 <figure>
 <figcaption><span class="bfr"><b>Before</b>Apr 21</span><span class="place">10th</span></figcaption>
-<img class="ls" src="assets/proof/pairs/sn-before-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 9.87, 10th place"><img class="mapx" src="assets/proof/pairs/sn-before-map.jpg" width="633" height="576" loading="lazy" decoding="async" alt="Serve Ninja on Google Maps for process server calgary, April 21, 2026. 10th place.">
+<img class="ls" src="assets/proof/pairs/sn-before-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 9.87, 10th place"><img class="mapx" src="assets/proof/pairs/sn-before-map.jpg?v=3" width="633" height="576" loading="lazy" decoding="async" alt="Serve Ninja on Google Maps for process server calgary, April 21, 2026. 10th place.">
 </figure>
 <figure class="is-after">
 <figcaption><span class="bfr"><b>After</b>Jul 2</span><span class="place">3rd</span></figcaption>
-<img class="ls" src="assets/proof/pairs/sn-after-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 3.94, 3rd place"><img class="mapx" src="assets/proof/pairs/sn-after-map.jpg" width="790" height="719" loading="lazy" decoding="async" alt="Serve Ninja on Google Maps for process server calgary, July 2, 2026. 3rd place.">
+<img class="ls" src="assets/proof/pairs/sn-after-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 3.94, 3rd place"><img class="mapx" src="assets/proof/pairs/sn-after-map.jpg?v=3" width="790" height="719" loading="lazy" decoding="async" alt="Serve Ninja on Google Maps for process server calgary, July 2, 2026. 3rd place.">
 </figure>
 </div>
             </div>
@@ -358,12 +360,12 @@
               <div class="cl-q"><p>On a normal Google search</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>kitchen cabinet refinishing vaughan</span></div></div>
               <div class="duo">
 <figure>
-<figcaption><span class="bfr"><b>Before</b>Oct 10</span><span class="place">4th</span></figcaption>
-<img class="ls" src="assets/proof/pairs/ever-before-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 4.84, 4th place"><img class="mapx" src="assets/proof/pairs/ever-before-map.jpg" width="519" height="471" loading="lazy" decoding="async" alt="Everfinish on a normal Google search for kitchen cabinet refinishing vaughan, October 10, 2026. 4th place.">
+<figcaption><span class="bfr"><b>Before</b>Oct 15</span><span class="place">4th</span></figcaption>
+<img class="ls" src="assets/proof/pairs/ever-before-rank.jpg?v=4" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 4.47, 4th place"><img class="mapx" src="assets/proof/pairs/ever-before-map.jpg?v=4" width="462" height="462" loading="lazy" decoding="async" alt="Everfinish on a normal Google search for kitchen cabinet refinishing vaughan, October 15, 2026. 4th place.">
 </figure>
 <figure class="is-after">
-<figcaption><span class="bfr"><b>After</b>Oct 28</span><span class="place">1st</span></figcaption>
-<img class="ls" src="assets/proof/pairs/ever-after-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 1.95, 1st place"><img class="mapx" src="assets/proof/pairs/ever-after-map.jpg" width="1000" height="909" loading="lazy" decoding="async" alt="Everfinish on a normal Google search for kitchen cabinet refinishing vaughan, October 28, 2026. 1st place.">
+<figcaption><span class="bfr"><b>After</b>Nov 3</span><span class="place">1st</span></figcaption>
+<img class="ls" src="assets/proof/pairs/ever-after-rank.jpg?v=4" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 2.08, 1st place"><img class="mapx" src="assets/proof/pairs/ever-after-map.jpg?v=4" width="1000" height="1000" loading="lazy" decoding="async" alt="Everfinish on a normal Google search for kitchen cabinet refinishing vaughan, November 3, 2026. 1st place.">
 </figure>
 </div>
             </div>
@@ -381,18 +383,18 @@
               <div class="cl-q"><p>On Google Maps</p><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>best movers vancouver</span></div></div>
               <div class="duo">
 <figure>
-<figcaption><span class="bfr"><b>Before</b>Oct 6</span><span class="place">4th</span></figcaption>
-<img class="ls" src="assets/proof/pairs/abm-before-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 9.22, 4th place"><img class="mapx" src="assets/proof/pairs/abm-before-map.jpg" width="735" height="565" loading="lazy" decoding="async" alt="Always Best Moving on Google Maps for best movers vancouver, October 6, 2026. 4th place.">
+<figcaption><span class="bfr"><b>Before</b>Oct 10</span><span class="place">4th</span></figcaption>
+<img class="ls" src="assets/proof/pairs/abm-before-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 7.69, 4th place"><img class="mapx" src="assets/proof/pairs/abm-before-map.jpg?v=3" width="624" height="717" loading="lazy" decoding="async" alt="Always Best Moving on Google Maps for best movers vancouver, October 10, 2026. 4th place.">
 </figure>
 <figure class="is-after">
 <figcaption><span class="bfr"><b>After</b>Nov 3</span><span class="place">3rd</span></figcaption>
-<img class="ls" src="assets/proof/pairs/abm-after-rank.jpg" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 4.37, 3rd place"><img class="mapx" src="assets/proof/pairs/abm-after-map.jpg" width="1000" height="769" loading="lazy" decoding="async" alt="Always Best Moving on Google Maps for best movers vancouver, November 3, 2026. 3rd place.">
+<img class="ls" src="assets/proof/pairs/abm-after-rank.jpg?v=3" width="1010" height="480" loading="lazy" decoding="async" alt="LeadSnap: average ranking 4.37, 3rd place"><img class="mapx" src="assets/proof/pairs/abm-after-map.jpg?v=3" width="1000" height="1149" loading="lazy" decoding="async" alt="Always Best Moving on Google Maps for best movers vancouver, November 3, 2026. 3rd place.">
 </figure>
 </div>
             </div>
             <div class="cl-won">
               <div class="wn"><b>68</b></div>
-              <div><p>top 3 spots on the map by November 3. Four weeks earlier it was 10.</p>
+              <div><p>top 3 spots on the map by November 3. 24 days earlier it was 18.</p>
               <a href="case-studies/always-best-moving.html" aria-label="Always Best Moving: see how we did it">See how we did it <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
             </div>
           </article>
